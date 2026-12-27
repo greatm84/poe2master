@@ -1,4 +1,15 @@
-export type DesktopMenuAction = 'reload-data' | 'sync-data';
+export type DesktopMenuAction = 'reload-data' | 'sync-data' | 'settings';
+export interface GuideSettings {
+  enabled: boolean;
+  auto: boolean;
+  position: string;
+  keys: Record<string,string>;
+  log: string;
+  detected: string;
+  failed: string[];
+  status: string;
+  zone: string;
+}
 
 export interface DesktopAppInfo {
   isDesktop: boolean;
@@ -13,6 +24,11 @@ export interface DesktopAppInfo {
 export interface Poe2DesktopBridge {
   isDesktop: true;
   platform: string;
+  guideState: (state: {id:string; build:string; level:number; act:number; completed:string[]; gems:string[][]}) => Promise<void>;
+  guideSettings: () => Promise<GuideSettings>;
+  browseLog: () => Promise<string | undefined>;
+  saveGuide: (settings: GuideSettings) => Promise<string>;
+  onComplete: (callback: (build:string, quest:string) => void) => () => void;
   openDataFolder: () => Promise<string>;
   openProjectFolder: () => Promise<string>;
   toggleDevTools: () => Promise<boolean>;

@@ -17,6 +17,7 @@ import {
 } from './utils/viewStateStorage';
 import { getDesktopBridge } from './utils/desktopBridge';
 import { HeaderBar } from './components/HeaderBar';
+import { OverlaySettings } from './components/OverlaySettings';
 import { ClassSelectorStrip } from './components/ClassSelectorStrip';
 import { LevelProgressionBar } from './components/LevelProgressionBar';
 import { PassiveTreeCanvas } from './components/PassiveTreeCanvas';
@@ -379,12 +380,13 @@ export function App() {
     };
   }, [fetchAllDatasets, showToast]);
 
-  // Native desktop menu shortcuts (F5 / Ctrl+R -> reload data without losing tab/scroll, Ctrl+Shift+S -> sync)
+  const [settingsOpen,setSettingsOpen] = useState(false);
   useEffect(() => {
     const desktop = getDesktopBridge();
     if (!desktop) return;
     return desktop.onMenuAction((action) => {
-      if (action === 'reload-data') {
+      if (action === 'settings') setSettingsOpen(true);
+      else if (action === 'reload-data') {
         handleReloadData();
       } else if (action === 'sync-data') {
         handleSync();
@@ -432,6 +434,26 @@ export function App() {
     if (!selectedBuild) return [];
     return completedQuestsByBuild[selectedBuild.id] || [];
   }, [completedQuestsByBuild, selectedBuild]);
+
+  useEffect(() => getDesktopBridge()?.onComplete((id,quest) => {
+    setCompletedQuestsByBuild(prev => {
+      const done = prev[id] || [];
+      return done.includes(quest) ? prev : {...prev,[id]:[...done,quest]};
+    });
+  }), []);
+
+  useEffect(() => {
+    if (!selectedBuild || !activeStage) return;
+    getDesktopBridge()?.guideState({
+      id:selectedBuild.id, build:selectedBuild.ascendancyNameKo, level:characterLevel,
+      act:Number(getActIdForLevel(characterLevel).replace('act','')) || 7,
+      completed:currentBuildCompletedQuests,
+      gems:activeStage.skillLinks.filter(l=>l.sourceType==='skill_gem').map(l=>[
+        l.active.nameKo+' · '+l.active.craftingLevel+'등급부터 (Lv.'+l.active.reqCharLevel+')',
+        [l.levelUpBadgeKo, l.supports.map(s=>s.nameKo).join(' · ')].filter(Boolean).join(' / ')
+      ])
+    });
+  },[selectedBuild,activeStage,characterLevel,currentBuildCompletedQuests]);
 
   const handleToggleQuest = (questId: string) => {
     if (!selectedBuild) return;
@@ -536,7 +558,9 @@ export function App() {
 
   return (
     <div className={activeTab === 'split' ? 'app-shell app-shell-wide' : 'app-shell'}>
+      {settingsOpen && <OverlaySettings close={()=>setSettingsOpen(false)}/>}
       <HeaderBar
+        onSettings={()=>setSettingsOpen(true)}
         meta={meta}
         syncing={syncing}
         reloading={reloading}

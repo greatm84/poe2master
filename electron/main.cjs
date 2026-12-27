@@ -16,6 +16,14 @@ let mainWindow = null;
 let serverInstance = null;
 let saveTimer = null;
 let currentAppUrl = '';
+let disposeOverlay;
+let shuttingDown = false;
+function showMain() {
+  if (!mainWindow) return;
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+}
 
 function loadWindowState() {
   const defaults = { width: 1520, height: 940, isMaximized: false };
@@ -75,7 +83,7 @@ function isLocalAppUrl(targetUrl) {
   try {
     const parsed = new URL(targetUrl);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
-    return parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost';
+    return parsed.origin === new URL(currentAppUrl).origin;
   } catch {
     return false;
   }
@@ -86,6 +94,7 @@ function buildAppMenu() {
     {
       label: '앱',
       submenu: [
+        { label: '단축키 및 오버레이 설정', click: () => sendMenuAction('settings') },
         {
           label: '데이터 다시 불러오기',
           accelerator: 'CmdOrCtrl+R',
@@ -263,7 +272,13 @@ async function createMainWindow(targetUrl) {
 
   mainWindow.on('resize', () => scheduleSaveWindowState(mainWindow));
   mainWindow.on('move', () => scheduleSaveWindowState(mainWindow));
-  mainWindow.on('close', () => saveWindowState(mainWindow));
+  mainWindow.on('close', event => {
+    saveWindowState(mainWindow);
+    if (!shuttingDown && disposeOverlay) {
+      event.preventDefault();
+      mainWindow.hide();
+    }
+  });
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
@@ -276,6 +291,8 @@ async function createMainWindow(targetUrl) {
     mainWindow.focus();
   });
 
+  const { ACT_QUEST_GUIDE } = await import('../server/actQuestsData.mjs');
+  disposeOverlay = require('./overlay.cjs')(mainWindow, ICON_PATH, DATA_DIR, ACT_QUEST_GUIDE, showMain);
   await mainWindow.loadURL(targetUrl);
 }
 
@@ -284,12 +301,7 @@ const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
-  app.on('second-instance', () => {
-    if (mainWindow) {
-      if (mainWindow.isMinimized()) mainWindow.restore();
-      mainWindow.focus();
-    }
-  });
+  app.on('second-instance', showMain);
 
   app.whenReady().then(async () => {
     try {
@@ -303,11 +315,12 @@ if (!gotLock) {
     }
   });
 
-  let shuttingDown = false;
   app.on('before-quit', async (event) => {
-    if (shuttingDown || !serverInstance) return;
-    event.preventDefault();
+    if (shuttingDown) return;
     shuttingDown = true;
+    disposeOverlay?.();
+    if (!serverInstance) return;
+    event.preventDefault();
     try {
       await serverInstance.close();
     } catch {

@@ -8,6 +8,7 @@
     "sync": "node scripts/sync-poe2-data.mjs",
     "validate:gems": "node scripts/validate-build-gems.mjs",
     "validate:combat": "node scripts/validate-combat.mjs",
+    "validate:overlay": "node scripts/test-overlay.cjs",
     "dev": "vite",
     "build": "vite build",
     "start": "node server/index.mjs",

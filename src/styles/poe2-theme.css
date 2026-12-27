@@ -995,3 +995,16 @@ body,
   color: #cbd5e1;
   word-break: break-all;
 }
+
+.guide-settings {
+  margin:auto; width:min(530px,92vw); max-height:90vh; overflow:auto; padding:22px 26px;
+  background:#101723; border:1px solid #806746; color:#e1e8f0; border-radius:14px;
+  box-shadow:0 20px 70px #0009; font-size:14px;
+}
+.guide-settings::backdrop { background:#03060cc4 }
+.guide-settings h2 { font-size:19px; color:#edd19b; margin:0 0 16px }
+.guide-settings p { color:#a8b6cc; font-size:13px; overflow-wrap:anywhere; line-height:1.65 }
+.guide-line { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 }
+.guide-settings select,.guide-settings button { background:#1c2738; color:#dceafa; border:1px solid #41526c; border-radius:6px; padding:6px 10px; cursor:pointer }
+.guide-settings button:hover { border-color:#e3ba71 }
+.guide-settings [role=alert] { color:#fca5a5 }

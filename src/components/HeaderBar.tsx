@@ -4,6 +4,7 @@ import { MetaVersion } from '../types';
 import { getDesktopBridge } from '../utils/desktopBridge';
 
 interface HeaderBarProps {
+  onSettings: () => void;
   meta: MetaVersion | null;
   syncing: boolean;
   reloading: boolean;
@@ -16,6 +17,7 @@ interface HeaderBarProps {
 }
 
 export const HeaderBar: React.FC<HeaderBarProps> = ({
+  onSettings,
   meta,
   syncing,
   reloading,
@@ -43,6 +45,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       </div>
 
       <div className="version-controls">
+        {desktop && <button className="poe-btn-ghost" onClick={onSettings}>오버레이 설정</button>}
         {meta && (
           <div className="version-pill" title="현재 로컬 데이터베이스가 동기화된 게임 패치 버전 및 기준 날짜">
             <span className="version-dot" />
