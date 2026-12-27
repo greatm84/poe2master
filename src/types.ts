@@ -186,6 +186,7 @@ export interface BuildStage {
 }
 
 export interface UniqueDetail {
+  requiredLevel?: number;
   name: string;
   nameKo?: string;
   baseType: string;

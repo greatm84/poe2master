@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getDesktopBridge, GuideSettings } from '../utils/desktopBridge';
 
-const actions = {quest:'현재 지역 퀘스트', done:'화면에 표시된 퀘스트 완료', gems:'빌드 스킬 젬', pending:'미완료 필수 퀘스트'};
+const actions = {quest:'현재 지역 퀘스트', done:'화면에 표시된 퀘스트 완료', gems:'빌드 스킬 젬', pending:'미완료 필수 퀘스트',
+  gear:'부위별 추천 장비', slot:'장비 창 · 다음 부위', item:'장비 창 · 다음 고유 장비', copy:'장비 창 · 거래소용 이름 복사'};
 const keys = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', ...Array.from({length:24},(_,i)=>'F'+(i+1))];
 
 export function OverlaySettings({ close }: {close:()=>void}) {

@@ -5,12 +5,14 @@ import { BuildStage, ClassBuild } from '../types';
 interface EquipmentGuidePanelProps {
   build: ClassBuild;
   stage: BuildStage;
+  level: number;
   showEnglishSub: boolean;
 }
 
 export const EquipmentGuidePanel: React.FC<EquipmentGuidePanelProps> = ({
   build,
   stage,
+  level,
   showEnglishSub,
 }) => {
   return (
@@ -72,11 +74,14 @@ export const EquipmentGuidePanel: React.FC<EquipmentGuidePanelProps> = ({
             {eq.uniqueDetails && eq.uniqueDetails.length > 0 && (
               <div style={{ display: 'grid', gap: 6 }}>
                 {eq.uniqueDetails.map((u, uIdx) => (
-                  <div key={uIdx} className="unique-box">
+                  <div key={uIdx} className="unique-box" style={{opacity:u.requiredLevel && u.requiredLevel>level ? 0.65:1}}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                       <strong style={{ color: '#f97316', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                         <Sparkles size={12} />
                         {u.nameKo || u.name}
+                        {u.requiredLevel && <span style={{fontSize:12,color:u.requiredLevel>level?'#fcd34d':'#6ee7b7'}}>
+                          Lv.{u.requiredLevel}{u.requiredLevel>level?' 필요':''}
+                        </span>}
                         {showEnglishSub && u.nameKo && u.nameKo !== u.name ? ` (${u.name})` : ''}
                       </strong>
                       <span style={{ fontSize: 11, color: '#fdba74' }}>{u.baseTypeKo || u.baseType}</span>

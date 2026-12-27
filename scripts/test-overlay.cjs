@@ -4,6 +4,22 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname,'..');
 if (!process.versions.electron) {
+  const {gearCard} = require('../electron/guide.cjs');
+  const builds = require('../data/cache/builds-resolved.json');
+  for (const build of builds) {
+    const gear = build.equipmentSlots;
+    for (const [slot,eq] of gear.entries()) {
+      for (const u of eq.uniqueDetails) assert(u.requiredLevel>0, u.nameKo);
+      for(let level=1;level<=95;level++) {
+        const names=eq.uniqueDetails.filter(u=>u.requiredLevel<=level).map(u=>u.nameKo);
+        for(let i=0;i<=names.length;i++) {
+          const card=gearCard({level,gear},slot,i);
+          assert.equal(card.name,names[i] || names[0]);
+        }
+      }
+    }
+  }
+  console.log('Validated gear for',builds.length,'builds at levels 1-95');
   const temp = fs.mkdtempSync(path.join(root,'.overlay-test-'));
   try {
     const result = require('node:child_process').spawnSync(require('electron'),[__filename,temp],
@@ -21,6 +37,8 @@ const { app, BrowserWindow, Tray, globalShortcut } = require('electron');
 const temp = process.argv[2];
 assert(path.dirname(temp) === root && /^\.overlay-test-\w+$/.test(path.basename(temp)));
 const cache = path.join(temp,'data/cache');
+let copied;
+require('electron').clipboard.writeText = text=>{ copied=text; };
 fs.mkdirSync(cache,{recursive:true});
 for (const name of ['electron','dist','server']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
 for (const name of ['builds-resolved','gems','meta-version','passive-tree','uniques']) {
@@ -47,7 +65,10 @@ async function test() {
   const click = label=>menu.items.find(i=>i.label.startsWith(label)).click();
   await until(()=>run("!!document.querySelector('.header-bar')"));
   click('단축키 및');
-  await until(()=>run("document.querySelectorAll('dialog select').length===9"));
+  await until(()=>run("document.querySelectorAll('dialog select').length===17"));
+  const migrated=await run("window.poe2Desktop.guideSettings()");
+  assert.equal(migrated.keys.gear,'Alt+G');
+  settings.keys={...migrated.keys,gear:'',copy:'Ctrl+Alt+F10',slot:'',item:''};
   assert(globalShortcut.isRegistered(settings.keys.quest));
   const save = v=>run('window.poe2Desktop.saveGuide('+JSON.stringify(v)+')');
   assert.match(await save({...settings,keys:{...settings.keys,done:settings.keys.quest}}),/중복/);
@@ -68,6 +89,18 @@ async function test() {
   await until(async()=> (await body()).includes('표시할 항목이 없습니다'));
   click('빌드 스킬');
   await until(async()=> (await body()).includes('등급부터'));
+  const build=require(path.join(cache,'builds-resolved.json')).find(b=>b.id==='witch-infernalist-minion');
+  await run('window.poe2Desktop.guideState('+JSON.stringify({id:build.id,gear:build.equipmentSlots,level:35,completed:[],act:3,build:'인퍼널리스트'})+')');
+  click('부위별 추천');
+  await until(async()=> (await body()).includes('어둠의 모독자'));
+  assert(globalShortcut.isRegistered(settings.keys.copy));
+  click('다음 고유');
+  click('거래소용');
+  assert.equal(copied,'어둠의 모독자');
+  click('다음 부위');
+  await until(async()=> (await body()).includes('참나무맹세'));
+  click('부위별 추천');
+  assert(!globalShortcut.isRegistered(settings.keys.copy));
   click('대시보드');
   await until(()=>main.isVisible());
   console.log('PASS: settings, registration, tray, zone, completion, skill overlay');

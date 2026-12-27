@@ -24,7 +24,8 @@ export interface DesktopAppInfo {
 export interface Poe2DesktopBridge {
   isDesktop: true;
   platform: string;
-  guideState: (state: {id:string; build:string; level:number; act:number; completed:string[]; gems:string[][]}) => Promise<void>;
+  guideState: (state: {id:string; build:string; level:number; act:number; completed:string[]; gems:string[][];
+    gear:import('../types').EquipmentSlotGuide[]; gearAdvice:string}) => Promise<void>;
   guideSettings: () => Promise<GuideSettings>;
   browseLog: () => Promise<string | undefined>;
   saveGuide: (settings: GuideSettings) => Promise<string>;

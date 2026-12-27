@@ -595,7 +595,7 @@ export const FLAGSHIP_BUILD_DEFINITIONS = [
       { slot: '무기 (마법봉)', baseType: '말라버린 마법봉 / 뼈 마법봉', priorityMods: ['카오스 주문 스킬 레벨 +3~5', '주문 피해 #%', '카오스 피해 #%', '시전 속도 #%'], runeOrCore: '주문 피해 / 시전 속도 룬', uniqueOptions: ['Sanguine Diviner', 'The Wicked Quill'] },
       { slot: '보조무기 (집중구)', baseType: '에너지 보호막 집중구', priorityMods: ['모든 주문 스킬 레벨 +2', '에너지 보호막 최대치', '주문/카오스 피해', '시전 속도'], runeOrCore: 'ES % 룬', uniqueOptions: ['Rathpith Globe', 'Carrion Call'] },
       { slot: '투구', baseType: '순수 ES 티아라류', priorityMods: ['높은 에너지 보호막 (350+)', '지능', '원소 저항', '생명력 최대치'], runeOrCore: 'ES / 저항 룬', uniqueOptions: ['Crown of Eyes', 'Sandstorm Visage'] },
-      { slot: '갑옷', baseType: '순수 ES 로브류', priorityMods: ['초고수치 에너지 보호막 (800+)', '정신력 (+30~50)', '원소 저항 2줄', '지능'], runeOrCore: 'ES % 영혼 핵', uniqueOptions: ['Ghostwrithe', "Shavronne's Satchel"] },
+      { slot: '갑옷', baseType: '순수 ES 로브류', priorityMods: ['초고수치 에너지 보호막 (800+)', '정신력 (+30~50)', '원소 저항 2줄', '지능'], runeOrCore: 'ES % 영혼 핵', uniqueOptions: ['Ghostwrithe'] },
       { slot: '장갑', baseType: 'ES 장갑', priorityMods: ['에너지 보호막 최대치', '시전 속도', '원소 저항', '지능'], runeOrCore: '저항 룬', uniqueOptions: ["Doedre's Tenure", "Kitoko's Current"] },
       { slot: '장화', baseType: 'ES 장화', priorityMods: ['이동 속도 30%+', '에너지 보호막 최대치', '원소 저항 2줄', '지능'], runeOrCore: '저항 룬', uniqueOptions: ['Wanderlust', 'Corpsewade'] },
       { slot: '목걸이', baseType: '태양 목걸이 / 호박 목걸이', priorityMods: ['주문 스킬 레벨 +2~3', '정신력', '에너지 보호막 최대치 #%', '시전 속도'], runeOrCore: '성유 부여: 어둠의 헌신 / 시드는 손길', uniqueOptions: ['Beacon of Azis', 'Eye of Chayula'] },

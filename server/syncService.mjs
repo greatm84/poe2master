@@ -296,7 +296,7 @@ function parsePoe2dbGemsHtml(html, gemType) {
   return results;
 }
 
-function parsePoe2dbUniquesHtml(html) {
+export function parsePoe2dbUniquesHtml(html) {
   const results = [];
   const blocks = html.split('<div class="d-flex border-top rounded">');
   for (let i = 1; i < blocks.length; i++) {
@@ -308,6 +308,8 @@ function parsePoe2dbUniquesHtml(html) {
     const slug = hdr[1];
     const nameKo = hdr[2].trim();
     const baseTypeKo = hdr[3].trim();
+    const requirement = blk.match(/<div class="requirements">([\s\S]*?)<\/div>/)?.[1];
+    const level = requirement?.replace(/<[^>]+>/g, '').match(/레벨\s*(\d+)/);
     let enName = slug;
     try {
       enName = decodeURIComponent(slug).replace(/_/g, ' ');
@@ -332,6 +334,7 @@ function parsePoe2dbUniquesHtml(html) {
 
     results.push({
       slug,
+      requiredLevel: level ? Number(level[1]) : undefined,
       enName,
       nameKo,
       baseTypeKo,
@@ -1662,6 +1665,7 @@ function resolveBuilds(mergedRawTree, gemsData, uniquesData, options = {}) {
         return found
           ? {
               name: found.name,
+              requiredLevel: found.requiredLevel,
               nameKo: found.nameKo || found.name,
               baseType: found.baseType,
               baseTypeKo: found.baseTypeKo || found.baseType,
@@ -1818,6 +1822,7 @@ export async function syncAllData({ force = true } = {}) {
     const merged = {
       name: existingU?.name || ku.enName,
       nameKo: ku.nameKo,
+      requiredLevel: ku.requiredLevel,
       baseType: existingU?.baseType || ku.baseTypeKo,
       baseTypeKo: ku.baseTypeKo,
       itemClass: existingU?.itemClass || ku.itemClassKo,

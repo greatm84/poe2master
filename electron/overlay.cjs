@@ -1,18 +1,23 @@
-const { BrowserWindow, Tray, Menu, globalShortcut, screen, ipcMain, dialog } = require('electron');
+const { BrowserWindow, Tray, Menu, globalShortcut, screen, ipcMain, dialog, clipboard } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
-const { defaults, labels, detectLog, followLog, matches, validateKeys } = require('./guide.cjs');
+const { defaults, labels, detectLog, followLog, matches, validateKeys, gearCard } = require('./guide.cjs');
 
 module.exports = function startOverlay(main, icon, dir, guide, showMain) {
   const file = path.join(dir, 'overlay-settings.json');
   let prefs = { enabled:true, auto:true, keys:defaults, position:'right', log:'' };
   try {
     const saved = JSON.parse(fs.readFileSync(file,'utf8'));
+    for (const [action,key] of Object.entries(defaults)) {
+      if (!(action in saved.keys)) saved.keys[action] = Object.values(saved.keys).includes(key) ? '' : key;
+    }
     validateKeys(saved.keys);
     prefs = { ...prefs, ...saved };
   } catch {}
   let data, zone = '', act = 0, mode = '', status = '', timer, stop, failed = [], target;
   let detected = detectLog();
+  const gearOnly = ['slot','item','copy'];
+  let slot = 0, item = 0, feedback = '';
   const tray = new Tray(icon);
   tray.setToolTip('PoE 2 마스터 · 우클릭으로 메뉴 열기');
   tray.on('click', showMain);
@@ -28,6 +33,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
 
   function hide() {
     clearTimeout(timer);
+    if (mode === 'gear') releaseGear();
     mode = '';
     target = null;
     panel.hide();
@@ -44,25 +50,63 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     const pending = guide.items.filter(q => q.priority === 'essential' && !data.completed.includes(q.id)
       && q.actNumber <= (act || data.act));
     target = mode === 'quest' ? current[0]?.id : null;
-    const rows = mode === 'gems' ? data.gems : mode === 'pending'
+    const card = mode === 'gear' ? gearCard(data,slot,item) : null;
+    const rows = card ? card.rows : mode === 'gems' ? data.gems : mode === 'pending'
       ? pending.map(q => [q.actNumber+'막 · '+q.areaKo, q.questOrTargetKo+'  /  '+q.rewardLabelKo])
       : current.slice(0,1).map(q => [(q.priority==='essential'?'필수':'추천')+' · '+q.questOrTargetKo,
         q.rewardLabelKo+'\n'+q.howToKo]);
     const title = mode === 'quest' ? zone || '지역 감지 대기 중' :
       mode === 'pending' ? '현재 막까지 미완료 필수 · '+pending.length : data.build+' · Lv.'+data.level;
     const note = mode === 'quest' && !zone ? status : '표시할 항목이 없습니다.';
-    const hint = target && prefs.keys.done ? prefs.keys.done+'  첫 항목 완료' : labels[mode];
+    const hint = card ? feedback || [
+      ['slot','부위'], ...(card.count>1 ? [['item','후보']] : []),
+      ...(card.name ? [['copy','복사']] : [])
+    ].map(([id,label]) => (prefs.keys[id] && !failed.includes(prefs.keys[id]) ? prefs.keys[id] : '트레이')+' '+label).join(' · ')
+      : target && prefs.keys.done ? prefs.keys.done+'  첫 항목 완료' : labels[mode];
     panel.webContents.send('guide:draw', {title,rows,note,hint, key:prefs.keys[mode]});
     panel.showInactive();
   }
   function show(next, temporary=false) {
     clearTimeout(timer);
+    if (mode === 'gear') releaseGear();
     mode = next;
+    if (mode === 'gear') {
+      feedback = '';
+      for (const name of gearOnly) {
+        const key = prefs.keys[name];
+        if (!key) continue;
+        try { if (globalShortcut.register(key,()=>action(name))) continue; } catch {}
+        failed.push(key);
+      }
+      menu();
+    }
     render();
     if (temporary) timer = setTimeout(hide, 14000);
   }
+  function releaseGear() {
+    for (const name of gearOnly) {
+      const key = prefs.keys[name];
+      if (key && globalShortcut.isRegistered(key)) globalShortcut.unregister(key);
+      failed = failed.filter(k=>k!==key);
+    }
+    mode = '';
+    menu();
+  }
   function action(name) {
     if (!prefs.enabled || !data) return;
+    if (gearOnly.includes(name)) {
+      if (mode !== 'gear' || !panel.isVisible()) return;
+      feedback = '';
+      if (name === 'slot') { slot = (slot+1)%data.gear.length; item = 0; }
+      if (name === 'item') item++;
+      if (name === 'copy') {
+        const card = gearCard(data,slot,item);
+        if (card.name) clipboard.writeText(card.name);
+        feedback = card.name ? '이름 복사 완료 · 거래소에서 Ctrl+V' : '현재 레벨의 복사 가능한 고유 장비 없음';
+      }
+      render();
+      return;
+    }
     if (name === 'done') {
       if (target && panel.isVisible()) {
         main.webContents.send('guide:complete',data.id,target);
@@ -80,7 +124,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     const errors = [];
     if (config.enabled) for (const name of Object.keys(defaults)) {
       const key = config.keys[name];
-      if (!key) continue;
+      if (!key || gearOnly.includes(name)) continue;
       try { if (globalShortcut.register(key, () => action(name))) continue; } catch {}
       errors.push(key);
     }
@@ -95,7 +139,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
       }},
       ...Object.keys(defaults).map(name => ({
         label: labels[name] + (prefs.keys[name] ? '    '+prefs.keys[name] : ''),
-        enabled:prefs.enabled,click:() => action(name)
+        enabled:prefs.enabled && (!gearOnly.includes(name) || mode==='gear'),click:() => action(name)
       })),
       {label:'오버레이 숨기기',click:hide},
       {type:'separator'},
@@ -122,6 +166,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
   }
   function save(next) {
     validateKeys(next.keys);
+    hide();
     if (next.log && !/^(KakaoClient|LatestClient|Client)\.txt$/i.test(path.basename(next.log)))
       throw Error('게임의 Client.txt 또는 KakaoClient.txt를 선택하세요.');
     const errors = register(next);
@@ -145,6 +190,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     });
   }
   handle('state', value => {
+    if (value.id !== data?.id || value.level !== data?.level) { slot = item = 0; feedback = ''; }
     data = value;
     if (mode) render();
   });

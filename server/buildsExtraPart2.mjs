@@ -1514,7 +1514,7 @@ export const EXTRA_BUILDS_PART2 = [
     ],
     equipmentSlots: [
       { slot: '무기 (주무기 검)', baseType: '성역 칼날 / 낫 검', priorityMods: ['물리 피해 #% 증가', '물리 피해 추가', '공격 속도 #%', '근접 스킬 레벨 +2~4'], runeOrCore: '물리 % / 공속 룬', uniqueOptions: ['Greentusk', 'Edge of Confluence'] },
-      { slot: '보조무기 (보조 검)', baseType: '고속 한손 검', priorityMods: ['공격 속도 #%', '물리 피해 추가', '근접 스킬 레벨', '정확도'], runeOrCore: '공속 룬', uniqueOptions: ['Elysium', 'Hiltless'] },
+      { slot: '보조무기 (보조 검)', baseType: '고속 한손 검', priorityMods: ['공격 속도 #%', '물리 피해 추가', '근접 스킬 레벨', '정확도'], runeOrCore: '공속 룬', uniqueOptions: ['Elysium'] },
       { slot: '투구', baseType: 'STR/DEX 복합 투구', priorityMods: ['생명력 최대치', '방어도 & 회피', '원소 저항', '정확도'], runeOrCore: '저항 룬', uniqueOptions: ["Alpha's Howl", "Starkonja's Head"] },
       { slot: '갑옷', baseType: 'STR/DEX 복합 갑옷', priorityMods: ['고수치 방어도·회피', '정신력 (+30~50)', '생명력 최대치', '원소 저항'], runeOrCore: '방어/저항 룬', uniqueOptions: ["Daresso's Defiance", 'Morior Invictus'] },
       { slot: '장갑', baseType: 'STR/DEX 건틀릿', priorityMods: ['공격 시 물리 피해 추가', '공격 속도', '근접 스킬 레벨', '생명력 최대치'], runeOrCore: '공격 속도 룬', uniqueOptions: ['Deathblow'] },
@@ -1701,7 +1701,7 @@ export const EXTRA_BUILDS_PART2 = [
     ],
     equipmentSlots: [
       { slot: '무기 (주무기 검)', baseType: '성역 칼날 / 대검', priorityMods: ['물리 피해 #% 증가', '물리 피해 추가', '근접 스킬 레벨 +3~5', '공격 속도'], runeOrCore: '물리 % 룬', uniqueOptions: ['Greentusk', 'Hiltless'] },
-      { slot: '보조무기 (검/방패)', baseType: '보조 검 또는 문장 방패', priorityMods: ['물리 피해 추가 / 막기 확률', '공격 속도', '생명력 최대치', '원소 저항'], runeOrCore: '물리/저항 룬', uniqueOptions: ['Svalinn', 'Agnar'] },
+      { slot: '보조무기 (검/방패)', baseType: '보조 검 또는 문장 방패', priorityMods: ['물리 피해 추가 / 막기 확률', '공격 속도', '생명력 최대치', '원소 저항'], runeOrCore: '물리/저항 룬', uniqueOptions: ['Svalinn'] },
       { slot: '투구', baseType: 'STR/DEX 복합 투구', priorityMods: ['생명력 최대치', '방어도 & 회피', '원소 저항', '힘'], runeOrCore: '저항 룬', uniqueOptions: ["Atziri's Disdain", 'Abyssus'] },
       { slot: '갑옷', baseType: 'STR/DEX 복합 갑옷', priorityMods: ['고수치 방어도·회피', '정신력 (+30~50)', '생명력 최대치', '원소 저항'], runeOrCore: '방어/저항 룬', uniqueOptions: ["Daresso's Defiance", 'Belly of the Beast'] },
       { slot: '장갑', baseType: 'STR/DEX 건틀릿', priorityMods: ['공격 시 물리 피해 추가', '공격 속도', '근접 스킬 레벨', '생명력 최대치'], runeOrCore: '공격 속도 룬', uniqueOptions: ['Deathblow'] },

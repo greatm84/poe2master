@@ -446,6 +446,7 @@ export function App() {
     if (!selectedBuild || !activeStage) return;
     getDesktopBridge()?.guideState({
       id:selectedBuild.id, build:selectedBuild.ascendancyNameKo, level:characterLevel,
+      gear:selectedBuild.equipmentSlots, gearAdvice:activeStage.gearAdvice,
       act:Number(getActIdForLevel(characterLevel).replace('act','')) || 7,
       completed:currentBuildCompletedQuests,
       gems:activeStage.skillLinks.filter(l=>l.sourceType==='skill_gem').map(l=>[
@@ -831,7 +832,7 @@ export function App() {
           />
         )}
         {activeTab === 'gear' && (
-          <EquipmentGuidePanel build={selectedBuild} stage={activeStage} showEnglishSub={showEnglishSub} />
+          <EquipmentGuidePanel build={selectedBuild} stage={activeStage} level={characterLevel} showEnglishSub={showEnglishSub} />
         )}
         {activeTab === 'synergy' && (
           <SynergyLabPanel

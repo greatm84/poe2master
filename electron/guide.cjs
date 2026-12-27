@@ -2,8 +2,28 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { StringDecoder } = require('node:string_decoder');
 
-const defaults = { quest: 'Alt+Q', done: 'Alt+W', gems: 'Alt+E', pending: 'Alt+R' };
-const labels = { quest: '현재 지역 퀘스트', done: '첫 퀘스트 완료', gems: '빌드 스킬 젬', pending: '미완료 필수 퀘스트' };
+const defaults = { quest: 'Alt+Q', done: 'Alt+W', gems: 'Alt+E', pending: 'Alt+R',
+  gear:'Alt+G', slot:'Alt+N', item:'Alt+M', copy:'Alt+C' };
+const labels = { quest: '현재 지역 퀘스트', done: '첫 퀘스트 완료', gems: '빌드 스킬 젬', pending: '미완료 필수 퀘스트',
+  gear:'부위별 추천 장비', slot:'다음 부위', item:'다음 고유 장비', copy:'거래소용 이름 복사' };
+function gearCard(data, slot, item) {
+  const eq = data.gear[slot];
+  const eligible = eq.uniqueDetails.filter(u => u.matched && u.requiredLevel <= data.level);
+  const next = eq.uniqueDetails.filter(u => u.requiredLevel > data.level)
+    .sort((a,b) => a.requiredLevel-b.requiredLevel)[0];
+  const current = eligible.length ? eligible[item % eligible.length] : undefined;
+  const rows = [
+    [eq.slot+'  ·  '+(slot+1)+' / '+data.gear.length, eq.baseType],
+    ['희귀 장비 우선 옵션',eq.priorityMods.join('  ·  ')]
+  ];
+  if (current) rows.push([
+    current.nameKo+'  ·  Lv.'+current.requiredLevel+'  ('+(item%eligible.length+1)+'/'+eligible.length+')',
+    current.baseTypeKo+' · 능력치 요구 조건 별도 확인'
+  ]);
+  if (next) rows.push(['다음 후보 · Lv.'+next.requiredLevel,next.nameKo]);
+  if (!current && !next) rows.push(['육성 구간 안내',data.gearAdvice]);
+  return { rows, name:current?.nameKo, count:eligible.length };
+}
 
 function detectLog() {
   const candidates = [];
@@ -79,4 +99,4 @@ function validateKeys(keys) {
     used.add(key);
   }
 }
-module.exports = { defaults, labels, detectLog, followLog, matches, validateKeys };
+module.exports = { defaults, labels, detectLog, followLog, matches, validateKeys, gearCard };

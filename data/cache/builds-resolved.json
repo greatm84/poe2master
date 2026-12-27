@@ -2340,6 +2340,7 @@
         "uniqueDetails": [
           {
             "name": "Hrimnor's Hymn",
+            "requiredLevel": 4,
             "nameKo": "흐림노르의 찬가",
             "baseType": "Oak Greathammer",
             "baseTypeKo": "참나무 대망치",
@@ -2356,6 +2357,7 @@
           },
           {
             "name": "Brain Rattler",
+            "requiredLevel": 16,
             "nameKo": "요동치는 두뇌",
             "baseType": "Studded Greatclub",
             "baseTypeKo": "징 박힌 대곤봉",
@@ -2387,6 +2389,7 @@
         "uniqueDetails": [
           {
             "name": "Svalinn",
+            "requiredLevel": 60,
             "nameKo": "스발린",
             "baseType": "Shield",
             "baseTypeKo": "도가니 거대 방패",
@@ -2404,6 +2407,7 @@
           },
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -2437,6 +2441,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Disdain",
+            "requiredLevel": 40,
             "nameKo": "앗지리의 멸시",
             "baseType": "Gold Circlet",
             "baseTypeKo": "황금 관",
@@ -2452,6 +2457,7 @@
           },
           {
             "name": "Ezomyte Peak",
+            "requiredLevel": 12,
             "nameKo": "에조미어의 면갑",
             "baseType": "Soldier Greathelm",
             "baseTypeKo": "병사 대헬름",
@@ -2485,6 +2491,7 @@
         "uniqueDetails": [
           {
             "name": "Kaom's Heart",
+            "requiredLevel": 67,
             "nameKo": "카옴의 심장",
             "baseType": "Conqueror Plate",
             "baseTypeKo": "정복자 판금 갑옷",
@@ -2499,6 +2506,7 @@
           },
           {
             "name": "Bramblejack",
+            "requiredLevel": 1,
             "nameKo": "가시나무 갑옷",
             "baseType": "Rusted Cuirass",
             "baseTypeKo": "녹슨 흉갑",
@@ -2532,6 +2540,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -2549,6 +2558,7 @@
           },
           {
             "name": "Atziri's Acuity",
+            "requiredLevel": 33,
             "nameKo": "앗지리의 예리함",
             "baseType": "Moulded Mitts",
             "baseTypeKo": "주조한 미트",
@@ -2582,6 +2592,7 @@
         "uniqueDetails": [
           {
             "name": "Birth of Fury",
+            "requiredLevel": 33,
             "nameKo": "광분의 탄생",
             "baseType": "Stone Greaves",
             "baseTypeKo": "돌 각반",
@@ -2617,6 +2628,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -2634,6 +2646,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -2665,6 +2678,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -2680,6 +2694,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -2715,6 +2730,7 @@
         "uniqueDetails": [
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -2732,6 +2748,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -2763,6 +2780,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -6382,6 +6400,7 @@
         "uniqueDetails": [
           {
             "name": "Hrimnor's Hymn",
+            "requiredLevel": 4,
             "nameKo": "흐림노르의 찬가",
             "baseType": "Oak Greathammer",
             "baseTypeKo": "참나무 대망치",
@@ -6398,6 +6417,7 @@
           },
           {
             "name": "Marohi Erqi",
+            "requiredLevel": 60,
             "nameKo": "마로히 에르키",
             "baseType": "Totemic Greatclub",
             "baseTypeKo": "토템의 대곤봉",
@@ -6433,6 +6453,7 @@
         "uniqueDetails": [
           {
             "name": "Svalinn",
+            "requiredLevel": 60,
             "nameKo": "스발린",
             "baseType": "Shield",
             "baseTypeKo": "도가니 거대 방패",
@@ -6450,6 +6471,7 @@
           },
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -6483,6 +6505,7 @@
         "uniqueDetails": [
           {
             "name": "Ezomyte Peak",
+            "requiredLevel": 12,
             "nameKo": "에조미어의 면갑",
             "baseType": "Soldier Greathelm",
             "baseTypeKo": "병사 대헬름",
@@ -6499,6 +6522,7 @@
           },
           {
             "name": "Atziri's Disdain",
+            "requiredLevel": 40,
             "nameKo": "앗지리의 멸시",
             "baseType": "Gold Circlet",
             "baseTypeKo": "황금 관",
@@ -6531,6 +6555,7 @@
         "uniqueDetails": [
           {
             "name": "Kaom's Heart",
+            "requiredLevel": 67,
             "nameKo": "카옴의 심장",
             "baseType": "Conqueror Plate",
             "baseTypeKo": "정복자 판금 갑옷",
@@ -6545,6 +6570,7 @@
           },
           {
             "name": "Bramblejack",
+            "requiredLevel": 1,
             "nameKo": "가시나무 갑옷",
             "baseType": "Rusted Cuirass",
             "baseTypeKo": "녹슨 흉갑",
@@ -6577,6 +6603,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -6610,6 +6637,7 @@
         "uniqueDetails": [
           {
             "name": "Birth of Fury",
+            "requiredLevel": 33,
             "nameKo": "광분의 탄생",
             "baseType": "Stone Greaves",
             "baseTypeKo": "돌 각반",
@@ -6645,6 +6673,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -6662,6 +6691,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -6693,6 +6723,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -6708,6 +6739,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -6743,6 +6775,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -6760,6 +6793,7 @@
           },
           {
             "name": "Meginord's Girdle",
+            "requiredLevel": 40,
             "nameKo": "메기노드의 허리띠",
             "baseType": "Rawhide Belt",
             "baseTypeKo": "생가죽 허리띠",
@@ -6791,6 +6825,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -10796,6 +10831,7 @@
         "uniqueDetails": [
           {
             "name": "Hrimnor's Hymn",
+            "requiredLevel": 4,
             "nameKo": "흐림노르의 찬가",
             "baseType": "Oak Greathammer",
             "baseTypeKo": "참나무 대망치",
@@ -10812,6 +10848,7 @@
           },
           {
             "name": "The Hammer of Faith",
+            "requiredLevel": 61,
             "nameKo": "신념의 망치",
             "baseType": "Giant Maul",
             "baseTypeKo": "거대 대형 망치",
@@ -10845,6 +10882,7 @@
         "uniqueDetails": [
           {
             "name": "Rise of the Phoenix",
+            "requiredLevel": 36,
             "nameKo": "불사조의 비상",
             "baseType": "Shield",
             "baseTypeKo": "징조 문양 방패",
@@ -10862,6 +10900,7 @@
           },
           {
             "name": "Svalinn",
+            "requiredLevel": 60,
             "nameKo": "스발린",
             "baseType": "Shield",
             "baseTypeKo": "도가니 거대 방패",
@@ -10895,6 +10934,7 @@
         "uniqueDetails": [
           {
             "name": "Ezomyte Peak",
+            "requiredLevel": 12,
             "nameKo": "에조미어의 면갑",
             "baseType": "Soldier Greathelm",
             "baseTypeKo": "병사 대헬름",
@@ -10925,6 +10965,7 @@
         "uniqueDetails": [
           {
             "name": "Kaom's Heart",
+            "requiredLevel": 67,
             "nameKo": "카옴의 심장",
             "baseType": "Conqueror Plate",
             "baseTypeKo": "정복자 판금 갑옷",
@@ -10939,6 +10980,7 @@
           },
           {
             "name": "Bramblejack",
+            "requiredLevel": 1,
             "nameKo": "가시나무 갑옷",
             "baseType": "Rusted Cuirass",
             "baseTypeKo": "녹슨 흉갑",
@@ -10971,6 +11013,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -11003,6 +11046,7 @@
         "uniqueDetails": [
           {
             "name": "Birth of Fury",
+            "requiredLevel": 33,
             "nameKo": "광분의 탄생",
             "baseType": "Stone Greaves",
             "baseTypeKo": "돌 각반",
@@ -11038,6 +11082,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -11055,6 +11100,7 @@
           },
           {
             "name": "Yoke of Suffering",
+            "requiredLevel": 18,
             "nameKo": "고통의 멍에",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -11088,6 +11134,7 @@
         "uniqueDetails": [
           {
             "name": "Berek's Pass",
+            "requiredLevel": 42,
             "nameKo": "베렉의 길",
             "baseType": "Two-Stone Ring",
             "baseTypeKo": "쌍보석 반지",
@@ -11104,6 +11151,7 @@
           },
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -11136,6 +11184,7 @@
         "uniqueDetails": [
           {
             "name": "Molten Tenet",
+            "requiredLevel": 24,
             "nameKo": "녹아내린 신조",
             "baseType": "Plate Belt",
             "baseTypeKo": "판금 허리띠",
@@ -11154,6 +11203,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -11184,6 +11234,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -15018,6 +15069,7 @@
         "uniqueDetails": [
           {
             "name": "Widowhail",
+            "requiredLevel": 1,
             "nameKo": "과부우박",
             "baseType": "Crude Bow",
             "baseTypeKo": "조잡한 활",
@@ -15030,6 +15082,7 @@
           },
           {
             "name": "Quill Rain",
+            "requiredLevel": 5,
             "nameKo": "화살 비",
             "baseType": "Shortbow",
             "baseTypeKo": "단궁",
@@ -15061,6 +15114,7 @@
         "uniqueDetails": [
           {
             "name": "Asphyxia's Wrath",
+            "requiredLevel": 1,
             "nameKo": "질식의 진노",
             "baseType": "Broadhead Quiver",
             "baseTypeKo": "넓은 촉 화살통",
@@ -15095,6 +15149,7 @@
         "uniqueDetails": [
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -15111,6 +15166,7 @@
           },
           {
             "name": "The Vertex",
+            "requiredLevel": 33,
             "nameKo": "최정점",
             "baseType": "Tribal Mask",
             "baseTypeKo": "부족 가면",
@@ -15144,6 +15200,7 @@
         "uniqueDetails": [
           {
             "name": "Queen of the Forest",
+            "requiredLevel": 51,
             "nameKo": "숲의 여왕",
             "baseType": "Smuggler Coat",
             "baseTypeKo": "밀수범 외투",
@@ -15160,6 +15217,7 @@
           },
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -15194,6 +15252,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -15209,6 +15268,7 @@
           },
           {
             "name": "Painter's Servant",
+            "requiredLevel": 1,
             "nameKo": "화가의 종",
             "baseType": "Torn Gloves",
             "baseTypeKo": "찢긴 장갑",
@@ -15242,6 +15302,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -15274,6 +15335,7 @@
         "uniqueDetails": [
           {
             "name": "Choir of the Storm",
+            "requiredLevel": 55,
             "nameKo": "태풍의 합창",
             "baseType": "Jade Amulet",
             "baseTypeKo": "비취 목걸이",
@@ -15290,6 +15352,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -15321,6 +15384,7 @@
         "uniqueDetails": [
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -15339,6 +15403,7 @@
           },
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -15372,6 +15437,7 @@
         "uniqueDetails": [
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -15389,6 +15455,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -15420,6 +15487,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -18974,6 +19042,7 @@
         "uniqueDetails": [
           {
             "name": "Death's Harp",
+            "requiredLevel": 28,
             "nameKo": "죽음의 하프",
             "baseType": "Dualstring Bow",
             "baseTypeKo": "이중시위 활",
@@ -18991,6 +19060,7 @@
           },
           {
             "name": "Widowhail",
+            "requiredLevel": 1,
             "nameKo": "과부우박",
             "baseType": "Crude Bow",
             "baseTypeKo": "조잡한 활",
@@ -19020,6 +19090,7 @@
         "uniqueDetails": [
           {
             "name": "Asphyxia's Wrath",
+            "requiredLevel": 1,
             "nameKo": "질식의 진노",
             "baseType": "Broadhead Quiver",
             "baseTypeKo": "넓은 촉 화살통",
@@ -19037,6 +19108,7 @@
           },
           {
             "name": "Drillneck",
+            "requiredLevel": 55,
             "nameKo": "치명적 송곳",
             "baseType": "Penetrating Quiver",
             "baseTypeKo": "관통 화살통",
@@ -19072,6 +19144,7 @@
         "uniqueDetails": [
           {
             "name": "Atsak's Sight",
+            "requiredLevel": 28,
             "nameKo": "아차크의 시야",
             "baseType": "Veiled Mask",
             "baseTypeKo": "장막 가면",
@@ -19088,6 +19161,7 @@
           },
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -19121,6 +19195,7 @@
         "uniqueDetails": [
           {
             "name": "Queen of the Forest",
+            "requiredLevel": 51,
             "nameKo": "숲의 여왕",
             "baseType": "Smuggler Coat",
             "baseTypeKo": "밀수범 외투",
@@ -19137,6 +19212,7 @@
           },
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -19170,6 +19246,7 @@
         "uniqueDetails": [
           {
             "name": "Snakebite",
+            "requiredLevel": 33,
             "nameKo": "뱀 이빨",
             "baseType": "Spined Bracers",
             "baseTypeKo": "돌기 팔보호구",
@@ -19201,6 +19278,7 @@
         "uniqueDetails": [
           {
             "name": "Seven-League Step",
+            "requiredLevel": 1,
             "nameKo": "바람의 걸음",
             "baseType": "Featherweight Boots",
             "baseTypeKo": "초경량 장화",
@@ -19230,6 +19308,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -19244,6 +19323,7 @@
           },
           {
             "name": "Serpent's Egg",
+            "requiredLevel": 35,
             "nameKo": "독사의 알",
             "baseType": "Gold Amulet",
             "baseTypeKo": "황금 목걸이",
@@ -19277,6 +19357,7 @@
         "uniqueDetails": [
           {
             "name": "Snakepit",
+            "requiredLevel": 32,
             "nameKo": "뱀 구덩이",
             "baseType": "Pearl Ring",
             "baseTypeKo": "진주 반지",
@@ -19295,6 +19376,7 @@
           },
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -19327,6 +19409,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -19344,6 +19427,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -19374,6 +19458,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -23342,6 +23427,7 @@
         "uniqueDetails": [
           {
             "name": "Slivertongue",
+            "requiredLevel": 39,
             "nameKo": "슬리버텅",
             "baseType": "Zealot Bow",
             "baseTypeKo": "맹신자 활",
@@ -23359,6 +23445,7 @@
           },
           {
             "name": "Widowhail",
+            "requiredLevel": 1,
             "nameKo": "과부우박",
             "baseType": "Crude Bow",
             "baseTypeKo": "조잡한 활",
@@ -23387,6 +23474,7 @@
         "uniqueDetails": [
           {
             "name": "Asphyxia's Wrath",
+            "requiredLevel": 1,
             "nameKo": "질식의 진노",
             "baseType": "Broadhead Quiver",
             "baseTypeKo": "넓은 촉 화살통",
@@ -23420,6 +23508,7 @@
         "uniqueDetails": [
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -23453,6 +23542,7 @@
         "uniqueDetails": [
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -23470,6 +23560,7 @@
           },
           {
             "name": "Queen of the Forest",
+            "requiredLevel": 51,
             "nameKo": "숲의 여왕",
             "baseType": "Smuggler Coat",
             "baseTypeKo": "밀수범 외투",
@@ -23502,6 +23593,7 @@
         "uniqueDetails": [
           {
             "name": "Grip of Winter",
+            "requiredLevel": 11,
             "nameKo": "겨울의 손아귀",
             "baseType": "Firm Bracers",
             "baseTypeKo": "굳건한 팔보호구",
@@ -23533,6 +23625,7 @@
         "uniqueDetails": [
           {
             "name": "Seven-League Step",
+            "requiredLevel": 1,
             "nameKo": "바람의 걸음",
             "baseType": "Featherweight Boots",
             "baseTypeKo": "초경량 장화",
@@ -23562,6 +23655,7 @@
         "uniqueDetails": [
           {
             "name": "The Pandemonius",
+            "requiredLevel": 52,
             "nameKo": "대혼란",
             "baseType": "Lapis Amulet",
             "baseTypeKo": "청금석 목걸이",
@@ -23578,6 +23672,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -23609,6 +23704,7 @@
         "uniqueDetails": [
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -23625,6 +23721,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -23660,6 +23757,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -23677,6 +23775,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -23707,6 +23806,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -26734,6 +26834,7 @@
         "uniqueDetails": [
           {
             "name": "Sanguine Diviner",
+            "requiredLevel": 2,
             "nameKo": "핏빛 예언자",
             "baseType": "Bone Wand",
             "baseTypeKo": "뼈 마법봉",
@@ -26750,6 +26851,7 @@
           },
           {
             "name": "The Wicked Quill",
+            "requiredLevel": 1,
             "nameKo": "부도덕한 깃펜",
             "baseType": "Withered Wand",
             "baseTypeKo": "말라버린 마법봉",
@@ -26783,6 +26885,7 @@
         "uniqueDetails": [
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -26800,6 +26903,7 @@
           },
           {
             "name": "Carrion Call",
+            "requiredLevel": 50,
             "nameKo": "부패하는 부름",
             "baseType": "Engraved Focus",
             "baseTypeKo": "아로새긴 집중구",
@@ -26833,6 +26937,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -26849,6 +26954,7 @@
           },
           {
             "name": "Sandstorm Visage",
+            "requiredLevel": 52,
             "nameKo": "모래 폭풍의 얼굴",
             "baseType": "Chain Tiara",
             "baseTypeKo": "사슬 티아라",
@@ -26875,12 +26981,12 @@
         ],
         "runeOrCore": "ES % 영혼 핵",
         "uniqueOptions": [
-          "Ghostwrithe",
-          "Shavronne's Satchel"
+          "Ghostwrithe"
         ],
         "uniqueDetails": [
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -26890,23 +26996,6 @@
               "에너지 보호막 최대치 +100",
               "카오스 저항 +(29—37)%",
               "최대 생명력의 35%를 에너지 보호막으로 전환"
-            ],
-            "matched": true
-          },
-          {
-            "name": "Shavronne's Satchel",
-            "nameKo": "샤브론의 가방",
-            "baseType": "Fine Belt",
-            "baseTypeKo": "섬세한 허리띠",
-            "itemClass": "Belt",
-            "itemClassKo": "허리띠",
-            "mods": [
-              "호신부 슬롯 (1—3)개 보유",
-              "플라스크가 1초마다 충전 (0.25—0.33) 획득",
-              "플라스크로 얻는 생명력 회복 속도 (30—20)% 감소",
-              "지능 +(20—30)",
-              "플라스크 충전량 (20—30)% 증가",
-              "플라스크로 얻는 생명력 회복이 에너지 보호막에도 적용"
             ],
             "matched": true
           }
@@ -26929,6 +27018,7 @@
         "uniqueDetails": [
           {
             "name": "Doedre's Tenure",
+            "requiredLevel": 16,
             "nameKo": "도이드리의 임기",
             "baseType": "Stitched Gloves",
             "baseTypeKo": "꿰맨 장갑",
@@ -26944,6 +27034,7 @@
           },
           {
             "name": "Kitoko's Current",
+            "requiredLevel": 26,
             "nameKo": "키토코의 흐름",
             "baseType": "Jewelled Gloves",
             "baseTypeKo": "보석 박힌 장갑",
@@ -26976,6 +27067,7 @@
         "uniqueDetails": [
           {
             "name": "Wanderlust",
+            "requiredLevel": 11,
             "nameKo": "방랑벽",
             "baseType": "Wrapped Sandals",
             "baseTypeKo": "싸맨 샌들",
@@ -26991,6 +27083,7 @@
           },
           {
             "name": "Corpsewade",
+            "requiredLevel": 52,
             "nameKo": "시신걸음",
             "baseType": "Iron Greaves",
             "baseTypeKo": "철제 각반",
@@ -27026,6 +27119,7 @@
         "uniqueDetails": [
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -27042,6 +27136,7 @@
           },
           {
             "name": "Eye of Chayula",
+            "requiredLevel": 35,
             "nameKo": "차율라의 눈",
             "baseType": "Gold Amulet",
             "baseTypeKo": "황금 목걸이",
@@ -27074,6 +27169,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -27089,6 +27185,7 @@
           },
           {
             "name": "Dream Fragments",
+            "requiredLevel": 12,
             "nameKo": "꿈의 조각",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -27121,6 +27218,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -27138,6 +27236,7 @@
           },
           {
             "name": "Darkness Enthroned",
+            "requiredLevel": 62,
             "nameKo": "어둠에 대한 경외",
             "baseType": "Fine Belt",
             "baseTypeKo": "섬세한 허리띠",
@@ -27166,6 +27265,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -31008,6 +31108,7 @@
         "uniqueDetails": [
           {
             "name": "The Dark Defiler",
+            "requiredLevel": 1,
             "nameKo": "어둠의 모독자",
             "baseType": "Rattling Sceptre",
             "baseTypeKo": "덜컹대는 셉터",
@@ -31024,6 +31125,7 @@
           },
           {
             "name": "Sacred Flame",
+            "requiredLevel": 55,
             "nameKo": "신성한 불꽃",
             "baseType": "Shrine Sceptre",
             "baseTypeKo": "성소 셉터",
@@ -31058,6 +31160,7 @@
         "uniqueDetails": [
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -31074,6 +31177,7 @@
           },
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -31108,6 +31212,7 @@
         "uniqueDetails": [
           {
             "name": "The Devouring Diadem",
+            "requiredLevel": 10,
             "nameKo": "걸신들린 왕관",
             "baseType": "Wicker Tiara",
             "baseTypeKo": "고리버들 티아라",
@@ -31124,6 +31229,7 @@
           },
           {
             "name": "Crown of Thorns",
+            "requiredLevel": 1,
             "nameKo": "가시 왕관",
             "baseType": "Twig Circlet",
             "baseTypeKo": "잔가지 관",
@@ -31156,6 +31262,7 @@
         "uniqueDetails": [
           {
             "name": "Enfolding Dawn",
+            "requiredLevel": 1,
             "nameKo": "감싸 안는 여명",
             "baseType": "Pilgrim Vestments",
             "baseTypeKo": "순례자 법의",
@@ -31171,6 +31278,7 @@
           },
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -31202,6 +31310,7 @@
         "uniqueDetails": [
           {
             "name": "Killjoy",
+            "requiredLevel": 45,
             "nameKo": "깨진 흥",
             "baseType": "{version:1,2}Linen Wraps",
             "baseTypeKo": "버클 싸개",
@@ -31218,6 +31327,7 @@
           },
           {
             "name": "Doedre's Tenure",
+            "requiredLevel": 16,
             "nameKo": "도이드리의 임기",
             "baseType": "Stitched Gloves",
             "baseTypeKo": "꿰맨 장갑",
@@ -31250,6 +31360,7 @@
         "uniqueDetails": [
           {
             "name": "Wanderlust",
+            "requiredLevel": 11,
             "nameKo": "방랑벽",
             "baseType": "Wrapped Sandals",
             "baseTypeKo": "싸맨 샌들",
@@ -31265,6 +31376,7 @@
           },
           {
             "name": "Windscream",
+            "requiredLevel": 33,
             "nameKo": "바람의 괴성",
             "baseType": "Feathered Sandals",
             "baseTypeKo": "깃털 샌들",
@@ -31299,6 +31411,7 @@
         "uniqueDetails": [
           {
             "name": "Bonemeld",
+            "requiredLevel": 45,
             "nameKo": "뼈결합",
             "baseType": "Gold Amulet",
             "baseTypeKo": "황금 목걸이",
@@ -31316,6 +31429,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -31347,6 +31461,7 @@
         "uniqueDetails": [
           {
             "name": "Heartbound Loop",
+            "requiredLevel": 32,
             "nameKo": "마음에 묶인 고리",
             "baseType": "Pearl Ring",
             "baseTypeKo": "진주 반지",
@@ -31364,6 +31479,7 @@
           },
           {
             "name": "Ventor's Gamble",
+            "requiredLevel": 64,
             "nameKo": "벤토의 도박",
             "baseType": "Gold Ring",
             "baseTypeKo": "황금 반지",
@@ -31398,6 +31514,7 @@
         "uniqueDetails": [
           {
             "name": "Umbilicus Immortalis",
+            "requiredLevel": 24,
             "nameKo": "불멸의 탯줄",
             "baseType": "{version:1}Linen Belt",
             "baseTypeKo": "생가죽 허리띠",
@@ -31416,6 +31533,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -31446,6 +31564,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -35030,6 +35149,7 @@
         "uniqueDetails": [
           {
             "name": "Sanguine Diviner",
+            "requiredLevel": 2,
             "nameKo": "핏빛 예언자",
             "baseType": "Bone Wand",
             "baseTypeKo": "뼈 마법봉",
@@ -35046,6 +35166,7 @@
           },
           {
             "name": "Liminal Coil",
+            "requiredLevel": 65,
             "nameKo": "경계 감개",
             "baseType": "Twisted Wand",
             "baseTypeKo": "뒤틀린 마법봉",
@@ -35081,6 +35202,7 @@
         "uniqueDetails": [
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -35098,6 +35220,7 @@
           },
           {
             "name": "Effigy of Cruelty",
+            "requiredLevel": 10,
             "nameKo": "잔혹성의 인형",
             "baseType": "Antler Focus",
             "baseTypeKo": "사슴 뿔 집중구",
@@ -35131,6 +35254,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -35147,6 +35271,7 @@
           },
           {
             "name": "Sandstorm Visage",
+            "requiredLevel": 52,
             "nameKo": "모래 폭풍의 얼굴",
             "baseType": "Chain Tiara",
             "baseTypeKo": "사슬 티아라",
@@ -35179,6 +35304,7 @@
         "uniqueDetails": [
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -35193,6 +35319,7 @@
           },
           {
             "name": "The Covenant",
+            "requiredLevel": 40,
             "nameKo": "계약",
             "baseType": "Altar Robe",
             "baseTypeKo": "제단 로브",
@@ -35226,6 +35353,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Acuity",
+            "requiredLevel": 33,
             "nameKo": "앗지리의 예리함",
             "baseType": "Moulded Mitts",
             "baseTypeKo": "주조한 미트",
@@ -35243,6 +35371,7 @@
           },
           {
             "name": "Doedre's Tenure",
+            "requiredLevel": 16,
             "nameKo": "도이드리의 임기",
             "baseType": "Stitched Gloves",
             "baseTypeKo": "꿰맨 장갑",
@@ -35273,6 +35402,7 @@
         "uniqueDetails": [
           {
             "name": "Luminous Pace",
+            "requiredLevel": 1,
             "nameKo": "빛나는 발걸음",
             "baseType": "Straw Sandals",
             "baseTypeKo": "짚 샌들",
@@ -35306,6 +35436,7 @@
         "uniqueDetails": [
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -35322,6 +35453,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -35353,6 +35485,7 @@
         "uniqueDetails": [
           {
             "name": "Seed of Cataclysm",
+            "requiredLevel": 1,
             "nameKo": "대재앙의 씨앗",
             "baseType": "Lazuli Ring",
             "baseTypeKo": "청금석 반지",
@@ -35370,6 +35503,7 @@
           },
           {
             "name": "Prized Pain",
+            "requiredLevel": 48,
             "nameKo": "귀한 고통",
             "baseType": "Iron Ring",
             "baseTypeKo": "철제 반지",
@@ -35403,6 +35537,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -35420,6 +35555,7 @@
           },
           {
             "name": "Goregirdle",
+            "requiredLevel": 24,
             "nameKo": "선혈의 요대",
             "baseType": "Plate Belt",
             "baseTypeKo": "판금 허리띠",
@@ -35450,6 +35586,7 @@
         "uniqueDetails": [
           {
             "name": "Blood of the Warrior",
+            "requiredLevel": 40,
             "nameKo": "전사의 피",
             "baseType": "Gargantuan Life Flask",
             "baseTypeKo": "가르강튀아 생명력 플라스크",
@@ -38500,6 +38637,7 @@
         "uniqueDetails": [
           {
             "name": "Lifesprig",
+            "requiredLevel": 2,
             "nameKo": "생명의 가지",
             "baseType": "Attuned Wand",
             "baseTypeKo": "조율된 마법봉",
@@ -38517,6 +38655,7 @@
           },
           {
             "name": "Enezun's Charge",
+            "requiredLevel": 16,
             "nameKo": "에네준의 돌진",
             "baseType": "Volatile Wand",
             "baseTypeKo": "폭발성 마법봉",
@@ -38550,6 +38689,7 @@
         "uniqueDetails": [
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -38567,6 +38707,7 @@
           },
           {
             "name": "The Eternal Spark",
+            "requiredLevel": 26,
             "nameKo": "영원한 불꽃",
             "baseType": "Crystal Focus",
             "baseTypeKo": "결정 집중구",
@@ -38599,6 +38740,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -38632,6 +38774,7 @@
         "uniqueDetails": [
           {
             "name": "Cloak of Defiance",
+            "requiredLevel": 61,
             "nameKo": "저항의 망토",
             "baseType": "Havoc Raiment",
             "baseTypeKo": "혼란의 의복",
@@ -38648,6 +38791,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -38678,6 +38822,7 @@
         "uniqueDetails": [
           {
             "name": "Kitoko's Current",
+            "requiredLevel": 26,
             "nameKo": "키토코의 흐름",
             "baseType": "Jewelled Gloves",
             "baseTypeKo": "보석 박힌 장갑",
@@ -38693,6 +38838,7 @@
           },
           {
             "name": "Atziri's Acuity",
+            "requiredLevel": 33,
             "nameKo": "앗지리의 예리함",
             "baseType": "Moulded Mitts",
             "baseTypeKo": "주조한 미트",
@@ -38726,6 +38872,7 @@
         "uniqueDetails": [
           {
             "name": "Luminous Pace",
+            "requiredLevel": 1,
             "nameKo": "빛나는 발걸음",
             "baseType": "Straw Sandals",
             "baseTypeKo": "짚 샌들",
@@ -38759,6 +38906,7 @@
         "uniqueDetails": [
           {
             "name": "The Everlasting Gaze",
+            "requiredLevel": 1,
             "nameKo": "영원한 응시",
             "baseType": "Azure Amulet",
             "baseTypeKo": "담청색 목걸이",
@@ -38777,6 +38925,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -38810,6 +38959,7 @@
         "uniqueDetails": [
           {
             "name": "Dream Fragments",
+            "requiredLevel": 12,
             "nameKo": "꿈의 조각",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -38825,6 +38975,7 @@
           },
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -38857,6 +39008,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -38887,6 +39039,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -42676,6 +42829,7 @@
         "uniqueDetails": [
           {
             "name": "Taryn's Shiver",
+            "requiredLevel": 2,
             "nameKo": "타린의 오한",
             "baseType": "Gelid Staff",
             "baseTypeKo": "극한의 지팡이",
@@ -42692,6 +42846,7 @@
           },
           {
             "name": "The Whispering Ice",
+            "requiredLevel": 75,
             "nameKo": "속삭이는 얼음",
             "baseType": "Permafrost Staff",
             "baseTypeKo": "만년설 지팡이",
@@ -42727,6 +42882,7 @@
         "uniqueDetails": [
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -42744,6 +42900,7 @@
           },
           {
             "name": "Effigy of Cruelty",
+            "requiredLevel": 10,
             "nameKo": "잔혹성의 인형",
             "baseType": "Antler Focus",
             "baseTypeKo": "사슴 뿔 집중구",
@@ -42777,6 +42934,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -42793,6 +42951,7 @@
           },
           {
             "name": "Sandstorm Visage",
+            "requiredLevel": 52,
             "nameKo": "모래 폭풍의 얼굴",
             "baseType": "Chain Tiara",
             "baseTypeKo": "사슬 티아라",
@@ -42825,6 +42984,7 @@
         "uniqueDetails": [
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -42839,6 +42999,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -42868,6 +43029,7 @@
         "uniqueDetails": [
           {
             "name": "Doedre's Tenure",
+            "requiredLevel": 16,
             "nameKo": "도이드리의 임기",
             "baseType": "Stitched Gloves",
             "baseTypeKo": "꿰맨 장갑",
@@ -42898,6 +43060,7 @@
         "uniqueDetails": [
           {
             "name": "Luminous Pace",
+            "requiredLevel": 1,
             "nameKo": "빛나는 발걸음",
             "baseType": "Straw Sandals",
             "baseTypeKo": "짚 샌들",
@@ -42931,6 +43094,7 @@
         "uniqueDetails": [
           {
             "name": "The Pandemonius",
+            "requiredLevel": 52,
             "nameKo": "대혼란",
             "baseType": "Lapis Amulet",
             "baseTypeKo": "청금석 목걸이",
@@ -42947,6 +43111,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -42980,6 +43145,7 @@
         "uniqueDetails": [
           {
             "name": "Dream Fragments",
+            "requiredLevel": 12,
             "nameKo": "꿈의 조각",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -42995,6 +43161,7 @@
           },
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -43027,6 +43194,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -43057,6 +43225,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -48931,6 +49100,7 @@
         "uniqueDetails": [
           {
             "name": "Sire of Shards",
+            "requiredLevel": 25,
             "nameKo": "파편의 영주",
             "baseType": "Chiming Staff",
             "baseTypeKo": "차임벨 지팡이",
@@ -48948,6 +49118,7 @@
           },
           {
             "name": "The Searing Touch",
+            "requiredLevel": 16,
             "nameKo": "이글거리는 손길",
             "baseType": "Pyrophyte Staff",
             "baseTypeKo": "불저항 지팡이",
@@ -48982,6 +49153,7 @@
         "uniqueDetails": [
           {
             "name": "The Eternal Spark",
+            "requiredLevel": 26,
             "nameKo": "영원한 불꽃",
             "baseType": "Crystal Focus",
             "baseTypeKo": "결정 집중구",
@@ -48998,6 +49170,7 @@
           },
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -49031,6 +49204,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -49064,6 +49238,7 @@
         "uniqueDetails": [
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -49078,6 +49253,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -49107,6 +49283,7 @@
         "uniqueDetails": [
           {
             "name": "Doedre's Tenure",
+            "requiredLevel": 16,
             "nameKo": "도이드리의 임기",
             "baseType": "Stitched Gloves",
             "baseTypeKo": "꿰맨 장갑",
@@ -49137,6 +49314,7 @@
         "uniqueDetails": [
           {
             "name": "Luminous Pace",
+            "requiredLevel": 1,
             "nameKo": "빛나는 발걸음",
             "baseType": "Straw Sandals",
             "baseTypeKo": "짚 샌들",
@@ -49170,6 +49348,7 @@
         "uniqueDetails": [
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -49186,6 +49365,7 @@
           },
           {
             "name": "Yoke of Suffering",
+            "requiredLevel": 18,
             "nameKo": "고통의 멍에",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -49219,6 +49399,7 @@
         "uniqueDetails": [
           {
             "name": "Berek's Pass",
+            "requiredLevel": 42,
             "nameKo": "베렉의 길",
             "baseType": "Two-Stone Ring",
             "baseTypeKo": "쌍보석 반지",
@@ -49235,6 +49416,7 @@
           },
           {
             "name": "Dream Fragments",
+            "requiredLevel": 12,
             "nameKo": "꿈의 조각",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -49266,6 +49448,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -49296,6 +49479,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -52655,6 +52839,7 @@
         "uniqueDetails": [
           {
             "name": "Mist Whisper",
+            "requiredLevel": 1,
             "nameKo": "연무의 속삭임",
             "baseType": "Makeshift Crossbow",
             "baseTypeKo": "임시 석궁",
@@ -52698,6 +52883,7 @@
         "uniqueDetails": [
           {
             "name": "The Vertex",
+            "requiredLevel": 33,
             "nameKo": "최정점",
             "baseType": "Tribal Mask",
             "baseTypeKo": "부족 가면",
@@ -52714,6 +52900,7 @@
           },
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -52749,6 +52936,7 @@
         "uniqueDetails": [
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -52766,6 +52954,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -52795,6 +52984,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -52825,6 +53015,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -52857,6 +53048,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -52871,6 +53063,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -52904,6 +53097,7 @@
         "uniqueDetails": [
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -52920,6 +53114,7 @@
           },
           {
             "name": "Polcirkeln",
+            "requiredLevel": 12,
             "nameKo": "폴시르켈른",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -52953,6 +53148,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -52970,6 +53166,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -53000,6 +53197,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -56679,6 +56877,7 @@
         "uniqueDetails": [
           {
             "name": "Ancestral Arbalest",
+            "requiredLevel": 50,
             "nameKo": "선대의 쇠뇌",
             "baseType": "Piercing Crossbow",
             "baseTypeKo": "관통 석궁",
@@ -56697,6 +56896,7 @@
           },
           {
             "name": "The Last Lament",
+            "requiredLevel": 75,
             "nameKo": "최후의 한탄",
             "baseType": "Desolate Crossbow",
             "baseTypeKo": "황량한 석궁",
@@ -56742,6 +56942,7 @@
         "uniqueDetails": [
           {
             "name": "Assailum",
+            "requiredLevel": 45,
             "nameKo": "공격병동",
             "baseType": "Closed Helm",
             "baseTypeKo": "폐쇄형 헬름",
@@ -56757,6 +56958,7 @@
           },
           {
             "name": "The Vertex",
+            "requiredLevel": 33,
             "nameKo": "최정점",
             "baseType": "Tribal Mask",
             "baseTypeKo": "부족 가면",
@@ -56790,6 +56992,7 @@
         "uniqueDetails": [
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -56807,6 +57010,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -56836,6 +57040,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -56866,6 +57071,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -56898,6 +57104,7 @@
         "uniqueDetails": [
           {
             "name": "Yoke of Suffering",
+            "requiredLevel": 18,
             "nameKo": "고통의 멍에",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -56914,6 +57121,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -56945,6 +57153,7 @@
         "uniqueDetails": [
           {
             "name": "Berek's Pass",
+            "requiredLevel": 42,
             "nameKo": "베렉의 길",
             "baseType": "Two-Stone Ring",
             "baseTypeKo": "쌍보석 반지",
@@ -56961,6 +57170,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -56996,6 +57206,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -57013,6 +57224,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -57043,6 +57255,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -60478,6 +60691,7 @@
         "uniqueDetails": [
           {
             "name": "Double Vision",
+            "requiredLevel": 20,
             "nameKo": "이중 시각",
             "baseType": "Dyad Crossbow",
             "baseTypeKo": "이중 석궁",
@@ -60496,6 +60710,7 @@
           },
           {
             "name": "Mist Whisper",
+            "requiredLevel": 1,
             "nameKo": "연무의 속삭임",
             "baseType": "Makeshift Crossbow",
             "baseTypeKo": "임시 석궁",
@@ -60539,6 +60754,7 @@
         "uniqueDetails": [
           {
             "name": "Black Sun Crest",
+            "requiredLevel": 16,
             "nameKo": "검은 태양 문양",
             "baseType": "Wrapped Greathelm",
             "baseTypeKo": "싸맨 대헬름",
@@ -60555,6 +60771,7 @@
           },
           {
             "name": "The Vertex",
+            "requiredLevel": 33,
             "nameKo": "최정점",
             "baseType": "Tribal Mask",
             "baseTypeKo": "부족 가면",
@@ -60588,6 +60805,7 @@
         "uniqueDetails": [
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -60601,6 +60819,7 @@
           },
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -60634,6 +60853,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -60664,6 +60884,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -60696,6 +60917,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -60710,6 +60932,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -60743,6 +60966,7 @@
         "uniqueDetails": [
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -60759,6 +60983,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -60794,6 +61019,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -60811,6 +61037,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -60841,6 +61068,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -64218,6 +64446,7 @@
         "uniqueDetails": [
           {
             "name": "Pillar of the Caged God",
+            "requiredLevel": 4,
             "nameKo": "갇힌 신의 기둥",
             "baseType": "Warstaff",
             "baseTypeKo": "긴 육척봉",
@@ -64233,6 +64462,7 @@
           },
           {
             "name": "The Empty Roar",
+            "requiredLevel": 22,
             "nameKo": "공허한 포효",
             "baseType": "Cultist Greathammer",
             "baseTypeKo": "광신자 대망치",
@@ -64276,6 +64506,7 @@
         "uniqueDetails": [
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -64310,6 +64541,7 @@
         "uniqueDetails": [
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -64339,6 +64571,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -64370,6 +64603,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -64402,6 +64636,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -64416,6 +64651,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -64449,6 +64685,7 @@
         "uniqueDetails": [
           {
             "name": "Polcirkeln",
+            "requiredLevel": 12,
             "nameKo": "폴시르켈른",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -64465,6 +64702,7 @@
           },
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -64498,6 +64736,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -64515,6 +64754,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -64545,6 +64785,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -68582,6 +68823,7 @@
         "uniqueDetails": [
           {
             "name": "Pillar of the Caged God",
+            "requiredLevel": 4,
             "nameKo": "갇힌 신의 기둥",
             "baseType": "Warstaff",
             "baseTypeKo": "긴 육척봉",
@@ -68597,6 +68839,7 @@
           },
           {
             "name": "Collapsing Horizon",
+            "requiredLevel": 61,
             "nameKo": "무너지는 지평선",
             "baseType": "Warstaff",
             "baseTypeKo": "영겁의 육척봉",
@@ -68639,6 +68882,7 @@
         "uniqueDetails": [
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -68674,6 +68918,7 @@
         "uniqueDetails": [
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -68687,6 +68932,7 @@
           },
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -68720,6 +68966,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -68751,6 +68998,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -68783,6 +69031,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -68797,6 +69046,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -68829,6 +69079,7 @@
         "uniqueDetails": [
           {
             "name": "Polcirkeln",
+            "requiredLevel": 12,
             "nameKo": "폴시르켈른",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -68845,6 +69096,7 @@
           },
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -68878,6 +69130,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -68895,6 +69148,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -68925,6 +69179,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -73110,6 +73365,7 @@
         "uniqueDetails": [
           {
             "name": "Duality",
+            "requiredLevel": 65,
             "nameKo": "이중성",
             "baseType": "Warstaff",
             "baseTypeKo": "수호하는 육척봉",
@@ -73127,6 +73383,7 @@
           },
           {
             "name": "The Empty Roar",
+            "requiredLevel": 22,
             "nameKo": "공허한 포효",
             "baseType": "Cultist Greathammer",
             "baseTypeKo": "광신자 대망치",
@@ -73170,6 +73427,7 @@
         "uniqueDetails": [
           {
             "name": "Sandstorm Visage",
+            "requiredLevel": 52,
             "nameKo": "모래 폭풍의 얼굴",
             "baseType": "Chain Tiara",
             "baseTypeKo": "사슬 티아라",
@@ -73185,6 +73443,7 @@
           },
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -73219,6 +73478,7 @@
         "uniqueDetails": [
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -73233,6 +73493,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -73262,6 +73523,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -73292,6 +73554,7 @@
         "uniqueDetails": [
           {
             "name": "Luminous Pace",
+            "requiredLevel": 1,
             "nameKo": "빛나는 발걸음",
             "baseType": "Straw Sandals",
             "baseTypeKo": "짚 샌들",
@@ -73325,6 +73588,7 @@
         "uniqueDetails": [
           {
             "name": "Eye of Chayula",
+            "requiredLevel": 35,
             "nameKo": "차율라의 눈",
             "baseType": "Gold Amulet",
             "baseTypeKo": "황금 목걸이",
@@ -73340,6 +73604,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -73371,6 +73636,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -73386,6 +73652,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -73421,6 +73688,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -73438,6 +73706,7 @@
           },
           {
             "name": "Darkness Enthroned",
+            "requiredLevel": 62,
             "nameKo": "어둠에 대한 경외",
             "baseType": "Fine Belt",
             "baseTypeKo": "섬세한 허리띠",
@@ -73466,6 +73735,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -76788,6 +77058,7 @@
         "uniqueDetails": [
           {
             "name": "Tangletongue",
+            "requiredLevel": 26,
             "nameKo": "꼬인혀",
             "baseType": "Forked Spear",
             "baseTypeKo": "갈라진 창",
@@ -76806,6 +77077,7 @@
           },
           {
             "name": "Saitha's Spear",
+            "requiredLevel": 33,
             "nameKo": "사이타의 창",
             "baseType": "Barbed Spear",
             "baseTypeKo": "가시 돋친 창",
@@ -76841,6 +77113,7 @@
         "uniqueDetails": [
           {
             "name": "Lycosidae",
+            "requiredLevel": 28,
             "nameKo": "늑대 거미",
             "baseType": "Shield",
             "baseTypeKo": "성벽 거대 방패",
@@ -76857,6 +77130,7 @@
           },
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -76889,6 +77163,7 @@
         "uniqueDetails": [
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -76922,6 +77197,7 @@
         "uniqueDetails": [
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -76939,6 +77215,7 @@
           },
           {
             "name": "Queen of the Forest",
+            "requiredLevel": 51,
             "nameKo": "숲의 여왕",
             "baseType": "Smuggler Coat",
             "baseTypeKo": "밀수범 외투",
@@ -76971,6 +77248,7 @@
         "uniqueDetails": [
           {
             "name": "Hand of Wisdom and Action",
+            "requiredLevel": 33,
             "nameKo": "지혜와 행동의 손아귀",
             "baseType": "Variant: Pre 0.2.0",
             "baseTypeKo": "나선 싸개",
@@ -77001,6 +77279,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -77033,6 +77312,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -77047,6 +77327,7 @@
           },
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -77080,6 +77361,7 @@
         "uniqueDetails": [
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -77098,6 +77380,7 @@
           },
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -77131,6 +77414,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -77148,6 +77432,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -77178,6 +77463,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -80638,6 +80924,7 @@
         "uniqueDetails": [
           {
             "name": "Saitha's Spear",
+            "requiredLevel": 33,
             "nameKo": "사이타의 창",
             "baseType": "Barbed Spear",
             "baseTypeKo": "가시 돋친 창",
@@ -80656,6 +80943,7 @@
           },
           {
             "name": "Tangletongue",
+            "requiredLevel": 26,
             "nameKo": "꼬인혀",
             "baseType": "Forked Spear",
             "baseTypeKo": "갈라진 창",
@@ -80691,6 +80979,7 @@
         "uniqueDetails": [
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -80707,6 +80996,7 @@
           },
           {
             "name": "Svalinn",
+            "requiredLevel": 60,
             "nameKo": "스발린",
             "baseType": "Shield",
             "baseTypeKo": "도가니 거대 방패",
@@ -80740,6 +81030,7 @@
         "uniqueDetails": [
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -80773,6 +81064,7 @@
         "uniqueDetails": [
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -80790,6 +81082,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -80819,6 +81112,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -80851,6 +81145,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -80883,6 +81178,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -80900,6 +81196,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -80931,6 +81228,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -80946,6 +81244,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -80981,6 +81280,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -80998,6 +81298,7 @@
           },
           {
             "name": "Ryslatha's Coil",
+            "requiredLevel": 31,
             "nameKo": "리슬라사의 감개",
             "baseType": "Ornate Belt",
             "baseTypeKo": "화려한 허리띠",
@@ -81028,6 +81329,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -84485,6 +84787,7 @@
         "uniqueDetails": [
           {
             "name": "Riptide",
+            "requiredLevel": 65,
             "nameKo": "역류",
             "baseType": "Seaglass Spear",
             "baseTypeKo": "바다유리 창",
@@ -84503,6 +84806,7 @@
           },
           {
             "name": "Tangletongue",
+            "requiredLevel": 26,
             "nameKo": "꼬인혀",
             "baseType": "Forked Spear",
             "baseTypeKo": "갈라진 창",
@@ -84538,6 +84842,7 @@
         "uniqueDetails": [
           {
             "name": "Kaltenhalt",
+            "requiredLevel": 22,
             "nameKo": "붙잡은 냉기",
             "baseType": "Shield",
             "baseTypeKo": "이랑 버클러",
@@ -84556,6 +84861,7 @@
           },
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -84588,6 +84894,7 @@
         "uniqueDetails": [
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -84621,6 +84928,7 @@
         "uniqueDetails": [
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -84638,6 +84946,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -84667,6 +84976,7 @@
         "uniqueDetails": [
           {
             "name": "Grip of Winter",
+            "requiredLevel": 11,
             "nameKo": "겨울의 손아귀",
             "baseType": "Firm Bracers",
             "baseTypeKo": "굳건한 팔보호구",
@@ -84698,6 +85008,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -84730,6 +85041,7 @@
         "uniqueDetails": [
           {
             "name": "The Pandemonius",
+            "requiredLevel": 52,
             "nameKo": "대혼란",
             "baseType": "Lapis Amulet",
             "baseTypeKo": "청금석 목걸이",
@@ -84746,6 +85058,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -84777,6 +85090,7 @@
         "uniqueDetails": [
           {
             "name": "Call of the Brotherhood",
+            "requiredLevel": 32,
             "nameKo": "형제의 부름",
             "baseType": "Topaz Ring",
             "baseTypeKo": "토파즈 반지",
@@ -84793,6 +85107,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -84827,6 +85142,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -84857,6 +85173,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -88269,6 +88586,7 @@
         "uniqueDetails": [
           {
             "name": "Fury of the King",
+            "requiredLevel": 72,
             "nameKo": "왕의 광분",
             "baseType": "Ashbark Talisman",
             "baseTypeKo": "재껍질 부적",
@@ -88313,6 +88631,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -88346,6 +88665,7 @@
         "uniqueDetails": [
           {
             "name": "Kaom's Heart",
+            "requiredLevel": 67,
             "nameKo": "카옴의 심장",
             "baseType": "Conqueror Plate",
             "baseTypeKo": "정복자 판금 갑옷",
@@ -88360,6 +88680,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -88389,6 +88710,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -88422,6 +88744,7 @@
         "uniqueDetails": [
           {
             "name": "Birth of Fury",
+            "requiredLevel": 33,
             "nameKo": "광분의 탄생",
             "baseType": "Stone Greaves",
             "baseTypeKo": "돌 각반",
@@ -88457,6 +88780,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -88471,6 +88795,7 @@
           },
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -88505,6 +88830,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -88520,6 +88846,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -88555,6 +88882,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -88572,6 +88900,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -88602,6 +88931,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -92457,6 +92787,7 @@
         "uniqueDetails": [
           {
             "name": "Earthbound",
+            "requiredLevel": 55,
             "nameKo": "대지결속",
             "baseType": "Voltaic Staff",
             "baseTypeKo": "전도성 지팡이",
@@ -92475,6 +92806,7 @@
           },
           {
             "name": "Sanguine Diviner",
+            "requiredLevel": 2,
             "nameKo": "핏빛 예언자",
             "baseType": "Bone Wand",
             "baseTypeKo": "뼈 마법봉",
@@ -92508,6 +92840,7 @@
         "uniqueDetails": [
           {
             "name": "Rathpith Globe",
+            "requiredLevel": 75,
             "nameKo": "래스피스 구체",
             "baseType": "Sacred Focus",
             "baseTypeKo": "성스러운 집중구",
@@ -92525,6 +92858,7 @@
           },
           {
             "name": "The Eternal Spark",
+            "requiredLevel": 26,
             "nameKo": "영원한 불꽃",
             "baseType": "Crystal Focus",
             "baseTypeKo": "결정 집중구",
@@ -92557,6 +92891,7 @@
         "uniqueDetails": [
           {
             "name": "Crown of Eyes",
+            "requiredLevel": 45,
             "nameKo": "눈알 왕관",
             "baseType": "Vermeil Circlet",
             "baseTypeKo": "버메일 관",
@@ -92590,6 +92925,7 @@
         "uniqueDetails": [
           {
             "name": "Ghostwrithe",
+            "requiredLevel": 1,
             "nameKo": "유령의 몸서리",
             "baseType": "Tattered Robe",
             "baseTypeKo": "조각난 로브",
@@ -92604,6 +92940,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -92633,6 +92970,7 @@
         "uniqueDetails": [
           {
             "name": "Doedre's Tenure",
+            "requiredLevel": 16,
             "nameKo": "도이드리의 임기",
             "baseType": "Stitched Gloves",
             "baseTypeKo": "꿰맨 장갑",
@@ -92663,6 +93001,7 @@
         "uniqueDetails": [
           {
             "name": "Luminous Pace",
+            "requiredLevel": 1,
             "nameKo": "빛나는 발걸음",
             "baseType": "Straw Sandals",
             "baseTypeKo": "짚 샌들",
@@ -92696,6 +93035,7 @@
         "uniqueDetails": [
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -92712,6 +93052,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -92743,6 +93084,7 @@
         "uniqueDetails": [
           {
             "name": "Dream Fragments",
+            "requiredLevel": 12,
             "nameKo": "꿈의 조각",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -92758,6 +93100,7 @@
           },
           {
             "name": "Seed of Cataclysm",
+            "requiredLevel": 1,
             "nameKo": "대재앙의 씨앗",
             "baseType": "Lazuli Ring",
             "baseTypeKo": "청금석 반지",
@@ -92791,6 +93134,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -92821,6 +93165,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -96235,6 +96580,7 @@
         "uniqueDetails": [
           {
             "name": "Hysseg's Claw",
+            "requiredLevel": 16,
             "nameKo": "히세그의 발톱",
             "baseType": "Familial Talisman",
             "baseTypeKo": "가문의 부적",
@@ -96253,6 +96599,7 @@
           },
           {
             "name": "Fury of the King",
+            "requiredLevel": 72,
             "nameKo": "왕의 광분",
             "baseType": "Ashbark Talisman",
             "baseTypeKo": "재껍질 부적",
@@ -96297,6 +96644,7 @@
         "uniqueDetails": [
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -96332,6 +96680,7 @@
         "uniqueDetails": [
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -96345,6 +96694,7 @@
           },
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -96378,6 +96728,7 @@
         "uniqueDetails": [
           {
             "name": "Grip of Winter",
+            "requiredLevel": 11,
             "nameKo": "겨울의 손아귀",
             "baseType": "Firm Bracers",
             "baseTypeKo": "굳건한 팔보호구",
@@ -96409,6 +96760,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -96441,6 +96793,7 @@
         "uniqueDetails": [
           {
             "name": "The Pandemonius",
+            "requiredLevel": 52,
             "nameKo": "대혼란",
             "baseType": "Lapis Amulet",
             "baseTypeKo": "청금석 목걸이",
@@ -96457,6 +96810,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -96487,6 +96841,7 @@
         "uniqueDetails": [
           {
             "name": "Polcirkeln",
+            "requiredLevel": 12,
             "nameKo": "폴시르켈른",
             "baseType": "Sapphire Ring",
             "baseTypeKo": "사파이어 반지",
@@ -96503,6 +96858,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -96538,6 +96894,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -96555,6 +96912,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -96585,6 +96943,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -100524,6 +100883,7 @@
         "uniqueDetails": [
           {
             "name": "Viper's Pledge",
+            "requiredLevel": 39,
             "nameKo": "독사의 서약",
             "baseType": "Bloodletting Dagger",
             "baseTypeKo": "출혈 과다 단검",
@@ -100542,6 +100902,7 @@
           },
           {
             "name": "Belmund's Bane",
+            "requiredLevel": 61,
             "nameKo": "벨문드의 파멸",
             "baseType": "Winged Dagger",
             "baseTypeKo": "날개 달린 단검",
@@ -100560,6 +100921,7 @@
           },
           {
             "name": "Seske's Spoon",
+            "requiredLevel": 5,
             "nameKo": "세스케의 숟가락",
             "baseType": "Crone Knife",
             "baseTypeKo": "노파 단도",
@@ -100607,6 +100969,7 @@
         "uniqueDetails": [
           {
             "name": "Atsak's Sight",
+            "requiredLevel": 28,
             "nameKo": "아차크의 시야",
             "baseType": "Veiled Mask",
             "baseTypeKo": "장막 가면",
@@ -100623,6 +100986,7 @@
           },
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -100641,6 +101005,7 @@
           },
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -100674,6 +101039,7 @@
         "uniqueDetails": [
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -100691,6 +101057,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -100720,6 +101087,7 @@
         "uniqueDetails": [
           {
             "name": "Snakebite",
+            "requiredLevel": 33,
             "nameKo": "뱀 이빨",
             "baseType": "Spined Bracers",
             "baseTypeKo": "돌기 팔보호구",
@@ -100752,6 +101120,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Step",
+            "requiredLevel": 65,
             "nameKo": "앗지리의 걸음",
             "baseType": "Cinched Boots",
             "baseTypeKo": "단단히 묶은 장화",
@@ -100785,6 +101154,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -100816,6 +101186,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -100831,6 +101202,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -100866,6 +101238,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -100883,6 +101256,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -100913,6 +101287,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -104430,6 +104805,7 @@
         "uniqueDetails": [
           {
             "name": "Viper's Pledge",
+            "requiredLevel": 39,
             "nameKo": "독사의 서약",
             "baseType": "Bloodletting Dagger",
             "baseTypeKo": "출혈 과다 단검",
@@ -104448,6 +104824,7 @@
           },
           {
             "name": "Belmund's Bane",
+            "requiredLevel": 61,
             "nameKo": "벨문드의 파멸",
             "baseType": "Winged Dagger",
             "baseTypeKo": "날개 달린 단검",
@@ -104482,6 +104859,7 @@
         "uniqueDetails": [
           {
             "name": "Seske's Spoon",
+            "requiredLevel": 5,
             "nameKo": "세스케의 숟가락",
             "baseType": "Crone Knife",
             "baseTypeKo": "노파 단도",
@@ -104515,6 +104893,7 @@
         "uniqueDetails": [
           {
             "name": "Sandstorm Visage",
+            "requiredLevel": 52,
             "nameKo": "모래 폭풍의 얼굴",
             "baseType": "Chain Tiara",
             "baseTypeKo": "사슬 티아라",
@@ -104530,6 +104909,7 @@
           },
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -104565,6 +104945,7 @@
         "uniqueDetails": [
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -104582,6 +104963,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -104611,6 +104993,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Acuity",
+            "requiredLevel": 33,
             "nameKo": "앗지리의 예리함",
             "baseType": "Moulded Mitts",
             "baseTypeKo": "주조한 미트",
@@ -104644,6 +105027,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Step",
+            "requiredLevel": 65,
             "nameKo": "앗지리의 걸음",
             "baseType": "Cinched Boots",
             "baseTypeKo": "단단히 묶은 장화",
@@ -104661,6 +105045,7 @@
           },
           {
             "name": "Seven-League Step",
+            "requiredLevel": 1,
             "nameKo": "바람의 걸음",
             "baseType": "Featherweight Boots",
             "baseTypeKo": "초경량 장화",
@@ -104690,6 +105075,7 @@
         "uniqueDetails": [
           {
             "name": "Beacon of Azis",
+            "requiredLevel": 30,
             "nameKo": "아지스의 등불",
             "baseType": "Solar Amulet",
             "baseTypeKo": "태양의 목걸이",
@@ -104706,6 +105092,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -104737,6 +105124,7 @@
         "uniqueDetails": [
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -104755,6 +105143,7 @@
           },
           {
             "name": "Prized Pain",
+            "requiredLevel": 48,
             "nameKo": "귀한 고통",
             "baseType": "Iron Ring",
             "baseTypeKo": "철제 반지",
@@ -104788,6 +105177,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -104805,6 +105195,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -104835,6 +105226,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -108143,6 +108535,7 @@
         "uniqueDetails": [
           {
             "name": "Viper's Pledge",
+            "requiredLevel": 39,
             "nameKo": "독사의 서약",
             "baseType": "Bloodletting Dagger",
             "baseTypeKo": "출혈 과다 단검",
@@ -108161,6 +108554,7 @@
           },
           {
             "name": "Belmund's Bane",
+            "requiredLevel": 61,
             "nameKo": "벨문드의 파멸",
             "baseType": "Winged Dagger",
             "baseTypeKo": "날개 달린 단검",
@@ -108195,6 +108589,7 @@
         "uniqueDetails": [
           {
             "name": "Seske's Spoon",
+            "requiredLevel": 5,
             "nameKo": "세스케의 숟가락",
             "baseType": "Crone Knife",
             "baseTypeKo": "노파 단도",
@@ -108227,6 +108622,7 @@
         "uniqueDetails": [
           {
             "name": "Atsak's Sight",
+            "requiredLevel": 28,
             "nameKo": "아차크의 시야",
             "baseType": "Veiled Mask",
             "baseTypeKo": "장막 가면",
@@ -108260,6 +108656,7 @@
         "uniqueDetails": [
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -108273,6 +108670,7 @@
           },
           {
             "name": "Hyrri's Ire",
+            "requiredLevel": 73,
             "nameKo": "하이리의 노여움",
             "baseType": "Adorned Coat",
             "baseTypeKo": "치장된 외투",
@@ -108306,6 +108704,7 @@
         "uniqueDetails": [
           {
             "name": "Snakebite",
+            "requiredLevel": 33,
             "nameKo": "뱀 이빨",
             "baseType": "Spined Bracers",
             "baseTypeKo": "돌기 팔보호구",
@@ -108337,6 +108736,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Step",
+            "requiredLevel": 65,
             "nameKo": "앗지리의 걸음",
             "baseType": "Cinched Boots",
             "baseTypeKo": "단단히 묶은 장화",
@@ -108371,6 +108771,7 @@
         "uniqueDetails": [
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -108385,6 +108786,7 @@
           },
           {
             "name": "Serpent's Egg",
+            "requiredLevel": 35,
             "nameKo": "독사의 알",
             "baseType": "Gold Amulet",
             "baseTypeKo": "황금 목걸이",
@@ -108418,6 +108820,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -108433,6 +108836,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -108468,6 +108872,7 @@
         "uniqueDetails": [
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -108485,6 +108890,7 @@
           },
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -108515,6 +108921,7 @@
         "uniqueDetails": [
           {
             "name": "Melting Maelstrom",
+            "requiredLevel": 60,
             "nameKo": "녹아내리는 소용돌이",
             "baseType": "Ultimate Mana Flask",
             "baseTypeKo": "극한의 마나 플라스크",
@@ -112719,6 +113126,7 @@
         "uniqueDetails": [
           {
             "name": "Greentusk",
+            "requiredLevel": 10,
             "nameKo": "초록엄니",
             "baseType": "Sanctuary Sword",
             "baseTypeKo": "성역 칼날",
@@ -112736,6 +113144,7 @@
           },
           {
             "name": "Elysium",
+            "requiredLevel": 27,
             "nameKo": "극락",
             "baseType": "Sickle Sword",
             "baseTypeKo": "낫 검",
@@ -112771,6 +113180,7 @@
         "uniqueDetails": [
           {
             "name": "Svalinn",
+            "requiredLevel": 60,
             "nameKo": "스발린",
             "baseType": "Shield",
             "baseTypeKo": "도가니 거대 방패",
@@ -112788,6 +113198,7 @@
           },
           {
             "name": "Oaksworn",
+            "requiredLevel": 7,
             "nameKo": "참나무맹세",
             "baseType": "Shield",
             "baseTypeKo": "부적 문양 방패",
@@ -112821,6 +113232,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Disdain",
+            "requiredLevel": 40,
             "nameKo": "앗지리의 멸시",
             "baseType": "Gold Circlet",
             "baseTypeKo": "황금 관",
@@ -112836,6 +113248,7 @@
           },
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -112871,6 +113284,7 @@
         "uniqueDetails": [
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -112888,6 +113302,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -112918,6 +113333,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -112935,6 +113351,7 @@
           },
           {
             "name": "Atziri's Acuity",
+            "requiredLevel": 33,
             "nameKo": "앗지리의 예리함",
             "baseType": "Moulded Mitts",
             "baseTypeKo": "주조한 미트",
@@ -112967,6 +113384,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -112999,6 +113417,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -113016,6 +113435,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -113047,6 +113467,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -113062,6 +113483,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -113097,6 +113519,7 @@
         "uniqueDetails": [
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -113114,6 +113537,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -113144,6 +113568,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -117291,6 +117716,7 @@
         "uniqueDetails": [
           {
             "name": "Greentusk",
+            "requiredLevel": 10,
             "nameKo": "초록엄니",
             "baseType": "Sanctuary Sword",
             "baseTypeKo": "성역 칼날",
@@ -117308,6 +117734,7 @@
           },
           {
             "name": "Edge of Confluence",
+            "requiredLevel": 27,
             "nameKo": "합류의 칼날",
             "baseType": "Arced Blade",
             "baseTypeKo": "원호 칼날",
@@ -117335,12 +117762,12 @@
         ],
         "runeOrCore": "공속 룬",
         "uniqueOptions": [
-          "Elysium",
-          "Hiltless"
+          "Elysium"
         ],
         "uniqueDetails": [
           {
             "name": "Elysium",
+            "requiredLevel": 27,
             "nameKo": "극락",
             "baseType": "Sickle Sword",
             "baseTypeKo": "낫 검",
@@ -117354,22 +117781,6 @@
               "정확도 +(200—300)",
               "공격 속도 (10—15)% 증가",
               "효과 범위 (20—30)% 증가"
-            ],
-            "matched": true
-          },
-          {
-            "name": "Hiltless",
-            "nameKo": "고통의 검",
-            "baseType": "Arced Blade",
-            "baseTypeKo": "원호 칼날",
-            "itemClass": "Sword",
-            "itemClassKo": "양손 검",
-            "mods": [
-              "물리 피해 (90—130)% 증가",
-              "공격 속도 (8—12)% 증가",
-              "피투성이가 됨",
-              "피투성이를 소모하는 공격이 보유한 혈액상실 10당 3~6의 추가 물리 피해를 줌",
-              "공격 사용 시 생명력 최대치의 8%와 동일한 물리 피해를 받음이렇게 받은 물리 피해가 혈액상실 유발"
             ],
             "matched": true
           }
@@ -117392,6 +117803,7 @@
         "uniqueDetails": [
           {
             "name": "Alpha's Howl",
+            "requiredLevel": 61,
             "nameKo": "우두머리의 울부짖음",
             "baseType": "Plumed Cap",
             "baseTypeKo": "깃털 달린 모자",
@@ -117410,6 +117822,7 @@
           },
           {
             "name": "Starkonja's Head",
+            "requiredLevel": 50,
             "nameKo": "스타콘자의 머리",
             "baseType": "Leatherbound Hood",
             "baseTypeKo": "가죽묶음 두건",
@@ -117443,6 +117856,7 @@
         "uniqueDetails": [
           {
             "name": "Daresso's Defiance",
+            "requiredLevel": 58,
             "nameKo": "다레소의 저항",
             "baseType": "Gladiator Armour",
             "baseTypeKo": "검투사 방어구",
@@ -117460,6 +117874,7 @@
           },
           {
             "name": "Morior Invictus",
+            "requiredLevel": 65,
             "nameKo": "모리오르 인빅투스",
             "baseType": "Grand Regalia",
             "baseTypeKo": "우수한 예복",
@@ -117489,6 +117904,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -117521,6 +117937,7 @@
         "uniqueDetails": [
           {
             "name": "Wake of Destruction",
+            "requiredLevel": 16,
             "nameKo": "파괴의 경야",
             "baseType": "Secured Leggings",
             "baseTypeKo": "보안 레깅스",
@@ -117553,6 +117970,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -117570,6 +117988,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -117601,6 +118020,7 @@
         "uniqueDetails": [
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -117619,6 +118039,7 @@
           },
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -117651,6 +118072,7 @@
         "uniqueDetails": [
           {
             "name": "Headhunter",
+            "requiredLevel": 50,
             "nameKo": "헤드헌터",
             "baseType": "Heavy Belt",
             "baseTypeKo": "무거운 허리띠",
@@ -117668,6 +118090,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -117698,6 +118121,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
@@ -122221,6 +122645,7 @@
         "uniqueDetails": [
           {
             "name": "Greentusk",
+            "requiredLevel": 10,
             "nameKo": "초록엄니",
             "baseType": "Sanctuary Sword",
             "baseTypeKo": "성역 칼날",
@@ -122238,6 +122663,7 @@
           },
           {
             "name": "Hiltless",
+            "requiredLevel": 27,
             "nameKo": "고통의 검",
             "baseType": "Arced Blade",
             "baseTypeKo": "원호 칼날",
@@ -122265,12 +122691,12 @@
         ],
         "runeOrCore": "물리/저항 룬",
         "uniqueOptions": [
-          "Svalinn",
-          "Agnar"
+          "Svalinn"
         ],
         "uniqueDetails": [
           {
             "name": "Svalinn",
+            "requiredLevel": 60,
             "nameKo": "스발린",
             "baseType": "Shield",
             "baseTypeKo": "도가니 거대 방패",
@@ -122283,24 +122709,6 @@
               "방어도 (200—300)% 증가",
               "피해 막기 확률에 행운 적용",
               "피격을 막아낼 시 피해의 (0—20)%를 받음"
-            ],
-            "matched": true
-          },
-          {
-            "name": "Agnar",
-            "nameKo": "아그나",
-            "baseType": "Vampiric Longsword",
-            "baseTypeKo": "흡혈 장검",
-            "itemClass": "Sword",
-            "itemClassKo": "양손 검",
-            "mods": [
-              "스킬 부여: 레벨 3 아그나의 송곳니",
-              "물리 공격 피해의 (8—12)%를 생명력으로 흡수",
-              "이 무기로 명중 시 플레이어 레벨당 냉기 피해 (2—4)~(5—7) 추가",
-              "치명타 확률 +(5—8)%",
-              "치명타 피해 보너스 +(10—20)%",
-              "이 무기로 동결된 적 명중 시 50%의 냉기 저항 관통",
-              "이동 불가 축적 (50—100)% 증가"
             ],
             "matched": true
           }
@@ -122323,6 +122731,7 @@
         "uniqueDetails": [
           {
             "name": "Atziri's Disdain",
+            "requiredLevel": 40,
             "nameKo": "앗지리의 멸시",
             "baseType": "Gold Circlet",
             "baseTypeKo": "황금 관",
@@ -122338,6 +122747,7 @@
           },
           {
             "name": "Abyssus",
+            "requiredLevel": 58,
             "nameKo": "깊은 심연",
             "baseType": "Goliath Greathelm",
             "baseTypeKo": "골리앗 대헬름",
@@ -122373,6 +122783,7 @@
         "uniqueDetails": [
           {
             "name": "Daresso's Defiance",
+            "requiredLevel": 58,
             "nameKo": "다레소의 저항",
             "baseType": "Gladiator Armour",
             "baseTypeKo": "검투사 방어구",
@@ -122390,6 +122801,7 @@
           },
           {
             "name": "Belly of the Beast",
+            "requiredLevel": 33,
             "nameKo": "짐승의 소굴",
             "baseType": "Explorer Armour",
             "baseTypeKo": "탐험가 방어구",
@@ -122423,6 +122835,7 @@
         "uniqueDetails": [
           {
             "name": "Deathblow",
+            "requiredLevel": 33,
             "nameKo": "죽음의 일격",
             "baseType": "Doubled Gauntlets",
             "baseTypeKo": "이중 건틀릿",
@@ -122455,6 +122868,7 @@
         "uniqueDetails": [
           {
             "name": "Birth of Fury",
+            "requiredLevel": 33,
             "nameKo": "광분의 탄생",
             "baseType": "Stone Greaves",
             "baseTypeKo": "돌 각반",
@@ -122490,6 +122904,7 @@
         "uniqueDetails": [
           {
             "name": "The Anvil",
+            "requiredLevel": 18,
             "nameKo": "모루",
             "baseType": "Bloodstone Amulet",
             "baseTypeKo": "혈석 목걸이",
@@ -122507,6 +122922,7 @@
           },
           {
             "name": "Astramentis",
+            "requiredLevel": 24,
             "nameKo": "별의 보석",
             "baseType": "Stellar Amulet",
             "baseTypeKo": "별의 목걸이",
@@ -122538,6 +122954,7 @@
         "uniqueDetails": [
           {
             "name": "Ming's Heart",
+            "requiredLevel": 20,
             "nameKo": "밍의 심장",
             "baseType": "Amethyst Ring",
             "baseTypeKo": "자수정 반지",
@@ -122553,6 +122970,7 @@
           },
           {
             "name": "Thief's Torment",
+            "requiredLevel": 26,
             "nameKo": "도둑의 고통",
             "baseType": "Emerald Ring",
             "baseTypeKo": "에메랄드 반지",
@@ -122588,6 +123006,7 @@
         "uniqueDetails": [
           {
             "name": "Ryslatha's Coil",
+            "requiredLevel": 31,
             "nameKo": "리슬라사의 감개",
             "baseType": "Ornate Belt",
             "baseTypeKo": "화려한 허리띠",
@@ -122605,6 +123024,7 @@
           },
           {
             "name": "Ingenuity",
+            "requiredLevel": 55,
             "nameKo": "기발함",
             "baseType": "Utility Belt",
             "baseTypeKo": "특수 허리띠",
@@ -122635,6 +123055,7 @@
         "uniqueDetails": [
           {
             "name": "Olroth's Resolve",
+            "requiredLevel": 60,
             "nameKo": "올로스의 결의",
             "baseType": "Ultimate Life Flask",
             "baseTypeKo": "극한의 생명력 플라스크",
