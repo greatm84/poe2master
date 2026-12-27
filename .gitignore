@@ -1,0 +1,6 @@
+node_modules/
+dist/
+data/cache/user-state.json
+data/cache/window-state.json
+*.log
+.env*

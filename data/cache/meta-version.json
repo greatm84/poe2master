@@ -1,0 +1,149 @@
+{
+  "gameVersion": "1.0.1.2.2",
+  "expansionName": "Conquerors of Wraeclast (1.0 정식 출시 · 한글 클라이언트 기준)",
+  "baselineDate": "2026-12-25",
+  "upstreamLatestDate": "2026-12-24",
+  "lastSyncAtKst": "2026-12-25 08:02:48 KST",
+  "sources": [
+    {
+      "label": "PoE2DB 한국어 (인게임 공식 번역 DB)",
+      "sha": "v1.0.1.2.2",
+      "dateIso": "2026-12-24T23:02:48.319Z",
+      "dateKst": "2026-12-25",
+      "message": "한글 트리 5614노드 · 한글 젬 1350종 · 한글 고유 516종 동기화"
+    },
+    {
+      "label": "GGG 공식 패시브 트리",
+      "sha": "1a72b08",
+      "dateIso": "2026-12-23T21:32:56Z",
+      "dateKst": "2026-12-24",
+      "message": "1.0.1"
+    },
+    {
+      "label": "RePoE2 클라이언트 DB",
+      "sha": "a81cb43",
+      "dateIso": "2026-12-24T12:37:58Z",
+      "dateKst": "2026-12-24",
+      "message": "[skip ci] Export 1.0.1.2.2"
+    },
+    {
+      "label": "Path of Building PoE2",
+      "sha": "cce19dd",
+      "dateIso": "2026-12-24T13:48:53Z",
+      "dateKst": "2026-12-24",
+      "message": "Fix spelling of evadable"
+    }
+  ],
+  "counts": {
+    "treeNodes": 5624,
+    "treeEdges": 6566,
+    "releasedGems": 873,
+    "activeGems": 361,
+    "supportGems": 488,
+    "spiritGems": 24,
+    "uniques": 527,
+    "builds": 30
+  },
+  "referenceSites": [
+    {
+      "name": "PoE2DB 한국어 (인게임 한글 DB)",
+      "url": "https://poe2db.tw/kr/",
+      "category": "한국어 공식 클라이언트 데이터"
+    },
+    {
+      "name": "PoE2DB 한국어 패시브 스킬 트리",
+      "url": "https://poe2db.tw/kr/passive-skill-tree/",
+      "category": "한글 패시브 트리"
+    },
+    {
+      "name": "Maxroll.gg PoE 2 빌드 가이드",
+      "url": "https://maxroll.gg/poe2",
+      "category": "메타·레벨링"
+    },
+    {
+      "name": "Mobalytics PoE 2 빌드 허브",
+      "url": "https://mobalytics.gg/poe-2",
+      "category": "티어·플래너"
+    },
+    {
+      "name": "GGG 공식 패시브 트리 Export",
+      "url": "https://github.com/grindinggear/poe2-skilltree-export",
+      "category": "공식 트리 JSON"
+    },
+    {
+      "name": "RePoE2 클라이언트 데이터",
+      "url": "https://github.com/repoe-fork/poe2",
+      "category": "젬·고유아이템 JSON"
+    },
+    {
+      "name": "Path of Building PoE 2",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "category": "수치·모드 계산"
+    }
+  ],
+  "lastSyncDiff": [
+    "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+  ],
+  "syncHistory": [
+    {
+      "syncedAtKst": "2026-12-25 08:02:48 KST",
+      "gameVersion": "1.0.1.2.2",
+      "upstreamLatestDate": "2026-12-24",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    },
+    {
+      "syncedAtKst": "2026-12-25 07:48:53 KST",
+      "gameVersion": "1.0.1.2.2",
+      "upstreamLatestDate": "2026-12-24",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    },
+    {
+      "syncedAtKst": "2026-12-25 07:36:54 KST",
+      "gameVersion": "1.0.1.2.2",
+      "upstreamLatestDate": "2026-12-24",
+      "summary": "게임 버전 변경: 1.0.0.5.3 → 1.0.1.2.2 · 스킬/보조 젬 수: 871 → 873 · 고유 아이템 수: 530 → 527"
+    },
+    {
+      "syncedAtKst": "2026-12-20 00:39:31 KST",
+      "gameVersion": "1.0.0.5.3",
+      "upstreamLatestDate": "2026-12-19",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    },
+    {
+      "syncedAtKst": "2026-12-19 21:33:18 KST",
+      "gameVersion": "1.0.0.5.3",
+      "upstreamLatestDate": "2026-12-19",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    },
+    {
+      "syncedAtKst": "2026-12-19 21:18:59 KST",
+      "gameVersion": "1.0.0.5.3",
+      "upstreamLatestDate": "2026-12-19",
+      "summary": "게임 버전 변경: 1.0.0.4 → 1.0.0.5.3"
+    },
+    {
+      "syncedAtKst": "2026-12-15 23:05:22 KST",
+      "gameVersion": "1.0.0.4",
+      "upstreamLatestDate": "2026-12-15",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    },
+    {
+      "syncedAtKst": "2026-12-15 23:05:00 KST",
+      "gameVersion": "1.0.0.4",
+      "upstreamLatestDate": "2026-12-15",
+      "summary": "게임 버전 변경: 1.0.0.3.3 → 1.0.0.4 · 고유 아이템 수: 531 → 530"
+    },
+    {
+      "syncedAtKst": "2026-12-14 22:06:14 KST",
+      "gameVersion": "1.0.0.3.3",
+      "upstreamLatestDate": "2026-12-14",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    },
+    {
+      "syncedAtKst": "2026-12-14 22:05:45 KST",
+      "gameVersion": "1.0.0.3.3",
+      "upstreamLatestDate": "2026-12-14",
+      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    }
+  ]
+}
