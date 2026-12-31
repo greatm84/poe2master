@@ -1,4 +1,6 @@
 const { BrowserWindow, Tray, Menu, globalShortcut, screen, ipcMain, dialog, clipboard } = require('electron');
+const { inspectItem } = require('../server/loot.mjs');
+const { estimate, estimateRows } = require('../server/comparison.mjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { defaults, labels, detectLog, followLog, matches, validateKeys, gearCard } = require('./guide.cjs');
@@ -14,6 +16,9 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     validateKeys(saved.keys);
     prefs = { ...prefs, ...saved };
   } catch {}
+  let appraisal, revision = 0;
+  let pendingTrade;
+  const estimates = new Map();
   let data, zone = '', act = 0, mode = '', status = '', timer, stop, failed = [], target;
   let detected = detectLog();
   const gearOnly = ['slot','item','copy'];
@@ -32,10 +37,12 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
   panel.webContents.on('did-finish-load', () => { if (mode) render(); });
 
   function hide() {
+    revision++;
     clearTimeout(timer);
     if (mode === 'gear') releaseGear();
     mode = '';
     target = null;
+    appraisal = null;
     panel.hide();
   }
   function localQuests() {
@@ -46,6 +53,13 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     if (!mode || !data) return;
     const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
     panel.setPosition(area.x + (prefs.position === 'left' ? 20 : area.width - 410), area.y + 64);
+    if (mode === 'inspect') {
+      const key = prefs.keys.trade;
+      const hint = appraisal.search ? (key && !failed.includes(key) ? key : '트레이')+' 유사 매물 검색' : '참고용 · Ctrl+C 후 다시 감정';
+      panel.webContents.send('guide:draw', {...appraisal, hint, key:prefs.keys.inspect});
+      panel.showInactive();
+      return;
+    }
     const current = localQuests();
     const pending = guide.items.filter(q => q.priority === 'essential' && !data.completed.includes(q.id)
       && q.actNumber <= (act || data.act));
@@ -67,8 +81,10 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     panel.showInactive();
   }
   function show(next, temporary=false) {
+    revision++;
     clearTimeout(timer);
     if (mode === 'gear') releaseGear();
+    if (next !== 'inspect') appraisal = null;
     mode = next;
     if (mode === 'gear') {
       feedback = '';
@@ -92,8 +108,53 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     mode = '';
     menu();
   }
-  function action(name) {
+  async function action(name) {
     if (!prefs.enabled || !data) return;
+    const ticket = ++revision;
+    if (name === 'inspect' || name === 'trade') {
+      let result;
+      try {
+        const text = await clipboard.readText();
+        if (ticket !== revision) return;
+        result = inspectItem(text,data.loot || [],data.prices || {},data.threshold,data.market);
+        const now = Date.now();
+        for (const [url,value] of estimates) if (now>=value.until) estimates.delete(url);
+        if (name === 'trade') {
+          pendingTrade = null;
+          if (result.search) {
+            const {search,title} = result;
+            await require('electron').shell.openExternal(search.url);
+            if (ticket !== revision) return;
+            pendingTrade = {search,title,until:now+10*60000};
+            result = {title,rows:[['공식 거래소 · '+search.league,search.summary],
+              ['가격 비교', '가격과 화폐명이 포함된 매물 여러 건을 복사하고 '+(prefs.keys.inspect || '트레이 감정')+'를 누르세요.']]};
+          } else {
+            result.rows.unshift(['검색 조건 부족',data.market?'일반 베이스 또는 옵션이 있는 감정된 마법·희귀 장비를 복사하세요.':'시세 리그 연결을 확인하세요.']);
+          }
+        } else if (pendingTrade && pendingTrade.until>now && pendingTrade.search.league===data.market?.league &&
+                   !/^(?:아이템\s*)?(?:희귀도|등급|Rarity)\s*[:：]/im.test(text)) {
+          const {title,search} = pendingTrade;
+          const prices = estimate(text,data.market.rates);
+          if (prices) {
+            result = {title,rows:[...estimateRows(prices,data.threshold),[search.league,search.summary]]};
+            if (prices.count>=3) estimates.set(search.url,{prices,until:now+15*60000});
+            pendingTrade = null;
+          } else {
+            result = {title,rows:[['가격 인식 실패','화폐명을 포함해 한 줄에 한 가격씩 복사하세요. 예) 12 엑잘, 1 Divine Orb']]};
+          }
+        } else {
+          pendingTrade = null;
+          const cached = estimates.get(result.search?.url);
+          if (cached) result.rows.unshift(...estimateRows(cached.prices,data.threshold),['최근 15분 · 같은 검색 조건',result.search.summary]);
+        }
+      } catch {
+        result = {title:'감정 실패', rows:[['클립보드 또는 브라우저 확인','장비를 Ctrl+C로 다시 복사해 주세요.']]};
+      }
+      if (ticket !== revision) return;
+      if (mode === name && JSON.stringify(result) === JSON.stringify(appraisal)) hide();
+      else { appraisal = result; show(name,true); }
+      return;
+    }
     if (gearOnly.includes(name)) {
       if (mode !== 'gear' || !panel.isVisible()) return;
       feedback = '';
@@ -101,8 +162,14 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
       if (name === 'item') item++;
       if (name === 'copy') {
         const card = gearCard(data,slot,item);
-        if (card.name) clipboard.writeText(card.name);
-        feedback = card.name ? '이름 복사 완료 · 거래소에서 Ctrl+V' : '현재 레벨의 복사 가능한 고유 장비 없음';
+        try {
+          if (card.name) await clipboard.writeText(card.name);
+          if (ticket !== revision) return;
+          feedback = card.name ? '이름 복사 완료 · 거래소에서 Ctrl+V' : '현재 레벨의 복사 가능한 고유 장비 없음';
+        } catch {
+          if (ticket !== revision) return;
+          feedback = '클립보드에 복사하지 못했습니다.';
+        }
       }
       render();
       return;
@@ -190,6 +257,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     });
   }
   handle('state', value => {
+    if (value.market?.league!==data?.market?.league) pendingTrade=null;
     if (value.id !== data?.id || value.level !== data?.level) { slot = item = 0; feedback = ''; }
     data = value;
     if (mode) render();
@@ -206,6 +274,7 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
   monitor();
   if (failed.length) main.webContents.once('did-finish-load', settings);
   return () => {
+    revision++;
     stop?.();
     clearTimeout(timer);
     globalShortcut.unregisterAll();

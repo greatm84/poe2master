@@ -3,9 +3,9 @@ const path = require('node:path');
 const { StringDecoder } = require('node:string_decoder');
 
 const defaults = { quest: 'Alt+Q', done: 'Alt+W', gems: 'Alt+E', pending: 'Alt+R',
-  gear:'Alt+G', slot:'Alt+N', item:'Alt+M', copy:'Alt+C' };
+  inspect:'Alt+I', trade:'Alt+T', gear:'Alt+G', slot:'Alt+N', item:'Alt+M', copy:'Alt+C' };
 const labels = { quest: '현재 지역 퀘스트', done: '첫 퀘스트 완료', gems: '빌드 스킬 젬', pending: '미완료 필수 퀘스트',
-  gear:'부위별 추천 장비', slot:'다음 부위', item:'다음 고유 장비', copy:'거래소용 이름 복사' };
+  inspect:'복사한 아이템 감정', trade:'유사 매물 검색', gear:'부위별 추천 장비', slot:'다음 부위', item:'다음 고유 장비', copy:'거래소용 이름 복사' };
 function gearCard(data, slot, item) {
   const eq = data.gear[slot];
   const eligible = eq.uniqueDetails.filter(u => u.matched && u.requiredLevel <= data.level);

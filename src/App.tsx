@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { VideoLink } from './components/RecommendationDetails';
 import { GitFork, Flame, Shield, FlaskConical, Award, ScrollText, Columns2, Maximize2 } from 'lucide-react';
 import {
   ActQuestGuideData,
@@ -22,12 +23,14 @@ import { ClassSelectorStrip } from './components/ClassSelectorStrip';
 import { LevelProgressionBar } from './components/LevelProgressionBar';
 import { PassiveTreeCanvas } from './components/PassiveTreeCanvas';
 import { SkillGemLinksPanel } from './components/SkillGemLinksPanel';
+import { LootPanel, useLoot } from './components/LootPanel';
 import { EquipmentGuidePanel } from './components/EquipmentGuidePanel';
 import { SynergyLabPanel } from './components/SynergyLabPanel';
 import { ActQuestsPanel, getActIdForLevel } from './components/ActQuestsPanel';
 import { VersionSyncModal } from './components/VersionSyncModal';
+import { createLevelGuide, pointsAt, stageAt } from './utils/playerLeveling.mjs';
 
-const VALID_TABS: DashboardTabKey[] = ['split', 'skills', 'tree', 'gear', 'synergy', 'quests'];
+const VALID_TABS: DashboardTabKey[] = ['split', 'skills', 'tree', 'gear', 'loot', 'synergy', 'quests'];
 
 export function App() {
   const [initialView] = useState(() => loadLocalViewState());
@@ -37,6 +40,7 @@ export function App() {
   const [builds, setBuilds] = useState<ClassBuild[]>([]);
   const [tree, setTree] = useState<PassiveTreeData | null>(null);
   const [gems, setGems] = useState<GemRecord[]>([]);
+  const [gemIndex,setGemIndex]=useState<Record<string,GemRecord>>({});
   const [uniques, setUniques] = useState<UniqueRecord[]>([]);
   const [actQuests, setActQuests] = useState<ActQuestGuideData | null>(null);
   const [completedQuestsByBuild, setCompletedQuestsByBuild] = useState<Record<string, string[]>>(
@@ -60,10 +64,11 @@ export function App() {
   const [lastBuildByClass, setLastBuildByClass] = useState<Record<string, string>>(
     () => initialView.lastBuildByClass || {}
   );
-  const [characterLevel, setCharacterLevel] = useState<number>(() => {
+  const [guideLevel, setCharacterLevel] = useState<number>(() => {
     const lv = initialView.characterLevel;
     return typeof lv === 'number' && lv >= 1 && lv <= 95 ? lv : 2;
   });
+  const loot = useLoot(builds, selectedBuildId, initialView.loot, uniques);
   const [activeTab, setActiveTab] = useState<DashboardTabKey>(() => {
     return initialView.activeTab && VALID_TABS.includes(initialView.activeTab)
       ? initialView.activeTab
@@ -107,6 +112,7 @@ export function App() {
           const srv = await fetchServerViewState();
           if (!alive) return;
           if (srv?.selectedBuildId && bootBuilds.some((b) => b.id === srv.selectedBuildId)) {
+            if (srv.loot) loot.restore(srv.loot);
             setSelectedBuildId(srv.selectedBuildId);
             if (srv.lastBuildByClass && typeof srv.lastBuildByClass === 'object') {
               setLastBuildByClass(srv.lastBuildByClass);
@@ -155,6 +161,7 @@ export function App() {
         if (!alive) return;
         setTree(treeRes);
         setGems(gemsRes.list || []);
+        setGemIndex(gemsRes.byId || {});
         setUniques(uniqRes.list || []);
       } catch (err: any) {
         if (alive) setErrorMsg(`초기 데이터를 불러오지 못했습니다: ${err?.message || err}`);
@@ -172,7 +179,8 @@ export function App() {
     saveLocalViewState({
       selectedBuildId,
       lastBuildByClass,
-      characterLevel,
+      characterLevel:guideLevel,
+      loot:loot.settings,
       activeTab,
       showEnglishSub,
       completedQuestsByBuild,
@@ -185,7 +193,8 @@ export function App() {
   }, [
     selectedBuildId,
     lastBuildByClass,
-    characterLevel,
+    guideLevel,
+    loot.settings,
     activeTab,
     showEnglishSub,
     completedQuestsByBuild,
@@ -248,6 +257,7 @@ export function App() {
     }
     if (treeRes) setTree(treeRes);
     if (gemsRes?.list) setGems(gemsRes.list);
+    if (gemsRes?.byId) setGemIndex(gemsRes.byId);
     if (uniqRes?.list) setUniques(uniqRes.list);
     return boot?.meta as MetaVersion | undefined;
   }, []);
@@ -272,6 +282,7 @@ export function App() {
       }
       if (data.tree) setTree(data.tree);
       if (data.gems?.list) setGems(data.gems.list);
+      if (data.gems?.byId) setGemIndex(data.gems.byId);
       if (data.uniques?.list) setUniques(data.uniques.list);
       showToast(`로컬 데이터 새로고침 완료 · v${data.meta?.gameVersion || ''} (${data.meta?.baselineDate || ''} 기준)`);
     } catch (err: any) {
@@ -295,6 +306,7 @@ export function App() {
       setBuilds(data.builds || []);
       setTree(data.tree);
       setGems(data.gems?.list || []);
+      setGemIndex(data.gems?.byId || {});
       setUniques(data.uniques?.list || []);
       showToast(
         `동기화 완료 · v${data.meta.gameVersion} (${data.meta.baselineDate} 기준) — ${data.meta.lastSyncDiff?.[0] || ''}`
@@ -323,6 +335,16 @@ export function App() {
 
       source.addEventListener('connected', () => {
         if (!closed) setLiveConnected(true);
+      });
+
+      source.addEventListener('recommendations', async () => {
+        try {
+          const boot = await fetch('/api/bootstrap',{cache:'no-store'}).then(r=>r.json());
+          if (!closed && boot.ok) {
+            setBuilds(boot.builds);
+            setSelectedBuildId(current=>boot.builds.some((b:ClassBuild)=>b.id===current)?current:boot.builds[0]?.id || '');
+          }
+        } catch { /* Keep the current selection during a connection loss. */ }
       });
 
       source.addEventListener('sync-status', (ev) => {
@@ -402,11 +424,16 @@ export function App() {
     }
   };
 
+  const rawBuild=builds.find(b=>b.id===selectedBuildId) || builds[0] || null;
+  const customAscTier=rawBuild ? completedAscTierByBuild[rawBuild.id] : undefined;
+  const manualLevel=rawBuild?.player && typeof customAscTier==='number'?guideLevel:undefined;
   const selectedBuild = useMemo(
-    () => builds.find((b) => b.id === selectedBuildId) || builds[0] || null,
-    [builds, selectedBuildId]
+    () => createLevelGuide(rawBuild,tree,gemIndex,brackets,uniques,
+      manualLevel!=null && customAscTier!=null?{level:manualLevel,tier:customAscTier}:undefined),
+    [rawBuild,tree,gemIndex,brackets,uniques,manualLevel,customAscTier]
   );
 
+  const characterLevel=guideLevel;
   const activeBracket = useMemo(() => {
     return (
       brackets.find((b) => characterLevel >= b.minLevel && characterLevel <= b.maxLevel) ||
@@ -414,16 +441,12 @@ export function App() {
     );
   }, [brackets, characterLevel]);
 
-  const activeStage = useMemo(() => {
-    if (!selectedBuild || !activeBracket) return null;
-    return (
-      selectedBuild.stages.find((s) => s.bracketId === activeBracket.id) ||
-      selectedBuild.stages[0]
-    );
-  }, [selectedBuild, activeBracket]);
+  const activeStage = useMemo(()=>stageAt(selectedBuild,characterLevel,activeBracket),
+    [selectedBuild,characterLevel,activeBracket]);
 
   const mainPointsAllocated = useMemo(() => {
     if (!selectedBuild) return 0;
+    if (selectedBuild.player) return pointsAt(selectedBuild.treePath.orderedMainNodes.length,characterLevel);
     return Math.min(
       selectedBuild.treePath.orderedMainNodes.length,
       Math.max(1, Math.round((characterLevel - 1) * 1.22))
@@ -443,10 +466,11 @@ export function App() {
   }), []);
 
   useEffect(() => {
-    if (!selectedBuild || !activeStage) return;
+    if (!selectedBuild || !activeStage || (selectedBuild.player && !selectedBuild.progression)) return;
     getDesktopBridge()?.guideState({
       id:selectedBuild.id, build:selectedBuild.ascendancyNameKo, level:characterLevel,
-      gear:selectedBuild.equipmentSlots, gearAdvice:activeStage.gearAdvice,
+      loot:loot.items, prices:loot.prices, threshold:loot.threshold, market:loot.market,
+      gear:activeStage.equipment?.map(eq=>({...eq,uniqueDetails:eq.available?eq.uniqueDetails:[]})) ?? selectedBuild.equipmentSlots, gearAdvice:activeStage.gearAdvice,
       act:Number(getActIdForLevel(characterLevel).replace('act','')) || 7,
       completed:currentBuildCompletedQuests,
       gems:activeStage.skillLinks.filter(l=>l.sourceType==='skill_gem').map(l=>[
@@ -454,7 +478,7 @@ export function App() {
         [l.levelUpBadgeKo, l.supports.map(s=>s.nameKo).join(' · ')].filter(Boolean).join(' / ')
       ])
     });
-  },[selectedBuild,activeStage,characterLevel,currentBuildCompletedQuests]);
+  },[selectedBuild,activeStage,characterLevel,currentBuildCompletedQuests,loot.items,loot.prices,loot.threshold,loot.market]);
 
   const handleToggleQuest = (questId: string) => {
     if (!selectedBuild) return;
@@ -496,9 +520,8 @@ export function App() {
     return 4;
   }, [characterLevel]);
 
-  const customAscTier = selectedBuild ? completedAscTierByBuild[selectedBuild.id] : undefined;
   const effectiveAscTier = typeof customAscTier === 'number' ? customAscTier : autoAscTier;
-  const ascPointsAllocated = effectiveAscTier * 2;
+  const ascPointsAllocated = selectedBuild?.player ? Math.min(selectedBuild.treePath.orderedAscNodes.length,effectiveAscTier*2) : effectiveAscTier * 2;
   const currentBuildDisabledAscSkills = useMemo(() => {
     if (!selectedBuild) return [];
     return disabledAscSkillsByBuild[selectedBuild.id] || [];
@@ -547,7 +570,7 @@ export function App() {
     );
   }
 
-  if (!selectedBuild || !activeStage) {
+  if (!selectedBuild || !activeStage || (selectedBuild.player && !selectedBuild.progression)) {
     return (
       <div className="app-shell">
         <div className="poe-panel" style={{ padding: 40, textAlign: 'center', color: '#ebd08b' }}>
@@ -586,7 +609,7 @@ export function App() {
         <div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 6 }}>
             <span className="badge-tier" style={{ fontSize: 12 }}>
-              {selectedBuild.tier} TIER 메타 추천
+              {selectedBuild.recommendation ? (selectedBuild.recommendation.variant?'같은 조합의 다른 세팅':`직업 내 ${selectedBuild.recommendation.rank}위`)+' · '+selectedBuild.recommendation.score+'점' : '기본 가이드'}
             </span>
             {selectedBuild.archetypeBadgeKo && (
               <span className="archetype-pill" style={{ fontSize: 11.5, padding: '2px 8px' }}>
@@ -631,6 +654,15 @@ export function App() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
+          {selectedBuild.player ? <div className="rank-detail">
+            <strong>Lv.{characterLevel} 자동 육성 가이드 · 원본 Lv.{selectedBuild.player.level}</strong>
+            <p>{activeStage.questFocus}</p>
+            <p>공개 PoB의 최종 세팅에서 추정한 순서입니다. 퀘스트와 전직 진행에 따라 실제 포인트가 달라질 수 있습니다.</p>
+            <a href={selectedBuild.player.url} target="_blank" rel="noopener noreferrer">PoB 원본 ↗</a>
+            <VideoLink href={selectedBuild.player.video}>관련 영상</VideoLink>
+            <a href={selectedBuild.player.index} target="_blank" rel="noopener noreferrer">수집 목록 ↗</a>
+          </div> : <>
+          <small style={{color:'#94a3b8'}}>기존 가이드 평가 · 자동 순위 계산에서 제외</small>
           <div className="rating-row">
             {[
               { label: '맵핑 속도', val: selectedBuild.ratings.clear },
@@ -650,16 +682,18 @@ export function App() {
             ))}
           </div>
 
+          </>}
           <div className="poe-card" style={{ padding: '10px 12px', fontSize: 12.5 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
               <span style={{ fontWeight: 700, color: '#34d399', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                <Award size={14} /> 핵심 패시브 경로 자동 검증 완료
+                <Award size={14} /> {selectedBuild.player ? '공개 PoB 패시브 · 무기 세트 포함' : '핵심 패시브 경로 자동 검증 완료'}
               </span>
               <span style={{ color: '#94a3b8', fontSize: 11.5 }}>
                 본트리 {selectedBuild.treePath.validation.mainPointCount}P · 전직 {selectedBuild.treePath.validation.ascPointCount}P
               </span>
             </div>
             <div style={{ color: '#cbd5e1', fontSize: 12 }}>
+              {selectedBuild.progression && <p style={{color:'#fbbf24'}}>경로 연결용 추가 {selectedBuild.treePath.added?.length}개 · 연결·선택 조건 등으로 제외 {selectedBuild.treePath.skipped?.length}개</p>}
               시너지 핵심:{' '}
               {selectedBuild.synergyPillars.map((p) => p.title.replace(/^\d+\.\s*/, '')).join(' · ')}
             </div>
@@ -713,7 +747,10 @@ export function App() {
           onClick={() => setActiveTab('gear')}
         >
           <Shield size={15} />
-          부위별 아이템 · 우선 옵션 · 고유 장비
+          부위별 장비 가이드
+        </button>
+        <button type="button" className={'tab-btn '+(activeTab==='loot'?'active':'')} onClick={()=>setActiveTab('loot')}>
+          <Award size={15}/> 아이템 감정 · 필터
         </button>
         <button
           type="button"
@@ -834,6 +871,7 @@ export function App() {
         {activeTab === 'gear' && (
           <EquipmentGuidePanel build={selectedBuild} stage={activeStage} level={characterLevel} showEnglishSub={showEnglishSub} />
         )}
+        {activeTab === 'loot' && <LootPanel {...loot}/>}
         {activeTab === 'synergy' && (
           <SynergyLabPanel
             build={selectedBuild}

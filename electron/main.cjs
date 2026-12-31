@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, shell, clipboard } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -13,6 +13,7 @@ const DEV_URL = process.env.POE2_DEV_URL || '';
 app.setAppUserModelId('com.poe2master.dashboard');
 
 let mainWindow = null;
+let webWindow = null;
 let serverInstance = null;
 let saveTimer = null;
 let currentAppUrl = '';
@@ -254,10 +255,126 @@ async function createMainWindow(targetUrl) {
     },
   });
 
-  // External links open in the user's default browser; app stays inside Electron
+  // Open external web and YouTube links inside an in-app browser window.
+  const openWebLink = async url => {
+    if (!/^https?:\/\//i.test(url)) return;
+    try {
+      if (!webWindow || webWindow.isDestroyed()) {
+        const hasWebIcon = fs.existsSync(ICON_PATH);
+        webWindow = new BrowserWindow({
+          title: 'PoE 2 마스터 · 웹 보기',
+          width: 1200,
+          height: 820,
+          minWidth: 720,
+          minHeight: 500,
+          backgroundColor: '#07080c',
+          icon: hasWebIcon ? ICON_PATH : undefined,
+          autoHideMenuBar: false,
+          webPreferences: {
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true,
+            spellcheck: false,
+          },
+        });
+        const webMenu = Menu.buildFromTemplate([
+          {
+            label: '탐색',
+            submenu: [
+              {
+                label: '뒤로',
+                accelerator: 'Alt+Left',
+                click: () => {
+                  if (webWindow && !webWindow.isDestroyed() && webWindow.webContents.canGoBack()) {
+                    webWindow.webContents.goBack();
+                  }
+                },
+              },
+              {
+                label: '앞으로',
+                accelerator: 'Alt+Right',
+                click: () => {
+                  if (webWindow && !webWindow.isDestroyed() && webWindow.webContents.canGoForward()) {
+                    webWindow.webContents.goForward();
+                  }
+                },
+              },
+              {
+                label: '새로고침',
+                accelerator: 'CmdOrCtrl+R',
+                click: () => {
+                  if (webWindow && !webWindow.isDestroyed()) {
+                    webWindow.webContents.reload();
+                  }
+                },
+              },
+              { type: 'separator' },
+              {
+                label: '주소 복사',
+                click: () => {
+                  if (webWindow && !webWindow.isDestroyed()) {
+                    clipboard.writeText(webWindow.webContents.getURL());
+                  }
+                },
+              },
+              {
+                label: '기본 브라우저로 열기',
+                click: () => {
+                  if (webWindow && !webWindow.isDestroyed()) {
+                    const current = webWindow.webContents.getURL();
+                    if (/^https?:\/\//i.test(current)) void shell.openExternal(current);
+                  }
+                },
+              },
+              { type: 'separator' },
+              { label: '창 닫기', accelerator: 'CmdOrCtrl+W', role: 'close' },
+            ],
+          },
+          {
+            label: '보기',
+            submenu: [
+              { role: 'zoomIn', label: '화면 확대' },
+              { role: 'zoomOut', label: '화면 축소' },
+              { role: 'resetZoom', label: '배율 초기화' },
+              { type: 'separator' },
+              { role: 'togglefullscreen', label: '전체 화면' },
+            ],
+          },
+        ]);
+        webWindow.setMenu(webMenu);
+        webWindow.webContents.setWindowOpenHandler(({ url: nextUrl }) => {
+          if (/^https?:\/\//i.test(nextUrl) && webWindow && !webWindow.isDestroyed()) {
+            void webWindow.loadURL(nextUrl);
+          }
+          return { action: 'deny' };
+        });
+        webWindow.webContents.on('will-navigate', (event, nextUrl) => {
+          if (!/^https?:\/\//i.test(nextUrl)) {
+            event.preventDefault();
+          }
+        });
+        webWindow.on('closed', () => {
+          webWindow = null;
+        });
+      }
+      if (webWindow.isMinimized()) webWindow.restore();
+      webWindow.show();
+      webWindow.focus();
+      await webWindow.loadURL(url);
+    } catch (err) {
+      if (!webWindow || webWindow.isDestroyed() || err?.code === 'ERR_ABORTED') return;
+      console.warn('[desktop] In-app link failed:', err.message);
+      if (!mainWindow || mainWindow.isDestroyed()) return;
+      await require('electron').dialog.showMessageBox(mainWindow, {
+        type: 'warning',
+        message: '앱 내 창에서 링크를 열지 못했습니다.',
+        detail: '아래 주소를 복사해 브라우저에서 직접 열어 주세요.\n' + url,
+      });
+    }
+  };
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (!isLocalAppUrl(url)) {
-      shell.openExternal(url);
+      void openWebLink(url);
       return { action: 'deny' };
     }
     return { action: 'allow' };
@@ -266,7 +383,7 @@ async function createMainWindow(targetUrl) {
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (!isLocalAppUrl(url)) {
       event.preventDefault();
-      shell.openExternal(url);
+      void openWebLink(url);
     }
   });
 
@@ -319,6 +436,7 @@ if (!gotLock) {
     if (shuttingDown) return;
     shuttingDown = true;
     disposeOverlay?.();
+    if (webWindow && !webWindow.isDestroyed()) webWindow.destroy();
     if (!serverInstance) return;
     event.preventDefault();
     try {

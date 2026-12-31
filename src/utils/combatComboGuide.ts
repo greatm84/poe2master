@@ -262,7 +262,6 @@ export function buildDynamicCombatCombo({
     isAscendancy?: boolean;
   }
 
-  const conduitTriggers = ['충전 베기', '칼날 도관', '강철 비'].filter((n) => ownedSet.has(n));
   const forgeTriggers = ['실혈', '꿰기', '천공', '모래돌풍', '내장 적출'].filter((n) => ownedSet.has(n));
 
   const classified: ClassifiedSkill[] = activeOwned.map((nameKo) => {
@@ -281,9 +280,7 @@ export function buildDynamicCombatCombo({
         return {
           nameKo,
           phase,
-          actionNote: conduitTriggers.length
-            ? `보스·정예 조우 직후 1순위 투척 설치 → [${conduitTriggers.join('·')}] 투사체 통과로 연쇄 번개 발동 (종료 후 재사용 회수)`
-            : '보스·정예 조우 직후 1순위 투척 설치 → 투사체·근접 타격으로 연쇄 번개 발동 (종료 후 재사용 회수)',
+          actionNote: '보스 앞에 먼저 투척 → 도관 타격 또는 화살·던진 창·석궁 볼트 통과 → 재사용해 회수',
           phaseLabel: '① 보스 시작 · 전직 설치',
           color: ascSkill.color,
           isAscendancy: true,
@@ -321,6 +318,17 @@ export function buildDynamicCombatCombo({
     const role = link?.role || '';
     const policy = link?.levelUpPolicy;
     const color = getColor(nameKo);
+
+    if (build.player && link?.triggeredBy && (ownedSet.has(link.triggeredBy) ||
+        stage.spiritSetup.some(g=>g.nameKo===link.triggeredBy))) {
+      return {nameKo,phase:4,color,phaseLabel:'연결 발동',actionNote:link.triggeredBy+' 연결 시 자동 발동 · 조건 확인'};
+    }
+    if (build.player && types.has('HasReservation') && !types.has('CreatesMinion')) {
+      return {nameKo,phase:1,color,phaseLabel:'상시 유지',actionNote:'정신력 여유 확인 후 한 번 활성화'};
+    }
+    if (build.player && types.has('Travel') && link!==stage.skillLinks[0]) {
+      return {nameKo,phase:3,color,phaseLabel:'위치 조정',actionNote:'위험 지역 이탈용으로 남겨 두세요'};
+    }
 
     // Persistent minions (keep above keep_low buff check and Detonator payoff check)
     if (types.has('Persistent') && types.has('CreatesMinion')) {
@@ -455,6 +463,15 @@ export function buildDynamicCombatCombo({
         phaseLabel: '설치·셋업',
         color,
       };
+    }
+
+    if (build.player) {
+      const primary=link===stage.skillLinks[0];
+      const actionNote=types.has('Channel')?'안전할 때 집중 유지 · 위험 시 중단':
+        types.has('Cooldown')?'사용 가능할 때 시전 후 재사용 대기':
+        types.has('Projectile')?'적 무리를 일렬로 두고 발사':types.has('Area')?'적이 모인 중심을 조준':
+        types.has('Melee')?'접근 후 짧게 공격하고 이동':'공격 후 다음 무리로 이동';
+      return {nameKo,phase:3,color,phaseLabel:primary?'주력 딜링':'보조 공격',actionNote};
     }
 
     // Phase 3: Main damage skill
@@ -672,7 +689,9 @@ export function buildDynamicCombatCombo({
     const mapP1 = phase1.filter((c) => shouldIncludeInMapping(c) && !getEngineTypes(c.nameKo).has('Mark'));
     const mapP2 = phase2.filter((c) => shouldIncludeInMapping(c) && c.nameKo !== '피뢰침').slice(0, 2);
     const mapP3 = phase3.filter(shouldIncludeInMapping);
-    const mapP4 = phase4.filter((c) => shouldIncludeInMapping(c) && (AOE_DETONATOR_NAMES.has(c.nameKo) || ascByName.get(c.nameKo)?.useInMapping));
+    const mapP4 = phase4.filter((c) => shouldIncludeInMapping(c) && (
+      (build.player && c.nameKo===stage.skillLinks[0]?.active.nameKo) ||
+      AOE_DETONATOR_NAMES.has(c.nameKo) || ascByName.get(c.nameKo)?.useInMapping));
 
     const mapPool = [...mapP1, ...mapP2, ...mapP3, ...mapP4];
     mappingSteps = (mapPool.length > 0 ? mapPool : classified).map((c) => ({
@@ -683,10 +702,15 @@ export function buildDynamicCombatCombo({
       isAscendancy: c.isAscendancy,
     }));
 
-    // Boss: full 1 -> 2 -> 3 -> 4
-    bossSteps = [...phase1, ...phase2, ...phase3, ...phase4].map((c) => ({
+    // Set up the thrown weapon before the attacks that interact with it.
+    const opener=(s:ClassifiedSkill)=>s.isAscendancy && ['폭풍이 치는 바다의 도관','녹아내린 신의 용광로'].includes(s.nameKo);
+    const bossOrder=[...phase1,...phase2,...phase3,...phase4];
+    bossSteps = [...bossOrder.filter(opener), ...bossOrder.filter(c=>!opener(c))].map((c) => ({
       skillNameKo: c.nameKo,
-      actionNote: c.actionNote,
+      actionNote: build.player && ['주력 딜링','보조 공격'].includes(c.phaseLabel)
+        ? (getEngineTypes(c.nameKo).has('Cooldown')?'재사용 대기 종료 후 빈틈에 사용':
+          getEngineTypes(c.nameKo).has('Channel')?'보스 공격 직후 집중 · 다음 예고에 중단':'보스 공격을 피한 뒤 집중 공격 · 다음 예고에 이동')
+        : c.actionNote,
       phaseLabel: c.phaseLabel,
       color: c.color,
       isAscendancy: c.isAscendancy,
@@ -704,6 +728,16 @@ export function buildDynamicCombatCombo({
   }
   if (bossSteps.length === 0) {
     bossSteps = [...mappingSteps];
+  }
+
+  if (build.player) {
+    const toggles=classified.filter(c=>c.phaseLabel==='상시 유지');
+    if (toggles.length) {
+      synergyTips.push('전투 전 한 번 활성화 · '+toggles.map(c=>c.nameKo).join(', ')+' (정신력이 부족하면 보유 체크에서 제외)');
+      const manual=(step:ComboStep)=>step.phaseLabel!=='상시 유지';
+      if (mappingSteps.some(manual)) mappingSteps=mappingSteps.filter(manual);
+      if (bossSteps.some(manual)) bossSteps=bossSteps.filter(manual);
+    }
   }
 
   // Class-specific helpful synergy tips based on checked gems
@@ -732,11 +766,7 @@ export function buildDynamicCombatCombo({
   // Ascendancy-granted skill operational tips
   if (ownedSet.has('폭풍이 치는 바다의 도관') && ascByName.has('폭풍이 치는 바다의 도관')) {
     synergyTips.push(
-      `사용 타이밍 — 일반 잡몹 팩은 주력기(회오리바람 등)로 빠르게 밀고, 정예·보스 조우 직후 가장 먼저 [폭풍이 치는 바다의 도관]을 보스 앞에 던져 설치하세요. 그 위로 ${
-        conduitTriggers.length
-          ? `[${conduitTriggers.join('·')}] 투사체가 통과하거나`
-          : '투사체가 통과하거나'
-      } 근접 타격하면 연쇄 번개가 폭발합니다. 무기 운용: ① 무기 세트 II 전용 지정(가장 추천, 주무기 공격 차단 없음) · ② 쌍수 단일 세트(처치 후 재사용 회수) · ③ 양손 검 단일 세트(투척 중 공격 불가 주의 — 세트 II 여분 근접 무기 필수).`
+      '일반 무리는 주력기로 처리하세요. 정예·보스 앞에서는 도관을 먼저 던지세요. 도관을 직접 타격하면 살아 있는 도관이 나타나며, 화살·던진 창·석궁 볼트를 통과시키면 연쇄 번개가 발동합니다. 양손검 한 세트라면 투척 후 공격할 무기가 없을 때 즉시 회수하세요.'
     );
   }
   if (ownedSet.has('녹아내린 신의 용광로') && ascByName.has('녹아내린 신의 용광로')) {

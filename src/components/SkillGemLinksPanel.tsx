@@ -1,3 +1,5 @@
+import { grantedSockets } from '../utils/playerLeveling.mjs';
+import { GemInvestment } from './GemInvestment';
 import React, { useMemo } from 'react';
 import {
   Zap,
@@ -127,9 +129,66 @@ interface SkillGemLinksPanelProps {
   onResetDisabledAscSkills?: () => void;
 }
 
-export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
+const PlayerProgression: React.FC<SkillGemLinksPanelProps> = (props) => {
+  const {build,showEnglishSub,characterLevel}=props;
+  if (!build.player) return null;
+  const guide=build.progression;
+  const lineage=new Set(props.gems.filter(g=>g.isLineage).map(g=>g.id));
+  const renderGem=(gem:{nameKo:string;nameEn:string;color:string;level?:number})=>
+    <span><i className={'gem-dot gem-'+gem.color}/>{gem.nameKo}
+      {showEnglishSub && gem.nameEn!==gem.nameKo && ' ('+gem.nameEn+')'}
+      {gem.level && gem.level>1 ? ' 젬 Lv.'+gem.level : ''}</span>;
+  return <section className="poe-panel rank-detail" style={{padding:15}}>
+    {guide && <>
+      <details open>
+        <summary>육성 중 주력기와 보조 젬 교체 순서</summary>
+        {guide.steps.filter((step,i,steps)=>{
+          const key=(s:typeof step)=>[s.skillLinks[0].active.id,...s.skillLinks[0].supports.map(x=>x.id)].join('/');
+          return !i || key(step)!==key(steps[i-1]);
+        }).map(step=><div key={step.minLevel} className="player-links">
+          <strong style={{color:(step.minLevel||1)<=characterLevel?'#6ee7b7':'#ebd08b'}}>Lv.{step.minLevel}</strong>
+          <span>{step.skillLinks[0].active.nameKo}</span>
+          {step.skillLinks[0].supports.map(g=><span key={g.id}><i className={'gem-dot gem-'+g.color}/>{g.nameKo}</span>)}
+        </div>)}
+      </details>
+      <h4>주력기 보조 젬 해금 · {guide.schedule[0].name}</h4>
+      <div className="player-links">{guide.supportSchedule.map((s,i)=><span key={i} style={{opacity:s.level && s.level<=characterLevel?1:0.7}}>
+        <i className={'gem-dot gem-'+s.color}/>{s.name} {s.level?'Lv.'+s.level+'↑ ':''}{s.condition}
+      </span>)}</div>
+      <p>등급별 최소 레벨입니다. 실제 연결에는 주력기 해금, 소켓과 능력치가 필요합니다. 조건이 맞지 않는 동안은 호환되는 낮은 등급이나 대체 보조 젬을 추천합니다.</p>
+      {build.treePath.ascNotables.filter(n=>n.choiceOptions?.length).map(n=>
+        <details key={n.id} open>
+          <summary>{n.trialTier}차 전직 · {n.name} · {n.choiceGuide?.recommendedLabelKo || '선택 확인 필요'}</summary>
+          {n.choiceGuide && <p>{n.choiceGuide.reasonKo}</p>}
+          {n.choiceOptions?.map(o=><p key={o.key}>
+            <strong>{o.key===n.choiceGuide?.recommendedKey?'추천 · ':''}{o.labelKo}</strong> {o.descriptionKo || o.stats.join(' ')}
+          </p>)}
+        </details>)}
+      <details open><summary>스킬 해금 순서 · 전직 레벨은 예상치</summary>
+        {[...guide.schedule].sort((a,b)=>(a.level??999)-(b.level??999)).map((g,i)=><div key={i} className="player-links">
+          <strong style={{color:g.level && g.level<=characterLevel?'#6ee7b7':'#fbbf24'}}>{g.level?'Lv.'+g.level:'조건부'}</strong>
+          {g.name} {g.condition}
+        </div>)}
+      </details>
+      <details><summary>원본 PoB의 장착 젬 보기 · Lv.{build.player.level}</summary>
+        {[...guide.snapshot.skillLinks.map(l=>({gem:l.active,supports:l.supports,inner:l.socketed})),
+          ...guide.snapshot.spiritSetup.map(g=>({gem:g,supports:g.supports,inner:undefined}))].map((l,i)=>
+          <div className="player-links" key={i}><strong>{renderGem(l.gem)}</strong>
+            {l.inner?.map((g,k)=><span key={k}>↳ {renderGem(g)}</span>)}
+            {l.supports?.map((g,k)=><span key={k}>— {renderGem(g)} <small>
+              {g.id && lineage.has(g.id)?'혈통 · 별도 획득':g.craftingLevel && g.reqCharLevel
+                ?'해금 Lv.'+g.reqCharLevel+' · '+g.craftingLevel+'등급':'획득 조건 확인'}
+            </small></span>)}</div>)}
+      </details>
+    </>}
+    <p>힘은 빨강, 민첩은 초록, 지능은 파랑입니다. 흰색은 색상 미확인 또는 공용 젬입니다.</p>
+  </section>;
+};
+
+export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => {
+  const {
   build,
-  stage,
+  stage: currentStage,
   characterLevel,
   gems,
   showEnglishSub,
@@ -142,7 +201,10 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
   disabledAscSkills,
   onToggleAscSkill,
   onResetDisabledAscSkills,
-}) => {
+  } = props;
+  const stage = useMemo(() => currentStage.optionalBasic && ownedSkills?.includes(currentStage.optionalBasic.active.nameKo)
+    ? {...currentStage, skillLinks:[...currentStage.skillLinks,currentStage.optionalBasic]}
+    : currentStage, [currentStage,ownedSkills]);
   const effectiveAscTier = ascTier ?? autoAscTier;
   const totalSpiritCost = stage.spiritSetup.reduce((acc, s) => acc + s.cost, 0);
   const baseSpirit = stage.bracket?.baseSpirit ?? 30;
@@ -232,10 +294,16 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
   }, [stageOrderedLinks, characterLevel]);
 
   const isCustomOwned = ownedSkills !== undefined;
-  const effectiveOwnedList = isCustomOwned ? ownedSkills! : autoOwnedSkillNames;
+  const effectiveOwnedList = useMemo(() => ownedSkills === undefined ? autoOwnedSkillNames :
+    build.player ? ownedSkills.filter(n => stageSkillNames.includes(n)) : ownedSkills,
+    [ownedSkills,autoOwnedSkillNames,build.player,stageSkillNames]);
   const effectiveOwnedSet = useMemo(() => new Set(effectiveOwnedList), [effectiveOwnedList]);
 
   const disabledAscSet = useMemo(() => new Set(disabledAscSkills || []), [disabledAscSkills]);
+  const enabledAscSkills = useMemo(
+    () => unlockedAscSkills.filter(sk => sk.usageMode !== 'active' || !disabledAscSet.has(sk.nameKo)),
+    [unlockedAscSkills,disabledAscSet]
+  );
   const enabledActiveAscNames = useMemo(
     () => unlockedActiveAscSkills.filter((sk) => !disabledAscSet.has(sk.nameKo)).map((sk) => sk.nameKo),
     [unlockedActiveAscSkills, disabledAscSet]
@@ -283,10 +351,18 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
         ownedSkillNames: comboOwnedList,
         gems,
         characterLevel,
-        unlockedAscSkills,
+        unlockedAscSkills:enabledAscSkills,
       }),
-    [build, stage, comboOwnedList, gems, characterLevel, unlockedAscSkills]
+    [build, stage, comboOwnedList, gems, characterLevel, enabledAscSkills]
   );
+
+  const rotation = useMemo(() => {
+    const full = dynamicCombo.isFullStageKit ? dynamicCombo : buildDynamicCombatCombo({
+      build,stage,ownedSkillNames:[...stageActiveSkillNames,...enabledActiveAscNames],gems,characterLevel,
+      unlockedAscSkills:enabledAscSkills,
+    });
+    return full.bossSteps.map(s=>s.skillNameKo).join(' → ');
+  }, [build,stage,dynamicCombo,stageActiveSkillNames,gems,characterLevel,enabledActiveAscNames,enabledAscSkills]);
 
   const engravableLinks = useMemo(
     () => getCombatEngravings(build, stage, dynamicCombo),
@@ -323,7 +399,9 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
     return Array.from(byTier.values()).sort((a, b) => a.tier - b.tier);
   }, [gems, build.weaponTabKo, characterLevel, engravableLinks]);
 
-  const renderSupportChain = (sl: ResolvedSkillLink, isInherentCard: boolean) => (
+  const renderSupportChain = (sl: ResolvedSkillLink, isInherentCard: boolean) =>
+    isCustomOwned && !effectiveOwnedSet.has(sl.active.nameKo) && (sl.active.reqCharLevel??1)<=characterLevel
+      ? <small>미보유 · 체크하면 연결할 보조 젬이 표시됩니다.</small> : (
     <div className="gem-socket-chain">
       <div
         className="gem-chip active-gem"
@@ -343,7 +421,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
         )}
       </div>
 
-      {sl.supports.map((sup, sIdx) => {
+      {sl.supports.slice(0,isInherentCard?grantedSockets(characterLevel):undefined).map((sup, sIdx) => {
         const supTier = Math.max(1, sup.craftingLevel ?? 1);
         const supReqLv = sup.reqCharLevel ?? 1;
         const supLocked = supReqLv > characterLevel;
@@ -413,7 +491,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                 }}
               >
                 {dynamicCombo.isFullStageKit
-                  ? `구간 전체 완성 (${dynamicCombo.ownedCount}/${dynamicCombo.stageTotalCount})`
+                  ? `${build.player?'현재 해금분':'구간 전체'} 완성 (${dynamicCombo.ownedCount}/${dynamicCombo.stageTotalCount})`
                   : `보유 ${dynamicCombo.ownedCount}/${dynamicCombo.stageTotalCount} 맞춤 가이드`}
               </span>
               <span style={{ fontSize: 11, color: '#94a3b8' }}>
@@ -448,7 +526,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                     onResetDisabledAscSkills?.();
                   }}
                 >
-                  구간 전체
+                  {build.player?'현재 해금 전체':'구간 전체'}
                 </button>
               </div>
             )}
@@ -485,6 +563,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                   return (
                     <button
                       key={opt.tier}
+                      aria-pressed={active}
                       type="button"
                       onClick={() => onSetAscTier(opt.tier)}
                       style={{
@@ -544,6 +623,8 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                 return (
                   <button
                     key={nameKo}
+                    aria-pressed={checked}
+                    data-skill={nameKo}
                     type="button"
                     onClick={() => toggleOwnedSkill(nameKo)}
                     style={{
@@ -585,16 +666,22 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                         color: isSuperseded ? '#fbbf24' : checked ? '#6ee7b7' : '#64748b',
                       }}
                     >
-                      {isSuperseded ? '교체됨' : isInh ? '기본' : `Lv.${reqLv}`}
+                      {isSuperseded ? '교체됨' : isInh ? (sl.grantSourceKo?.includes('전직')?'전직':'기본') : `Lv.${reqLv}`}
                     </span>
                   </button>
                 );
               })}
+              {stage.optionalBasic && !effectiveOwnedSet.has(stage.optionalBasic.active.nameKo) &&
+                <button type="button" className="poe-btn-ghost" onClick={()=>toggleOwnedSkill(stage.optionalBasic!.active.nameKo)}>
+                  + 기본기 사용 · {stage.optionalBasic.active.nameKo}
+                </button>}
               {unlockedActiveAscSkills.map((sk) => {
                 const checked = !disabledAscSet.has(sk.nameKo);
                 return (
                   <button
                     key={`asc-${sk.nameKo}`}
+                    aria-pressed={checked}
+                    data-skill={sk.nameKo}
                     type="button"
                     onClick={() => onToggleAscSkill?.(sk.nameKo)}
                     style={{
@@ -622,7 +709,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
               })}
             </div>
 
-            {prevStageExtraSkills.length > 0 && (
+            {!build.player && prevStageExtraSkills.length > 0 && (
               <div
                 style={{
                   marginTop: 7,
@@ -694,7 +781,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                 }}
               >
                 <div style={{ fontSize: 11.5, fontWeight: 700, color: '#7dd3fc', marginBottom: 6 }}>
-                  일반 사냥 (맵핑)
+                  일반 사냥 (매핑)
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
                   {dynamicCombo.mappingSteps.map((step, idx) => (
@@ -812,18 +899,21 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                   <div>
                     <strong style={{ color: '#fcd34d' }}>미확보 구간 스킬:</strong>{' '}
                     {dynamicCombo.missingStageSkills
-                      .map((m) => `${m.nameKo}(Lv.${m.reqCharLevel} · ${m.craftingLevel}등급)`)
+                      .map((m) => {
+                        const source=inherentLinks.find(l=>l.active.nameKo===m.nameKo)?.grantSourceKo;
+                        return m.nameKo+' (Lv.'+m.reqCharLevel+' · '+(source||m.craftingLevel+'등급')+')';
+                      })
                       .join(', ')}
                   </div>
                   <div style={{ marginTop: 3 }}>
-                    <strong style={{ color: '#cbd5e1' }}>구간 완성 시 목표 콤보:</strong> {stage.rotation}
+                    <strong style={{ color: '#cbd5e1' }}>{build.player?'전부 확보한 뒤 보스전 순서':'구간 완성 시 목표 콤보'}</strong> {rotation}
                   </div>
                 </div>
               )}
 
               {dynamicCombo.isFullStageKit && (
                 <p style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: '#bae6fd' }}>
-                  <strong style={{ color: '#7dd3fc' }}>구간 요약:</strong> {stage.rotation}
+                  <strong style={{ color: '#7dd3fc' }}>{build.player?'보스전 요약':'구간 요약'}</strong> {rotation}
                 </p>
               )}
             </div>
@@ -835,6 +925,10 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
         </div>
       </div>
 
+      <GemInvestment key={build.id} buildId={build.id} stage={stage} gems={gems} level={characterLevel} maxTier={maxGemTierNow}
+        owned={effectiveOwnedSet} player={!!build.player} showEnglish={showEnglishSub}
+        enabledAscSkills={enabledAscSkills}/>
+      {build.player ? <PlayerProgression {...props}/> : <>
       {/* Support Gem Investment Priority Bar */}
       <div
         className="poe-card"
@@ -1091,7 +1185,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
 
                       {bs.optionalSupports && bs.optionalSupports.length > 0 && (
                         <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 600, color: '#94a3b8' }}>남는 보조 젬 옵션:</span>
+                          <span style={{ fontSize: 11.5, fontWeight: 600, color: '#94a3b8' }}>남는 보조 젬 후보 중 실제 빈 홈 수만큼 선택</span>
                           {bs.optionalSupports.map((sup, sIdx) => {
                             const supTier = Math.max(1, sup.craftingLevel ?? 1);
                             const supReqLv = sup.reqCharLevel ?? 1;
@@ -1144,11 +1238,10 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
         </div>
       )}
 
+      </>}
       {/* Section A2: Ascendancy-Granted Skills & Recommended Support Gems */}
-      {unlockedAscSkills.length > 0 && (() => {
-        const ascSocketsNow =
-          characterLevel >= 90 ? 5 : characterLevel >= 64 ? 4 : characterLevel >= 36 ? 3 : 2;
-        const ASC_SOCKET_UNLOCK_LV = [1, 1, 36, 64, 90];
+      {enabledAscSkills.length > 0 && (() => {
+        const ascSocketsNow=grantedSockets(characterLevel);
         return (
         <div
           className="poe-panel"
@@ -1184,7 +1277,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
           </div>
 
           <div style={{ display: 'grid', gap: 10 }}>
-            {unlockedAscSkills.map((sk: ResolvedAscendancySkill) => {
+            {enabledAscSkills.map((sk: ResolvedAscendancySkill) => {
               const modeBadge =
                 sk.usageMode === 'active'
                   ? { label: '단축키 필수 · 액티브', bg: 'rgba(16, 185, 129, 0.2)', border: 'rgba(52, 211, 153, 0.55)', color: '#6ee7b7' }
@@ -1195,6 +1288,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
               return (
                 <div
                   key={`${sk.nodeId}-${sk.nameKo}`}
+                  data-granted-skill={sk.nameKo}
                   className="poe-card"
                   style={{
                     padding: '12px 14px',
@@ -1271,6 +1365,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                     </p>
                   )}
 
+                  {sk.nameKo==='악마 신관' && <p>주문을 먼저 장착한 뒤 남는 홈에만 아래 후보를 넣으세요. 현재 {ascSocketsNow}홈을 주문으로 채웠다면 보조 젬은 보류합니다.</p>}
                   {sk.supports.length > 0 && (
                     <div className="gem-socket-chain">
                       <div
@@ -1286,26 +1381,19 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                           <span style={{ fontSize: 11, color: '#94a3b8', fontWeight: 400 }}>({sk.nameEn})</span>
                         )}
                       </div>
-                      {sk.supports.map((sup, sIdx) => {
+                      {sk.supports.slice(0,ascSocketsNow).map((sup, sIdx) => {
                         const supTier = Math.max(1, sup.craftingLevel ?? 1);
                         const supReqLv = sup.reqCharLevel ?? 1;
                         const supLocked = supReqLv > characterLevel;
-                        const slotUnlockLv = ASC_SOCKET_UNLOCK_LV[sIdx] ?? 90;
-                        const socketLocked = sIdx >= ascSocketsNow;
-                        const isDimmed = supLocked || socketLocked;
                         return (
                           <React.Fragment key={sIdx}>
                             <div className="gem-link-connector" />
                             <div
                               className="gem-chip"
-                              title={
-                                socketLocked
-                                  ? `${sup.supportText || sup.nameKo} (보조 ${supTier}등급 · Lv.${slotUnlockLv}에 ${sIdx + 1}번째 홈 자동 확장)`
-                                  : `${sup.supportText || sup.nameKo} (보조 ${supTier}등급 · Lv.${supReqLv} 해금)`
-                              }
+                              title={sup.supportText || sup.nameKo}
                               style={{
-                                opacity: isDimmed ? 0.65 : 1,
-                                borderStyle: isDimmed ? 'dashed' : 'solid',
+                                opacity: supLocked ? 0.65 : 1,
+                                borderStyle: supLocked ? 'dashed' : 'solid',
                               }}
                             >
                               <span className={`gem-dot gem-${sup.color}`} />
@@ -1322,21 +1410,6 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                               >
                                 {supTier}T
                               </span>
-                              {socketLocked && (
-                                <span
-                                  style={{
-                                    fontSize: 10,
-                                    padding: '0 4px',
-                                    borderRadius: 3,
-                                    background: 'rgba(245, 158, 11, 0.18)',
-                                    border: '1px solid rgba(251, 191, 36, 0.4)',
-                                    color: '#fcd34d',
-                                    fontWeight: 700,
-                                  }}
-                                >
-                                  Lv.{slotUnlockLv} 홈 확장
-                                </span>
-                              )}
                               {showEnglishSub && (
                                 <span style={{ fontSize: 10.5, color: '#64748b' }}>({sup.nameEn})</span>
                               )}
@@ -1426,6 +1499,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
         );
       })()}
 
+      {!build.player && <>
       {/* Section B: Engravable Uncut Skill Gems */}
       <div className="poe-panel" style={{ padding: 16 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 12 }}>
@@ -1500,7 +1574,9 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
             const policyStyle = LEVEL_UP_POLICY_STYLES[policy] || LEVEL_UP_POLICY_STYLES.priority_upgrade;
 
             let dynamicLevelUpBadge = sl.levelUpBadgeKo || '최우선 레벨업';
-            if (policy === 'priority_upgrade') {
+            if (sl.active.nameKo==='회오리바람') {
+              dynamicLevelUpBadge='초당 마나 유지 확인 후 강화 · 위의 마나 예산 참고';
+            } else if (policy === 'priority_upgrade') {
               if (!unlocked) {
                 dynamicLevelUpBadge = `Lv.${reqLv} 해금 후 최우선 레벨업`;
               } else if (maxGemTierNow > gemTier) {
@@ -1641,7 +1717,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
                       {dynamicLevelUpBadge}
                     </span>
                     <span style={{ fontSize: 11.5, color: '#cbd5e1', lineHeight: 1.45 }}>
-                      {sl.levelUpNote}
+                      {sl.active.nameKo==='회오리바람'?'포션에 의존한다면 등급을 유지하고, 적 무리 안에서만 짧게 회전하세요.':sl.levelUpNote}
                     </span>
                   </div>
                 )}
@@ -2037,6 +2113,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = ({
           </div>
         )}
       </div>
+      </>}
     </div>
   );
 };

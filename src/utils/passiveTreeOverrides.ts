@@ -1,4 +1,4 @@
-import { PassiveTreeData, TreeNode } from '../types';
+import type { PassiveTreeData, TreeNode } from '../types';
 
 function collectOverridePairs(
   overridePairs: Record<string, number> | never[] | undefined

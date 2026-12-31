@@ -1,4 +1,6 @@
 node_modules/
+data/cache/recommendation-sources.json*
+data/cache/player-exports.json*
 dist/
 data/cache/user-state.json
 data/cache/window-state.json

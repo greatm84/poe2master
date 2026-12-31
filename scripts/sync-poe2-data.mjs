@@ -1,9 +1,17 @@
-import { syncAllData } from '../server/syncService.mjs';
+import { syncAllData, CACHE_DIR } from '../server/syncService.mjs';
+import { refreshEvidence } from '../server/recommendationSync.mjs';
+import { rankBuilds } from '../server/recommendations.mjs';
+import { refreshPlayers, loadPlayers } from '../server/playerExports.mjs';
 import { checkSkillLinkSemantics, checkSupportCompatibility } from '../server/gemCompatibility.mjs';
 
 console.log('=== PoE 2 Master Data Sync Starting ===');
 const start = Date.now();
 const result = await syncAllData({ force: true });
+const evidence = await refreshEvidence(result,CACHE_DIR,{force:true});
+const players=await refreshPlayers(result,CACHE_DIR,new AbortController().signal).catch(()=>loadPlayers(CACHE_DIR,result.meta.gameVersion));
+for (const b of rankBuilds(result,evidence,players).filter(x=>x.recommendation.rank===1 && !x.recommendation.variant)) {
+  console.log(b.classNameKo,b.buildTitleKo,b.recommendation.score);
+}
 const elapsed = ((Date.now() - start) / 1000).toFixed(2);
 
 console.log(`Sync completed in ${elapsed}s`);

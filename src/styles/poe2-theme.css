@@ -354,6 +354,18 @@ body,
 }
 
 /* Build Hero + Level Bar */
+.rank-detail { color:#bac6d7; font-size:12px; line-height:1.65; overflow-wrap:anywhere; }
+.rank-detail summary { cursor:pointer; padding:4px 0; color:#c8d5e6; }
+.rank-detail strong { color:#ebd08b; }
+.other-builds {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.other-builds button[aria-pressed=true] {border-color:#ebd08b;color:#ebd08b;}
+.player-links {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #303b4c;}
+.player-links span {display:inline-flex;gap:5px;align-items:center;color:#d2deed;}
+.rank-detail em { color:#fbbf24; font-style:normal; }
+.rank-detail a { color:#7dd3fc; margin-right:6px; }
+.rank-detail p, .rank-detail ul { margin:5px 0 8px; }
+.rank-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); gap:10px; margin:8px 0 12px; }
+.rank-columns section { padding:12px; background:#101622; border:1px solid #303b4c; border-radius:6px; }
 .hero-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

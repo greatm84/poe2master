@@ -51,11 +51,13 @@ export interface LevelBracket {
   mainPointsHint: string;
   ascPoints: number;
   supportSockets: number;
+  maxSupportTier?: number;
   baseSpirit: number;
   campaignMilestone: string;
 }
 
 export interface ResolvedSupportGem {
+  level?:number;
   query: string;
   id: string | null;
   nameEn: string;
@@ -69,6 +71,7 @@ export interface ResolvedSupportGem {
 }
 
 export interface ResolvedActiveGem {
+  level?:number;
   query: string;
   id: string | null;
   nameEn: string;
@@ -84,6 +87,9 @@ export interface ResolvedActiveGem {
 export type GemLevelUpPolicy = 'priority_upgrade' | 'optional_upgrade' | 'keep_low' | 'item_level';
 
 export interface ResolvedSkillLink {
+  trial?:number;
+  triggeredBy?: string;
+  socketed?:ResolvedActiveGem[];
   role: string;
   sourceType?: 'item_inherent' | 'skill_gem';
   grantSourceKo?: string | null;
@@ -173,12 +179,16 @@ export interface SupportAttributeSummary {
 }
 
 export interface BuildStage {
+  equipment?:EquipmentSlotGuide[];
+  minLevel?:number;
+  useStarter?:boolean;
   bracketId: string;
   bracket?: LevelBracket;
   questFocus: string;
   skillLinks: ResolvedSkillLink[];
   spiritSetup: ResolvedSpiritGem[];
   unusedBasicSkills?: ResolvedBasicSkillGuide[];
+  optionalBasic?: ResolvedSkillLink;
   ascendancySkills?: ResolvedAscendancySkill[];
   supportAttributeSummary?: SupportAttributeSummary;
   rotation: string;
@@ -198,6 +208,11 @@ export interface UniqueDetail {
 }
 
 export interface EquipmentSlotGuide {
+  itemLevelReq?:number;
+  originalBase?:string;
+  originalMods?:string[];
+  alternative?:string;
+  available?:boolean;
   slot: string;
   baseType: string;
   priorityMods: string[];
@@ -241,6 +256,7 @@ export interface AscNodeChoiceGuide {
 }
 
 export interface AscNotable {
+  choiceOptions?: TreeNodeChoiceOption[];
   id: string;
   order: number;
   trialTier: number;
@@ -260,6 +276,8 @@ export interface AttributeNodeChoice {
 }
 
 export interface BuildTreePath {
+  added?:string[];
+  skipped?:string[];
   startNodeId: string;
   ascStartId: string;
   ascendancyId: string;
@@ -298,6 +316,25 @@ export interface BuildTreePath {
 }
 
 export interface ClassBuild {
+  progression?:{
+    snapshot:BuildStage;
+    steps:BuildStage[];
+    schedule:{name:string;level?:number;condition?:string}[];
+    supportSchedule:{name:string;color:string;level?:number;condition?:string}[];
+  };
+  player?:{ level:number; url:string; index:string; video:string; at:number };
+  recommendation?: {
+    samples:number; matching:number; playersAt?:number; playerStale:boolean; fallbackVideo:boolean; variant:boolean;
+    rank:number; score:number; usage:number; media:number; simulation:number; difference?:number[];
+    league?:string; top:number; total?:number; share?:number; version:string; guideCount:number;
+    partial:boolean; stale:boolean; metaAt?:number; guidesAt?:number; skillsAt?:number;
+    sources:{meta:string; guides:string; skills:string};
+    guide?:{videos:number; links:string[]; video?:string; url:string};
+    sim:{skill:string; hit:number|null; pool:number; damage:number; speed:number; matched:number; supports:string[];
+      contributions?:{name:string;nameKo:string;delta:number;count:number}[];
+      gain:number; items:string[]; effects:string[]; conditional:string[]; alternatives:string[]; multiplier:number;
+      profile?:{base:number;ms:number;dot?:boolean}};
+  };
   id: string;
   classId: string;
   classNameKo: string;
@@ -389,6 +426,9 @@ export interface PassiveTreeData {
 }
 
 export interface GemRecord {
+  manaByTier?: (number|null)[];
+  manaPerSecond?: boolean;
+  costMultiplier?: number;
   id: string;
   nameEn: string;
   nameKo: string;

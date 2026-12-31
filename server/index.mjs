@@ -9,6 +9,10 @@ import { CACHE_DIR, readCachedData, syncAllData } from './syncService.mjs';
 import { LEVEL_BRACKETS } from './buildDefinitions.mjs';
 import { analyzeSynergy } from './synergyEngine.mjs';
 import { ACT_QUEST_GUIDE } from './actQuestsData.mjs';
+import { createMarket } from './market.mjs';
+import { rankBuilds } from './recommendations.mjs';
+import { latestVersion, readEvidence, refreshEvidence } from './recommendationSync.mjs';
+import { loadPlayers, refreshPlayers } from './playerExports.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,6 +92,48 @@ export async function createDashboardServer(options = {}) {
   let isSyncing = false;
   let reloadInFlight = null;
   const serverStartedAt = new Date().toISOString();
+  let evidence = await readEvidence(CACHE_DIR,state.meta.gameVersion);
+  let players=await loadPlayers(CACHE_DIR,state.meta.gameVersion);
+  let ranked = rankBuilds(state,evidence,players);
+  let collection;
+  async function updatePlayers() {
+    if (options.checkForUpdates===false || collection?.version===state.meta.gameVersion) return;
+    collection?.controller.abort();
+    const controller=new AbortController();
+    const version=state.meta.gameVersion;
+    collection={controller,version};
+    try {
+      let next;
+      try { next=await refreshPlayers(state,CACHE_DIR,controller.signal); }
+      catch (err) {
+        if (controller.signal.aborted) return;
+        console.warn('[player builds]',err.message);
+        next={...await loadPlayers(CACHE_DIR,version),stale:true};
+      }
+      if (controller.signal.aborted || state.meta.gameVersion!==version) return;
+      if (players?.at===next.at && !!players?.stale===!!next.stale) return;
+      const result=rankBuilds(state,evidence,next);
+      players=next;
+      ranked=result;
+      broadcastEvent('recommendations',{version});
+    } catch (err) { console.warn('[player builds]',err.message); }
+    finally { if (collection?.controller===controller) collection=null; }
+  }
+  let refreshQueue = Promise.resolve();
+  function updateRecommendations(force=false) {
+    void updatePlayers();
+    const snapshot=state;
+    refreshQueue=refreshQueue.then(async()=>{
+      if (state!==snapshot) return;
+      const next=await refreshEvidence(snapshot,CACHE_DIR,{force});
+      if (state!==snapshot) return;
+      const changed=JSON.stringify(next)!==JSON.stringify(evidence);
+      evidence=next;
+      ranked=rankBuilds(state,evidence,players);
+      if (changed) broadcastEvent('recommendations',{version:state.meta.gameVersion});
+    }).catch(err=>console.warn('[recommendations]',err.message));
+    return refreshQueue;
+  }
 
   // Connected SSE clients for instant UI refresh when crawled data changes
   const sseClients = new Set();
@@ -117,7 +163,10 @@ export async function createDashboardServer(options = {}) {
         if (!refreshed) {
           return { reloaded: false, state };
         }
+        if (isSyncing) return { reloaded:false,state };
         state = refreshed;
+        ranked=rankBuilds(state,evidence,players);
+        void updateRecommendations();
         loadedFingerprint = nextFingerprint;
         const updatedAt = new Date().toISOString();
         console.log(
@@ -243,7 +292,7 @@ export async function createDashboardServer(options = {}) {
       ok: true,
       meta: state.meta,
       levelBrackets: LEVEL_BRACKETS,
-      builds: state.builds,
+      builds: ranked,
       actQuests: ACT_QUEST_GUIDE,
     });
   });
@@ -266,6 +315,16 @@ export async function createDashboardServer(options = {}) {
       list: state.gems.list,
       byId: state.gems.byId,
     });
+  });
+
+  const market = createMarket();
+  app.get('/api/market', async (req,res)=>{
+    res.set('Cache-Control','no-store');
+    try {
+      res.json(await market(req.query.league));
+    } catch {
+      res.status(503).json({error:'시세 서버에 연결하지 못했습니다.'});
+    }
   });
 
   app.get('/api/uniques', async (_req, res) => {
@@ -292,7 +351,7 @@ export async function createDashboardServer(options = {}) {
       updatedAt: result.updatedAt || new Date().toISOString(),
       meta: state.meta,
       levelBrackets: LEVEL_BRACKETS,
-      builds: state.builds,
+      builds: ranked,
       actQuests: ACT_QUEST_GUIDE,
       tree: state.tree,
       gems: { list: state.gems.list, byId: state.gems.byId },
@@ -300,27 +359,38 @@ export async function createDashboardServer(options = {}) {
     });
   });
 
-  app.post('/api/sync', async (_req, res) => {
-    if (isSyncing) {
-      return res.status(409).json({ ok: false, error: '이미 동기화가 진행 중입니다.' });
-    }
+  async function synchronize(reason) {
     isSyncing = true;
     broadcastEvent('sync-status', { isSyncing: true });
     try {
       const nextState = await syncAllData({ force: true });
       state = nextState;
+      ranked=rankBuilds(state,evidence,players);
       loadedFingerprint = await computeCacheFingerprint();
+      await updateRecommendations(true);
       const updatedAt = new Date().toISOString();
       broadcastEvent('data-updated', {
-        reason: 'sync',
+        reason,
         changedFiles: Array.from(WATCHED_DATA_FILES),
         updatedAt,
         meta: state.meta,
       });
+    } finally {
+      isSyncing = false;
+      broadcastEvent('sync-status', { isSyncing: false });
+    }
+  }
+
+  app.post('/api/sync', async (_req, res) => {
+    if (isSyncing) {
+      return res.status(409).json({ ok: false, error: '이미 동기화가 진행 중입니다.' });
+    }
+    try {
+      await synchronize('sync');
       res.json({
         ok: true,
         meta: state.meta,
-        builds: state.builds,
+        builds: ranked,
         tree: state.tree,
         gems: { list: state.gems.list, byId: state.gems.byId },
         uniques: { list: state.uniques.list, byName: state.uniques.byName },
@@ -332,9 +402,6 @@ export async function createDashboardServer(options = {}) {
         error: `동기화 실패 (기존 캐시 유지됨): ${err.message}`,
         meta: state.meta,
       });
-    } finally {
-      isSyncing = false;
-      broadcastEvent('sync-status', { isSyncing: false });
     }
   });
 
@@ -410,9 +477,27 @@ export async function createDashboardServer(options = {}) {
   const url = `http://${host}:${port}`;
 
   let closed = false;
+  async function checkPatch() {
+    if (isSyncing || closed) return;
+    try {
+      const version=await latestVersion();
+      if (closed || isSyncing) return;
+      if (version.localeCompare(state.meta.gameVersion,'en',{numeric:true})>0) {
+        await synchronize('patch');
+        return;
+      }
+    } catch (err) { console.warn('[patch]',err.message); }
+    if (!closed && !isSyncing) await updateRecommendations();
+  }
+  const patchTimer=setInterval(checkPatch,3600000);
+  patchTimer.unref();
+  if (options.checkForUpdates!==false) void checkPatch();
+  else clearInterval(patchTimer);
   async function close() {
     if (closed) return;
     closed = true;
+    collection?.controller.abort();
+    clearInterval(patchTimer);
     clearInterval(heartbeatTimer);
     if (watchDebounceTimer) {
       clearTimeout(watchDebounceTimer);

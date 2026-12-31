@@ -1,16 +1,16 @@
 {
-  "gameVersion": "1.0.1.2.2",
+  "gameVersion": "1.0.1.2.3",
   "expansionName": "Conquerors of Wraeclast (1.0 정식 출시 · 한글 클라이언트 기준)",
-  "baselineDate": "2026-12-25",
-  "upstreamLatestDate": "2026-12-24",
-  "lastSyncAtKst": "2026-12-25 08:02:48 KST",
+  "baselineDate": "2026-12-30",
+  "upstreamLatestDate": "2026-12-30",
+  "lastSyncAtKst": "2026-12-30 22:36:01 KST",
   "sources": [
     {
       "label": "PoE2DB 한국어 (인게임 공식 번역 DB)",
-      "sha": "v1.0.1.2.2",
-      "dateIso": "2026-12-24T23:02:48.319Z",
-      "dateKst": "2026-12-25",
-      "message": "한글 트리 5614노드 · 한글 젬 1350종 · 한글 고유 516종 동기화"
+      "sha": "v1.0.1.2.3",
+      "dateIso": "2026-12-30T13:36:01.253Z",
+      "dateKst": "2026-12-30",
+      "message": "한글 트리 5630노드 · 한글 젬 697종 · 한글 고유 516종 동기화"
     },
     {
       "label": "GGG 공식 패시브 트리",
@@ -21,25 +21,25 @@
     },
     {
       "label": "RePoE2 클라이언트 DB",
-      "sha": "a81cb43",
-      "dateIso": "2026-12-24T12:37:58Z",
-      "dateKst": "2026-12-24",
-      "message": "[skip ci] Export 1.0.1.2.2"
+      "sha": "ad84168",
+      "dateIso": "2026-12-30T07:08:02Z",
+      "dateKst": "2026-12-30",
+      "message": "[skip ci] Version 1.0.1.2.3"
     },
     {
       "label": "Path of Building PoE2",
-      "sha": "cce19dd",
-      "dateIso": "2026-12-24T13:48:53Z",
-      "dateKst": "2026-12-24",
-      "message": "Fix spelling of evadable"
+      "sha": "1c42e59",
+      "dateIso": "2026-12-30T08:31:06Z",
+      "dateKst": "2026-12-30",
+      "message": "Fix Kalandra ring, corrupted mods, and limbs not counting for affinities (#3104)"
     }
   ],
   "counts": {
     "treeNodes": 5624,
     "treeEdges": 6566,
-    "releasedGems": 873,
+    "releasedGems": 966,
     "activeGems": 361,
-    "supportGems": 488,
+    "supportGems": 581,
     "spiritGems": 24,
     "uniques": 527,
     "builds": 30
@@ -82,9 +82,15 @@
     }
   ],
   "lastSyncDiff": [
-    "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
+    "게임 버전 변경: 1.0.1.2.2 → 1.0.1.2.3"
   ],
   "syncHistory": [
+    {
+      "syncedAtKst": "2026-12-30 22:36:01 KST",
+      "gameVersion": "1.0.1.2.3",
+      "upstreamLatestDate": "2026-12-30",
+      "summary": "게임 버전 변경: 1.0.1.2.2 → 1.0.1.2.3"
+    },
     {
       "syncedAtKst": "2026-12-25 08:02:48 KST",
       "gameVersion": "1.0.1.2.2",
@@ -135,12 +141,6 @@
     },
     {
       "syncedAtKst": "2026-12-14 22:06:14 KST",
-      "gameVersion": "1.0.0.3.3",
-      "upstreamLatestDate": "2026-12-14",
-      "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"
-    },
-    {
-      "syncedAtKst": "2026-12-14 22:05:45 KST",
       "gameVersion": "1.0.0.3.3",
       "upstreamLatestDate": "2026-12-14",
       "summary": "인게임 공식 한국어 클라이언트 DB 기준 최신 동기화 완료"

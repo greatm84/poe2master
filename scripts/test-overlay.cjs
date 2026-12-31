@@ -38,7 +38,15 @@ const temp = process.argv[2];
 assert(path.dirname(temp) === root && /^\.overlay-test-\w+$/.test(path.basename(temp)));
 const cache = path.join(temp,'data/cache');
 let copied;
-require('electron').clipboard.writeText = text=>{ copied=text; };
+let opened;
+require('electron').shell.openExternal = async url=>{opened=url;};
+let sample = '희귀도: 일반\n별의 목걸이\n--------\n아이템 레벨: 82';
+require('electron').clipboard.readText = async ()=>{
+  await new Promise(resolve=>setTimeout(resolve,20));
+  if (sample===null) throw Error('clipboard unavailable');
+  return sample;
+};
+require('electron').clipboard.writeText = async text=>{ copied=text; };
 fs.mkdirSync(cache,{recursive:true});
 for (const name of ['electron','dist','server']) fs.cpSync(path.join(root,name),path.join(temp,name),{recursive:true});
 for (const name of ['builds-resolved','gems','meta-version','passive-tree','uniques']) {
@@ -64,11 +72,26 @@ async function test() {
   const run = code=>main.webContents.executeJavaScript(code);
   const click = label=>menu.items.find(i=>i.label.startsWith(label)).click();
   await until(()=>run("!!document.querySelector('.header-bar')"));
+  await run("[...document.querySelectorAll('.tab-btn')].find(b=>b.innerText.includes('아이템 감정')).click()");
+  await until(()=>run("!!document.querySelector('.loot-save')"));
+  if (process.env.TEST_LIVE_MARKET) {
+    await until(()=>run("!!document.querySelector('.loot-list a')"));
+    console.log(await run("document.querySelector('.loot [role=status]').innerText"));
+  }
+  const out = path.join(temp,'PoE2Master.filter');
+  main.webContents.session.once('will-download',(_,item)=>{
+    assert.equal(item.getFilename(),'PoE2Master.filter');
+    item.setSavePath(out);
+  });
+  await run("document.querySelector('.loot-save').click()");
+  await until(()=>fs.existsSync(out) && fs.readFileSync(out,'utf8').includes('Stellar Amulet'));
   click('단축키 및');
-  await until(()=>run("document.querySelectorAll('dialog select').length===17"));
+  await until(()=>run("document.querySelectorAll('dialog select').length===21"));
   const migrated=await run("window.poe2Desktop.guideSettings()");
   assert.equal(migrated.keys.gear,'Alt+G');
-  settings.keys={...migrated.keys,gear:'',copy:'Ctrl+Alt+F10',slot:'',item:''};
+  assert.equal(migrated.keys.inspect,'Alt+I');
+  assert.equal(migrated.keys.trade,'Alt+T');
+  settings.keys={...migrated.keys,gear:'',copy:'Ctrl+Alt+F10',slot:'',item:'',inspect:'Ctrl+Alt+F11',trade:'Ctrl+Alt+F12'};
   assert(globalShortcut.isRegistered(settings.keys.quest));
   const save = v=>run('window.poe2Desktop.saveGuide('+JSON.stringify(v)+')');
   assert.match(await save({...settings,keys:{...settings.keys,done:settings.keys.quest}}),/중복/);
@@ -89,6 +112,28 @@ async function test() {
   await until(async()=> (await body()).includes('표시할 항목이 없습니다'));
   click('빌드 스킬');
   await until(async()=> (await body()).includes('등급부터'));
+  click('복사한 아이템');
+  await until(async()=> (await body()).includes('관심 베이스'));
+  click('복사한 아이템');
+  await until(()=>!panel.isVisible());
+  if (process.env.TEST_LIVE_MARKET) {
+    const normal = sample;
+    click('유사 매물 검색');
+    await until(()=>opened && panel.isVisible());
+    assert.equal(JSON.parse(new URL(opened).searchParams.get('q')).query.type,'Stellar Amulet');
+    sample='10 Exalted Orb\n20 엑잘\n1 Divine Orb';
+    click('복사한 아이템');
+    await until(async()=> (await body()).includes('예상 시세 · 20 엑잘'));
+    sample=normal;
+    click('복사한 아이템');
+    await until(async()=> (await body()).includes('최근 15분'));
+  }
+  sample = null;
+  click('복사한 아이템');
+  await until(async()=> (await body()).includes('감정 실패'));
+  sample = 'Rarity: Unique\nAstramentis\nStellar Amulet\n--------';
+  click('복사한 아이템');
+  await until(async()=> (await body()).includes(process.env.TEST_LIVE_MARKET?'poe.ninja':'빌드 추천'));
   const build=require(path.join(cache,'builds-resolved.json')).find(b=>b.id==='witch-infernalist-minion');
   await run('window.poe2Desktop.guideState('+JSON.stringify({id:build.id,gear:build.equipmentSlots,level:35,completed:[],act:3,build:'인퍼널리스트'})+')');
   click('부위별 추천');
@@ -103,7 +148,7 @@ async function test() {
   assert(!globalShortcut.isRegistered(settings.keys.copy));
   click('대시보드');
   await until(()=>main.isVisible());
-  console.log('PASS: settings, registration, tray, zone, completion, skill overlay');
+  console.log('PASS: async clipboard, item appraisal, filter download, settings, registration, tray, zone, completion, skill overlay');
 }
 require(path.join(temp,'electron/main.cjs'));
 test().then(()=>app.quit()).catch(e=>{console.error(e); app.exit(1);});

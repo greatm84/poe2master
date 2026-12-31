@@ -140,7 +140,7 @@ export const SynergyLabPanel: React.FC<SynergyLabPanelProps> = ({
       <div className="poe-panel" style={{ padding: 16 }}>
         <h3 style={{ margin: '0 0 10px', fontSize: 16, color: '#ebd08b', display: 'flex', alignItems: 'center', gap: 7 }}>
           <Sparkles size={16} color="#ebd08b" />
-          {build.classNameKo} ({build.ascendancyNameKo}) 4대 핵심 시너지 설계 구조
+          {build.classNameKo} ({build.ascendancyNameKo}) 핵심 시너지
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 10 }}>
           {build.synergyPillars.map((p, idx) => (

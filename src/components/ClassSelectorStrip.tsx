@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import { ClassBuild } from '../types';
+import { RecommendationDetails } from './RecommendationDetails';
 
 interface ClassSelectorStripProps {
   builds: ClassBuild[];
@@ -116,7 +117,7 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                 </span>
                 <div style={{ display: 'flex', gap: 3, alignItems: 'center' }}>
                   {grp.isNew10 && <span className="badge-new">1.0</span>}
-                  <span className="build-count-badge">{grp.builds.length}빌드</span>
+                  <span className="build-count-badge">추천 {Math.min(3,grp.builds.length)}</span>
                 </div>
               </div>
               <div
@@ -156,23 +157,27 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
               <Sparkles size={15} color="#ebd08b" />
               <span className="font-display" style={{ fontSize: 14.5, fontWeight: 700, color: '#ebd08b' }}>
-                [{activeGroup.classNameKo}] 추천 빌드 선택 ({activeGroup.builds.length}종)
+                [{activeGroup.classNameKo}] 추천 TOP 3 · 후보 {activeGroup.builds.length}개
+              </span>
+              <span style={{fontSize:12,color:'#94a3b8'}}>
+                공개 PoB {activeGroup.builds.filter(b=>b.player).length}개 · 기존 가이드 {activeGroup.builds.filter(b=>!b.player).length}개
               </span>
               {showEnglishSub && (
                 <span style={{ fontSize: 12, color: '#94a3b8' }}>({activeGroup.classNameEn})</span>
               )}
             </div>
             <span style={{ fontSize: 12, color: '#94a3b8' }}>
-              빌드를 선택하면 스킬·보조젬·패시브 트리·장비·시너지 가이드가 해당 빌드로 전환됩니다.
+              종결 빌드 기준 · 메타 30% · 영상 및 가이드 20% · 능력치 시뮬레이션 50%
             </span>
           </div>
 
           <div className="build-variant-grid">
-            {activeGroup.builds.map((b) => {
+            {activeGroup.builds.slice(0,3).map((b) => {
               const isSelected = b.id === selectedBuild?.id;
               return (
                 <button
                   key={b.id}
+                  data-build-id={b.id}
                   type="button"
                   className={`build-variant-card ${isSelected ? 'selected' : ''}`}
                   onClick={() => onSelect(b.id)}
@@ -187,7 +192,8 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                     }}
                   >
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5 }}>
-                      <span className="badge-tier">{b.tier} TIER</span>
+                      <span className="badge-tier">{b.recommendation ? `${b.recommendation.rank}위 · ${b.recommendation.score}점` : '기본 가이드'}</span>
+                      {b.recommendation?.partial && <small style={{color:'#fbbf24'}}>일부 추정</small>}
                       <span style={{ fontSize: 12, fontWeight: 700, color: '#38bdf8' }}>
                         {b.ascendancyNameKo}
                         {showEnglishSub ? ` (${b.ascendancyNameEn})` : ''}
@@ -245,24 +251,28 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                     ))}
                   </div>
 
-                  <div className="variant-ratings-mini">
-                    <span>
-                      맵핑 <strong>{b.ratings.clear}</strong>
-                    </span>
-                    <span>
-                      보스 <strong>{b.ratings.boss}</strong>
-                    </span>
-                    <span>
-                      생존 <strong>{b.ratings.survival}</strong>
-                    </span>
-                    <span>
-                      스타터 <strong>{b.ratings.starterFriendly}</strong>
-                    </span>
-                  </div>
+                  {b.recommendation && <div className="variant-ratings-mini">
+                    <span>메타 <strong>{b.recommendation.usage}</strong>/30</span>
+                    <span>가이드 <strong>{b.recommendation.media}</strong>/20</span>
+                    <span>시뮬레이션 <strong>{b.recommendation.simulation}</strong>/50</span>
+                  </div>}
                 </button>
               );
             })}
           </div>
+          {activeGroup.builds.length>3 && <details className="rank-detail">
+            <summary>다른 후보 및 기존 육성 가이드 {activeGroup.builds.length-3}개
+              {selectedBuild && !activeGroup.builds.slice(0,3).includes(selectedBuild) && ' · 선택 중 '+selectedBuild.buildTitleKo}
+            </summary>
+            <div className="other-builds">
+              {activeGroup.builds.slice(3).map(b=><button type="button" key={b.id} data-build-id={b.id} aria-pressed={selectedBuild?.id===b.id}
+                className="poe-btn-ghost" onClick={()=>onSelect(b.id)}>
+                {b.recommendation?.variant?'같은 조합':b.recommendation?.rank+'위'} · {b.buildTitleKo} · {b.recommendation?.score}점
+                {b.player?' · Lv.'+b.player.level:' · 육성 가이드'}
+              </button>)}
+            </div>
+          </details>}
+          {selectedBuild?.recommendation && <RecommendationDetails build={selectedBuild} />}
         </section>
       )}
     </div>

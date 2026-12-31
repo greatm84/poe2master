@@ -21,6 +21,7 @@ import {
   routeBuildTree,
 } from './treePathRouter.mjs';
 import { BUILD_DEFINITIONS, LEVEL_BRACKETS } from './buildDefinitions.mjs';
+import { skillProfiles } from './recommendations.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const CACHE_DIR = path.resolve(__dirname, '../data/cache');
@@ -29,7 +30,7 @@ const USER_AGENT = 'poe2master-local-dashboard/1.0';
 
 const UPSTREAM = {
   treeRaw: 'https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/main/data.json',
-  treeKrRaw: 'https://poe2db.tw/data/passive-skill-tree/1.0/data_kr.json',
+  treeKrRaw: 'https://poe2db.tw/data/passive-skill-tree/',
   treeCommitApi: 'https://api.github.com/repos/grindinggear/poe2-skilltree-export/commits/main',
   repoeVersionRaw: 'https://raw.githubusercontent.com/repoe-fork/poe2/master/version.txt',
   repoeGemsRaw: 'https://raw.githubusercontent.com/repoe-fork/poe2/master/data/skill_gems.json',
@@ -243,8 +244,17 @@ function computeReqCharLevel(gemType, tier) {
   return ACTIVE_TIER_TO_CHAR_LV[t] ?? Math.max(1, t * 4);
 }
 
-function parsePoe2dbGemsHtml(html, gemType) {
+export function parsePoe2dbGemsHtml(html, gemType) {
   const results = [];
+  // Support gems are also listed as cards, without table rows.
+  if (gemType==='support') {
+    for (const [,color,slug,label] of html.matchAll(/<figcaption[^>]*>\s*<a[^>]*class="gem_(red|green|blue)"[^>]*href="\/kr\/([^"]+)"[^>]*>([^<]+)<\/a>/gi)) {
+      let enName=slug.replaceAll('_',' ');
+      try { enName=decodeURIComponent(enName); } catch { continue; }
+      results.push({slug,enName,koName:label.trim(),gemType,color:color[0],tagsKo:[],tagsEn:[]});
+    }
+    if (results.length) return results;
+  }
   const rows = html.split('<tr ');
   for (let i = 1; i < rows.length; i++) {
     const tr = rows[i];
@@ -551,7 +561,26 @@ function normalizePassiveTree(mergedRawTree) {
   };
 }
 
-function normalizeGems(rawGems, poe2dbKrList, rawSkills = {}) {
+export function gemCosts(gem, skills) {
+  const costs = {};
+  const active = gem.activeSkillTypes || [];
+  if (active.length === 1) {
+    const levels = skills[active[0].key]?.per_level;
+    const perSecond = Object.values(levels || {}).some(l=>l.costs?.ManaPerMinute!=null);
+    const mana = Array.from({length:20}, (_,i) => {
+      const c=levels?.[i+1]?.costs;
+      return perSecond ? (c?.ManaPerMinute==null ? null : c.ManaPerMinute/60) : c?.Mana ?? null;
+    });
+    if (perSecond) costs.manaPerSecond = true;
+    if (mana.some(Number.isFinite)) costs.manaByTier = mana;
+  }
+  const key = gem.supportRules?.[0]?.key;
+  const multiplier = skills[key]?.static?.cost_multiplier;
+  if (Number.isFinite(multiplier)) costs.costMultiplier = multiplier;
+  return costs;
+}
+
+export function normalizeGems(rawGems, poe2dbKrList, rawSkills = {}) {
   const byId = {};
   const byNormKey = {};
   const list = [];
@@ -584,16 +613,12 @@ function normalizeGems(rawGems, poe2dbKrList, rawSkills = {}) {
     const nameKo = kr?.koName || translateGemName(nameEn);
     const isInherent = Boolean(kr?.isInherent || GRANT_SOURCE_MAP_KO[nameKo]);
 
-    // Filter out removed/uncraftable 1.0 gems (e.g. Poison I/II/III, Bleed I~IV, uncraftable active clones)
-    if (gemType === 'support' && !isCraftable) {
+    // Non-engraveable exports can be resolved by exact ID only. Do not
+    // suggest obsolete clones when matching names for a leveling guide.
+    const exportOnly=!isCraftable && (gemType==='support' ? !isLineage : !isInherent);
+    if (exportOnly) {
       removedNormKeys.add(normLookupKey(nameEn));
       removedNormKeys.add(normLookupKey(nameKo));
-      continue;
-    }
-    if (gemType !== 'support' && !isCraftable && !isInherent) {
-      removedNormKeys.add(normLookupKey(nameEn));
-      removedNormKeys.add(normLookupKey(nameKo));
-      continue;
     }
 
     const tags = g.tags || [];
@@ -631,7 +656,7 @@ function normalizeGems(rawGems, poe2dbKrList, rawSkills = {}) {
       nameEn,
       nameKo,
       gemType,
-      color: g.color || kr?.color || 'g',
+      color: gemType==='support' ? supportColor(g,kr) : g.color || kr?.color || 'g',
       craftingLevel,
       reqCharLevel: computeReqCharLevel(gemType, craftingLevel),
       isCraftable,
@@ -647,10 +672,13 @@ function normalizeGems(rawGems, poe2dbKrList, rawSkills = {}) {
       isMeta,
       activeSkillTypes,
       supportRules,
+      ...gemCosts({activeSkillTypes,supportRules},rawSkills),
       requirementWeights: g.requirement_weights || { strength: 0, dexterity: 0, intelligence: 0 },
       recommendedSupports: g.recommended_supports || [],
     };
     byId[id] = item;
+    // An equipped item can grant a skill unavailable in the engraving menu.
+    if (exportOnly) continue;
     byNormKey[normLookupKey(nameEn)] = item;
     byNormKey[normLookupKey(item.nameKo)] = item;
     list.push(item);
@@ -799,10 +827,17 @@ function isSpiritCostSupport(gem) {
   return Boolean(gem && (gem.supportTextEn || gem.supportText || '').includes('Persistent Buff'));
 }
 
+export function supportColor(g,kr) {
+  const weights=g.requirement_weights || g.requirementWeights;
+  const primary=Object.entries(weights || {}).filter(([,v])=>v>0);
+  const attribute=primary.length===1 && {strength:'r',dexterity:'g',intelligence:'b'}[primary[0][0]];
+  return attribute || kr?.color || g.color || 'w';
+}
+
 function findSupportMatch(gemsData, targetName, maxTier = 5) {
   if (!targetName) return null;
   const lower = targetName.toLowerCase().trim();
-  const supports = gemsData.list.filter((g) => g.gemType === 'support');
+  const supports = gemsData.list.filter((g) => g.gemType === 'support' && g.isCraftable);
 
   const exactEn = supports.find((g) => (g.nameEn || '').toLowerCase() === lower);
   if (exactEn) return exactEn;
@@ -816,7 +851,10 @@ function findSupportMatch(gemsData, targetName, maxTier = 5) {
     return exactKoList.sort((a, b) => (a.craftingLevel ?? 1) - (b.craftingLevel ?? 1))[0];
   }
 
-  return findGemMatch(gemsData, targetName);
+  const key=normLookupKey(targetName);
+  return supports.find(g=>normLookupKey(g.nameKo)===key || normLookupKey(g.nameEn)===key)
+    || supports.find(g=>normLookupKey(g.nameKo)===key+'i' || normLookupKey(g.nameEn)===key+'i')
+    || null;
 }
 
 function resolveSupportEntry(gemsData, supName, maxTier = 5) {
@@ -826,7 +864,7 @@ function resolveSupportEntry(gemsData, supName, maxTier = 5) {
     id: supMatch?.id || null,
     nameEn: supMatch?.nameEn || supName,
     nameKo: supMatch?.nameKo || translateGemName(supName),
-    color: supMatch?.color || 'g',
+    color: supMatch?.color || 'w',
     craftingLevel: supMatch?.craftingLevel ?? 1,
     reqCharLevel: supMatch?.reqCharLevel ?? 1,
     isCraftable: supMatch?.isCraftable ?? false,
@@ -1176,7 +1214,7 @@ function buildWeaponThrowGuide(elementKo, followUpNodeKo) {
       badgeKo: '사용 가능 · 회수 필요',
       tone: 'caution',
       detailKo:
-        '한손 검 한 자루를 던져 설치한 동안 나머지 한 자루로 계속 공격할 수 있습니다. 다만 투척 중에는 쌍수 공격 속도·피해 보너스가 일시적으로 빠지므로, 정예·보스 처치 후 스킬을 한 번 더 눌러 무기를 회수하세요.',
+        '한 자루를 던지면 남은 무기로 사용할 수 있는 스킬만 쓰세요. 쌍수 검이나 양손 검이 필요한 회오리바람을 쓰려면 먼저 무기를 회수하거나 다른 세트로 전환하세요.',
     },
     {
       titleKo: '양손 검 1자루 · 단일 무기 세트만 사용 시',
@@ -1205,7 +1243,7 @@ const ASCENDANCY_SKILL_GUIDES_KO = {
     ],
     comboPhase: 'setup',
     useInMapping: false,
-    bossActionKo: '보스·정예 앞에 무기 투척 설치 (투사체 통과 시 연쇄 번개 발동 · 종료 후 재사용 회수)',
+    bossActionKo: '정예·보스 앞에 먼저 설치하고 도관을 타격하세요. 무기를 회수하려면 다시 사용하세요.',
     keybindGuideKo:
       '단축키 필수 설정 · 보스/정예전 시작 시 설치하고, 단일 무기 세트 사용 시 전투 후 재사용해 무기를 회수하세요.',
     weaponSetGuide: buildWeaponThrowGuide('번개', '소아사의 축복'),
@@ -1728,6 +1766,9 @@ export async function syncAllData({ force = true } = {}) {
   if (!force && existing) return { ...existing, fromCache: true };
 
   const prevMeta = existing?.meta || null;
+  const gameVersion = (await fetchText(UPSTREAM.repoeVersionRaw)).trim();
+  const season = gameVersion.match(/^\d+\.\d+/)?.[0];
+  if (!season) throw Error('잘못된 RePoE2 패치 버전');
   const now = new Date();
   const kst = formatKstDate(now);
 
@@ -1735,7 +1776,6 @@ export async function syncAllData({ force = true } = {}) {
     treeCommit,
     repoeCommit,
     pobCommit,
-    versionText,
     rawTree,
     treeKr,
     rawGems,
@@ -1749,9 +1789,8 @@ export async function syncAllData({ force = true } = {}) {
     fetchCommitMeta(UPSTREAM.treeCommitApi, 'GGG 공식 패시브 트리'),
     fetchCommitMeta(UPSTREAM.repoeCommitApi, 'RePoE2 클라이언트 DB'),
     fetchCommitMeta(UPSTREAM.pobCommitApi, 'Path of Building PoE2'),
-    fetchText(UPSTREAM.repoeVersionRaw),
     fetchJson(UPSTREAM.treeRaw, 45000),
-    fetchJson(UPSTREAM.treeKrRaw, 45000),
+    fetchJson(UPSTREAM.treeKrRaw + season + '/data_kr.json', 45000),
     fetchJson(UPSTREAM.repoeGemsRaw, 35000),
     fetchJson(UPSTREAM.repoeSkillsRaw, 45000),
     fetchJson(UPSTREAM.repoeUniquesRaw, 25000),
@@ -1843,9 +1882,11 @@ export async function syncAllData({ force = true } = {}) {
   const mergedRawTree = mergeKoreanIntoRawTree(rawTree, treeKr);
   const treeData = normalizePassiveTree(mergedRawTree);
   const gemsData = normalizeGems(rawGems, poe2dbKrGems, rawSkills);
+  const profiles = skillProfiles(rawSkills,gemsData);
   const builds = resolveBuilds(mergedRawTree, gemsData, uniquesData);
 
-  const gameVersion = versionText.trim();
+  if ((await fetchText(UPSTREAM.repoeVersionRaw)).trim() !== gameVersion)
+    throw Error('동기화 중 패치가 변경되었습니다. 다음 동기화에서 다시 시도합니다.');
   const counts = {
     treeNodes: Object.keys(treeData.nodes).length,
     treeEdges: treeData.edges.length,
@@ -1897,7 +1938,7 @@ export async function syncAllData({ force = true } = {}) {
 
   const meta = {
     gameVersion,
-    expansionName: 'Conquerors of Wraeclast (1.0 정식 출시 · 한글 클라이언트 기준)',
+    expansionName: season==='1.0' ? 'Conquerors of Wraeclast (1.0 정식 출시 · 한글 클라이언트 기준)' : 'PoE 2 '+season,
     baselineDate: kst.dateStr,
     upstreamLatestDate,
     lastSyncAtKst: kst.dateTimeStr,
@@ -1916,7 +1957,8 @@ export async function syncAllData({ force = true } = {}) {
     fs.writeFile(path.join(CACHE_DIR, 'builds-resolved.json'), JSON.stringify(builds, null, 2), 'utf8'),
   ]);
 
-  return { meta, tree: treeData, gems: gemsData, uniques: uniquesData, builds, fromCache: false };
+  return { meta, tree: treeData, gems: gemsData, uniques: uniquesData, builds, fromCache: false,
+    profiles };
 }
 
 export async function rebuildBuildsFromCache() {

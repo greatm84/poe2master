@@ -1,0 +1,13 @@
+.gem-invest { padding: 14px; font-size: 12px; line-height: 1.55; color: #cbd5e1 }
+.gem-invest summary { cursor: pointer; color: #fcd34d; font-size: 14px; font-weight: 700 }
+.gem-invest article { margin-top: 9px; padding: 11px; border: 1px solid #304258; border-radius: 7px; background: #0d1521 }
+.gem-invest article b { font-size: 14px; color: #eef6ff }
+.gem-invest strong { color: #6ee7b7 }
+.gem-invest small { font-size: 11px; color: #93c5fd }
+.gem-invest p { margin: 5px 0 8px; color: #b2c2d6 }
+.gem-invest input { width: 104px; background: #090e17; border: 1px solid #476889; padding: 5px; color: white; border-radius: 4px }
+.gem-invest header,.investment-order,.investment-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px }
+.investment-order { margin: 12px 0; color: #fde68a }
+.investment-order span,.investment-links span { padding: 4px 8px; border-radius: 5px; border: 1px solid #35455c; background: #101c2c }
+.investment-order span:first-child { border-color: #b78e45; background: #251d10 }
+.investment-links .locked { opacity: .6 }

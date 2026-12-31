@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { pointLevel } from '../utils/playerLeveling.mjs';
 import {
   ZoomIn,
   ZoomOut,
@@ -847,7 +848,7 @@ export const PassiveTreeCanvas: React.FC<PassiveTreeCanvasProps> = ({
       items.push({
         id,
         order: idx + 1,
-        recommendedLevel: Math.min(95, Math.max(2, Math.round(1 + (idx + 1) / 1.22))),
+        recommendedLevel: build.player?pointLevel(idx+1):Math.min(95, Math.max(2, Math.round(1 + (idx + 1) / 1.22))),
         attr,
       });
     });
@@ -1240,6 +1241,30 @@ export const PassiveTreeCanvas: React.FC<PassiveTreeCanvasProps> = ({
           </div>
         </div>
 
+        {build.progression && <div className="poe-card rank-detail" style={{padding:10}}>
+          {['본트리','전직'].map((label,section)=>{
+            const ids=section?build.treePath.orderedAscNodes:build.treePath.orderedMainNodes;
+            const count=section?ascPointsAllocated:mainPointsAllocated;
+            const next=ids[count];
+            return <div key={label}>
+              <strong>{label} · {next?'다음 '+(count+1)+'P':'추천 경로 완료'}</strong>
+              {next && <button className="poe-btn-ghost" onClick={()=>focusNodes([next],0.55)}>
+                {effectiveNodes?.[next]?.name} {getAttrChoice(next)}
+              </button>}
+              <details><summary>전체 순서 보기 · {ids.length}P</summary>
+                <div style={{maxHeight:230,overflowY:'auto',display:'grid',gap:3}}>
+                  {ids.map((id,i)=><button className="poe-btn-ghost" key={id}
+                    style={{justifyContent:'flex-start',color:i===count?'#ebd08b':i<count?'#6ee7b7':'#94a3b8'}}
+                    title={effectiveNodes?.[id]?.stats.join(' · ')} onClick={()=>focusNodes([id],0.55)}>
+                    {i+1}P · {section?Math.ceil((i+1)/2)+'차':'Lv.'+pointLevel(i+1)+(i>=115?'+':'')} · {effectiveNodes?.[id]?.name}
+                    {getAttrChoice(id)} {build.treePath.added?.includes(id)?' · 연결':''}
+                  </button>)}
+                </div>
+              </details>
+            </div>;
+          })}
+          <small>Lv.95+는 남은 포인트를 포함한 최종 경로입니다. 실제 획득한 포인트만큼 순서대로 투자하세요.</small>
+        </div>}
         {/* Ascendancy Notables */}
         <div className="poe-card" style={{ padding: 10 }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: '#f59e0b', marginBottom: 6 }}>

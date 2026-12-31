@@ -8,6 +8,7 @@ import {
   TreeNode,
 } from '../types';
 import { resolveEffectiveTreeNodes } from './passiveTreeOverrides';
+import { grantedSockets, pointLevel, stageAt } from './playerLeveling.mjs';
 
 export type BuildExportMode = 'staged' | 'full_static' | 'current';
 
@@ -147,6 +148,9 @@ export function mapEquipmentSlotToInventoryIds(
   if (label === '허리띠') {
     return [{ inventoryId: 'Belt1' }];
   }
+  if (label==='반지 1') return [{inventoryId:'Ring1'}];
+  if (label==='반지 2') return [{inventoryId:'Ring2'}];
+  if (label==='반지 3') return [];
   if (label.startsWith('반지')) {
     const suffixNote = label.includes('3슬롯')
       ? '리추얼리스트 전직 시 3번째 반지 슬롯에도 동일한 우선 옵션 적용'
@@ -201,7 +205,7 @@ function formatPassiveNote(params: {
     return `${trialTier}차 시련 (#${order}P) · <orange>{${node.name || '전직 노드'}}${summary ? `\n${summary}` : ''}`;
   }
 
-  const recLv = getRecommendedLevelForMainOrder(order);
+  const recLv = build.progression ? pointLevel(order) : getRecommendedLevelForMainOrder(order);
   if (node.isGenericAttribute && attrChoice) {
     return `#${order}P (권장 Lv.${recLv}) ${formatAttributeChoiceMarkup(attrChoice)}`;
   }
@@ -264,7 +268,7 @@ function extractStageSkills(stage: BuildStage, levelInterval?: LevelInterval): P
     if (!spId || !spId.startsWith('Metadata/') || seenSkillIds.has(spId)) continue;
     seenSkillIds.add(spId);
 
-    const noteParts: string[] = [`<cyan>{[정신력 ${sp.cost}]}`];
+    const noteParts: string[] = [sp.cost ? `<cyan>{[정신력 ${sp.cost}]}` : '<cyan>{정신력 확인}'];
     if (sp.supportBadgeKo) noteParts.push(sp.supportBadgeKo);
     if (sp.note) noteParts.push(sp.note);
 
@@ -418,7 +422,7 @@ export function generatePoe2BuildFile(params: GenerateBuildFileParams): BuildExp
   };
 
   if (mode === 'staged') {
-    const stages = build.stages || [];
+    const stages = build.progression?.steps ?? build.stages ?? [];
     stageCount = stages.length;
 
     // Emit the entire connected passive path once without level_interval so
@@ -433,7 +437,8 @@ export function generatePoe2BuildFile(params: GenerateBuildFileParams): BuildExp
       const isLast = idx === stages.length - 1;
       const minLv = br ? br.minLevel : idx === 0 ? 1 : 69;
       const maxLv = isLast ? 100 : br ? br.maxLevel : 100;
-      const interval: LevelInterval = [minLv, maxLv];
+      const interval: LevelInterval = build.progression
+        ? [stage.minLevel ?? minLv, (stages[idx+1]?.minLevel ?? 101)-1] : [minLv, maxLv];
 
       skills.push(...extractStageSkills(stage, interval));
     });
@@ -449,14 +454,26 @@ export function generatePoe2BuildFile(params: GenerateBuildFileParams): BuildExp
     stageCount = 1;
     appendPassiveNodes(activeMainOrder, false);
     appendPassiveNodes(activeAscOrder, true);
-    const curStage =
-      build.stages.find((s) => s.bracketId === activeBracket?.id) || build.stages[0];
+    const curStage = stageAt(build,characterLevel,activeBracket) || build.stages[0];
     if (curStage) {
-      skills.push(...extractStageSkills(curStage));
+      const unlocked=(g:{reqCharLevel?:number})=>(g.reqCharLevel??1)<=characterLevel;
+      const currentLinks=curStage.skillLinks.filter(l=>unlocked(l.active)).map(l=>{
+        const limit=l.sourceType==='item_inherent'?grantedSockets(characterLevel):(curStage.bracket?.supportSockets ?? activeBracket?.supportSockets ?? 2);
+        return {...l,supports:l.supports.filter(unlocked).slice(0,Math.max(0,limit-(l.socketed?.length||0)))};
+      });
+      const spiritSetup=curStage.spiritSetup.filter(unlocked).map(g=>({...g,supports:g.supports?.filter(unlocked)}));
+      skills.push(...extractStageSkills({...curStage,skillLinks:currentLinks,spiritSetup}));
     }
   }
 
-  const inventorySlots = buildInventorySlots(build.equipmentSlots || []);
+  const guideSlots=mode==='current' ? stageAt(build,characterLevel,activeBracket)?.equipment :
+    mode==='full_static' ? build.progression?.steps.at(-1)?.equipment :
+    build.progression?.steps[0]?.equipment?.map(slot=>{
+      const u=slot.uniqueDetails[0];
+      return {...slot,runeOrCore:'',uniqueOptions:u?[u.nameKo || u.name] : [],
+        baseType:(slot.alternative || slot.baseType)+(u?' → '+(u.requiredLevel?'Lv.'+u.requiredLevel:'레벨 확인')+' '+(u.nameKo||u.name):'')};
+    });
+  const inventorySlots = buildInventorySlots(guideSlots ?? build.equipmentSlots ?? []);
 
   const pillarLines = (build.synergyPillars || []).map((p) => `- ${p.title}: ${p.detail}`);
   const descriptionParts = [

@@ -1,6 +1,6 @@
 import { AttributeChoice } from '../types';
 
-export type DashboardTabKey = 'split' | 'skills' | 'tree' | 'gear' | 'synergy' | 'quests';
+export type DashboardTabKey = 'split' | 'skills' | 'tree' | 'gear' | 'loot' | 'synergy' | 'quests';
 
 export interface SavedTreeCamera {
   x: number;
@@ -24,6 +24,7 @@ export interface PersistedTreeState {
 }
 
 export interface PersistedViewState {
+  loot?: {prices:Record<string,number>; threshold:number; selected:string[]|null; league?:string};
   selectedBuildId?: string;
   lastBuildByClass?: Record<string, string>;
   characterLevel?: number;
@@ -34,6 +35,7 @@ export interface PersistedViewState {
   synergyByBuild?: Record<string, SavedSynergySelection>;
   completedQuestsByBuild?: Record<string, string[]>;
   ownedSkillsByBuild?: Record<string, string[]>;
+  manaByBuild?: Record<string, {budget:string; sustain:string}>;
   completedAscTierByBuild?: Record<string, number>;
   disabledAscSkillsByBuild?: Record<string, string[]>;
   questFilterAct?: string;
@@ -46,6 +48,7 @@ let serverSyncTimer: number | null = null;
 
 function mergeStates(base: PersistedViewState, patch: Partial<PersistedViewState>): PersistedViewState {
   const next: PersistedViewState = { ...base, ...patch };
+  if (patch.manaByBuild) next.manaByBuild={...base.manaByBuild,...patch.manaByBuild};
   if (patch.tree) {
     next.tree = {
       ...(base.tree || {}),
