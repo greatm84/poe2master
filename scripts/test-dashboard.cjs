@@ -39,7 +39,7 @@ async function test(){
   for(let i=0;i<120;i++){
     await wait(200);
     win=BrowserWindow.getAllWindows().find(w=>w.isFocusable() && w.webContents.getURL().startsWith('http://127.0.0.1:'));
-    if(win && await win.webContents.executeJavaScript("!!document.querySelector('.gem-invest')"))break;
+    if(win && await win.webContents.executeJavaScript("!!document.querySelector('.engravable-gems-panel')"))break;
   }
   assert(win);
   const errors=[];
@@ -58,7 +58,6 @@ async function test(){
     const card=document.querySelector('[data-granted-skill="폭풍이 치는 바다의 도관"]');
     return {id:saved.selectedBuildId,level:document.querySelector('input[type=range]')?.value,tab:document.querySelector('.tab-btn.active')?.textContent,
       map:text('일반 사냥 (매핑)'),boss:text('정예 · 보스전'),priority:document.querySelector('.investment-order')?.textContent,
-      mana:[...document.querySelectorAll('.gem-invest input')].map(x=>x.value),
       trial:[...document.querySelectorAll('button[aria-pressed=true]')].find(b=>b.textContent.includes('차 ('))?.textContent,
       count:card?.querySelectorAll('.gem-chip:not(.active-gem)').length||0,
       enabled:document.querySelector('[data-skill="폭풍이 치는 바다의 도관"]')?.getAttribute('aria-pressed')};
@@ -68,7 +67,6 @@ async function test(){
     console.log(pass,s.id,s.level,s.tab,'boss',s.boss.slice(0,50),'gems',s.priority,'asc',s.enabled,s.count);
     assert.equal(s.id,id); assert.equal(s.level,'26');assert(s.tab.includes('보조젬'));
     assert.equal(s.trial,id===classic?'2차 (4P)':'1차 (2P)');
-    assert.deepEqual(s.mana,id===classic?['12','16']:['23']);
     assert(!s.priority.includes(primary)&&!s.map.includes(primary)&&!s.boss.includes(primary));
     assert.equal(s.enabled,String(enabled));assert.equal(s.boss.includes(conduit),enabled);
     assert.equal(s.priority.includes(conduit),enabled);
@@ -96,7 +94,7 @@ async function test(){
           const d=button.closest('details');if(d)d.open=true;
           button.click();
           await pause();
-          if(!document.querySelector('.gem-invest') || !document.body.textContent.includes('정예 · 보스전') ||
+          if(!document.querySelector('.engravable-gems-panel') || !document.body.textContent.includes('정예 · 보스전') ||
              JSON.parse(localStorage.getItem('poe2master_view_state_v1')).selectedBuildId!==id) throw Error(id+' render');
           report[id.startsWith('player-')?'player':'classic']++;
           const name=first();
@@ -135,10 +133,6 @@ async function test(){
     assert.equal(before.enabled,undefined);
     assert(!before.boss.includes(conduit)&&!before.count);
     await click('button',id===classic?'2차 (4P)':'1차 (2P)');
-    await run(`[...document.querySelectorAll('.gem-invest input')].forEach((input,i)=>{
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${id===classic?'[12,16]':'[23]'}[i]);
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-    })`);
     await wait(150);
     const on=await state();
     assert(on.priority.includes(conduit));

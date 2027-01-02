@@ -1,5 +1,6 @@
 import { normLookupKey as key } from './localizationKo.mjs';
 import { LEVEL_BRACKETS } from './buildDefinitions.mjs';
+import { isSacredUnity } from './treePathRouter.mjs';
 
 const slots={'Weapon 1':'무기','Weapon 2':'보조무기',Helmet:'투구','Body Armour':'갑옷',Gloves:'장갑',Boots:'장화',
   Amulet:'목걸이','Ring 1':'반지 1','Ring 2':'반지 2','Ring 3':'반지 3',Belt:'허리띠'};
@@ -52,7 +53,7 @@ function equipment(row,db) {
 function treeFor(row,base,tree,adj) {
   const path={startNodeId:base.startNodeId,ascStartId:base.ascStartId,ascendancyId:base.ascendancyId};
   const nodes=[...new Set(row.nodes)].filter(k=>tree.nodes[k] && !tree.nodes[k].gggId?.startsWith('QuestFlag')
-    && ![base.startNodeId,base.ascStartId].includes(k));
+    && !isSacredUnity(tree.nodes[k]) && ![base.startNodeId,base.ascStartId].includes(k));
   function order(start,ids) {
     const remaining=new Set(ids), queue=[start];
     for (const id of queue) for (const next of adj.get(id)||[]) if (remaining.delete(next)) queue.push(next);

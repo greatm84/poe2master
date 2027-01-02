@@ -6,12 +6,33 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { CACHE_DIR,readCachedData } from '../server/syncService.mjs';
 import { LEVEL_BRACKETS as brackets } from '../server/buildDefinitions.mjs';
 import { discover } from '../server/discovery.mjs';
+import { isAscendancyPathConnected, rerouteAscendancyFromCache, routeBuildTree } from '../server/treePathRouter.mjs';
 import { checkSupportCompatibility,checkSkillLinkSemantics } from '../server/gemCompatibility.mjs';
 import { createLevelGuide,stageAt,pointsAt,grantedSockets } from '../src/utils/playerLeveling.mjs';
 import { resolveEffectiveTreeNodes } from '../src/utils/passiveTreeOverrides.ts';
 
 const state=await readCachedData();
 const {tree,gems,uniques}=state;
+{
+  const frost=state.builds.find(b=>b.id==='huntress-spiritwalker-frost');
+  const expected=['45228','39887','37769','62743','21519','765','5733','56489'];
+  assert.deepEqual(frost.treePath.orderedAscNodes,expected);
+  assert.equal(isAscendancyPathConnected(tree,frost.treePath),true);
+  assert.equal(isAscendancyPathConnected(tree,{...frost.treePath,orderedAscNodes:['28254','5733']}),false);
+  assert.deepEqual(rerouteAscendancyFromCache(tree,frost,gems).orderedAscNodes,expected);
+  const raw=Object.fromEntries(Object.entries(tree.nodes)
+    .filter(([id,n])=>id===frost.startNodeId || n.ascendancyId===frost.ascendancyId)
+    .map(([id,n])=>[id,{...n,id:n.gggId,out:[]}]));
+  for (const [a,b] of tree.edges) if (raw[a] && raw[b]) raw[a].out.push(b);
+  assert.deepEqual(routeBuildTree(raw,frost).orderedAscNodes,expected);
+  assert.equal(frost.treePath.ascNotables[0].name,'자연의 질서');
+  assert.match(frost.stages.find(s=>s.bracketId==='act2').questFocus,/자연의 질서.*토성파괴자/);
+  for (const stage of frost.stages) {
+    const bear=stage.ascendancySkills.find(s=>s.nodeId==='62743');
+    assert.equal(bear.trialTier,2);
+    assert.equal(bear.order,4);
+  }
+}
 const players=await fs.readFile(CACHE_DIR+'/player-exports.json','utf8').then(JSON.parse).catch(()=>null);
 const records=discover(state,players);
 if (!records.length) {
@@ -69,7 +90,7 @@ try {
   };
   checkConduit(duel,duel.stages[1]);
   const rendered=renderToStaticMarkup(createElement(panels[0],{build:duel,stage:duel.stages[2],gems:gems.list,characterLevel:33,ascTier:1}));
-  assert.match(rendered,/지속 스킬 초당 마나 예산/);
+  assert.match(rendered,/예상 마나 .* \/ 초/);
   assert.match(rendered,/눈 덮인 봉우리의 폭풍/);
   for (const original of records) {
     const build=createLevelGuide(original,tree,gems.byId,brackets,uniques.list);
@@ -135,7 +156,7 @@ try {
       const html=renderToStaticMarkup(createElement(panels[0],{...props,ownedSkills:[name]}));
       assert.match(html,/일반 사냥 \(매핑\)/);
       assert.match(html,/정예 · 보스전/);
-      assert.match(html,/보조 젬 투자 순서/);
+      assert.match(html,/직접 각인할 미세공 스킬 젬/);
       if (stage.optionalBasic) assert.ok(html.includes(stage.optionalBasic.active.nameKo));
       const result=generatePoe2BuildFile({...props,mode:level===1?'current':'staged',customAttrChoices:{},
         activeMainOrder:path.orderedMainNodes.slice(0,props.mainPointsAllocated),activeAscOrder:path.orderedAscNodes.slice(0,props.ascPointsAllocated)});

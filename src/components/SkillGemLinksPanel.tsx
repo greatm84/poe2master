@@ -1,5 +1,6 @@
 import { grantedSockets } from '../utils/playerLeveling.mjs';
-import { GemInvestment } from './GemInvestment';
+import { manaTarget } from './GemInvestment';
+import './gemInvestment.css';
 import React, { useMemo } from 'react';
 import {
   Zap,
@@ -368,6 +369,33 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
     () => getCombatEngravings(build, stage, dynamicCombo),
     [build, stage, dynamicCombo]
   );
+
+  const gemDb = useMemo(() => new Map(gems.map((g) => [g.id, g])), [gems]);
+
+  const investmentQueue = useMemo(() => {
+    const maxSupportTier = stage.bracket?.maxSupportTier ?? 5;
+    const isAvailSupport = (s: { reqCharLevel?: number; craftingLevel?: number }) =>
+      (s.reqCharLevel || 1) <= characterLevel && (s.craftingLevel || 1) <= maxSupportTier;
+    const items: { nameKo: string; firstSupport: string; priority: number }[] = [];
+    engravableLinks.forEach((sl, idx) => {
+      const owned = effectiveOwnedSet.has(sl.active.nameKo) && (sl.active.reqCharLevel || 1) <= characterLevel;
+      if (!owned) return;
+      const firstSup = sl.supports.find(isAvailSupport);
+      if (!firstSup) return;
+      const g = gemDb.get(sl.active.id || '');
+      const types = new Set(g?.activeSkillTypes?.flatMap((a) => a.types));
+      const main = build.player ? idx === 0 : sl.levelUpPolicy === 'priority_upgrade' || /주력|메인/.test(sl.role);
+      const utility = !main && !types.has('CreatesMinion') && (['Mark', 'Travel', 'AppliesCurse', 'Warcry', 'Buff', 'EmpowersOtherSkill'].some((t) => types.has(t)) || sl.levelUpPolicy === 'keep_low');
+      const basic = sl === stage.optionalBasic;
+      items.push({ nameKo: sl.active.nameKo, firstSupport: firstSup.nameKo, priority: main ? 0 : basic ? 2 : utility ? 3 : 1 });
+    });
+    for (const sk of unlockedActiveAscSkills) {
+      if (disabledAscSkills?.includes(sk.nameKo) || items.some((x) => x.nameKo === sk.nameKo)) continue;
+      const firstSup = sk.supports.find((s) => (s.reqCharLevel || 1) <= characterLevel);
+      if (firstSup) items.push({ nameKo: sk.nameKo, firstSupport: firstSup.nameKo, priority: 1 });
+    }
+    return items.sort((a, b) => a.priority - b.priority);
+  }, [engravableLinks, unlockedActiveAscSkills, disabledAscSkills, effectiveOwnedSet, characterLevel, stage, gemDb, build.player]);
 
   // Live in-game engraving window preview for the build's weapon tab at current characterLevel
   const availableInGameTabByTier = useMemo(() => {
@@ -925,9 +953,6 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
         </div>
       </div>
 
-      <GemInvestment key={build.id} buildId={build.id} stage={stage} gems={gems} level={characterLevel} maxTier={maxGemTierNow}
-        owned={effectiveOwnedSet} player={!!build.player} showEnglish={showEnglishSub}
-        enabledAscSkills={enabledAscSkills}/>
       {build.player ? <PlayerProgression {...props}/> : <>
       {/* Support Gem Investment Priority Bar */}
       <div
@@ -1499,9 +1524,8 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
         );
       })()}
 
-      {!build.player && <>
       {/* Section B: Engravable Uncut Skill Gems */}
-      <div className="poe-panel" style={{ padding: 16 }}>
+      <div className="poe-panel engravable-gems-panel" style={{ padding: 16 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 12 }}>
           <div>
             <h3 style={{ margin: 0, fontSize: 16, color: '#ebd08b', display: 'flex', alignItems: 'center', gap: 7 }}>
@@ -1509,7 +1533,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
               직접 각인할 미세공 스킬 젬 ({stage.bracket?.supportSockets ?? 2}보조 소켓 기준 · 현재 Lv.{characterLevel})
             </h3>
             <p style={{ margin: '3px 0 0', fontSize: 12, color: '#94a3b8' }}>
-              상단 레벨 슬라이더(현재 <strong>Lv.{characterLevel}</strong>)에 맞춰 지금 각인 가능한 스킬과 곧 해금될 스킬을 구분해 안내합니다.
+              상단 레벨 슬라이더(현재 <strong>Lv.{characterLevel}</strong>)에 맞춰 각인 가능한 스킬, 연결 우선순위, 예상 마나를 함께 안내합니다. 같은 보조 젬이 부족하면 앞 순위 주력기부터 연결하세요.
             </p>
           </div>
           <a
@@ -1522,6 +1546,14 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
             PoE2DB 한글 젬 DB
             <ExternalLink size={12} />
           </a>
+        </div>
+
+        <div className="investment-order" style={{ marginBottom: 10 }}>
+          {investmentQueue.length
+            ? investmentQueue.map((item, i) => (
+                <span key={i}>{i + 1}. {item.nameKo} → {item.firstSupport}</span>
+              ))
+            : '현재 보유 체크된 스킬에 연결할 보조 젬이 없습니다.'}
         </div>
 
         {stage.supportAttributeSummary && (() => {
@@ -1575,7 +1607,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
 
             let dynamicLevelUpBadge = sl.levelUpBadgeKo || '최우선 레벨업';
             if (sl.active.nameKo==='회오리바람') {
-              dynamicLevelUpBadge='초당 마나 유지 확인 후 강화 · 위의 마나 예산 참고';
+              dynamicLevelUpBadge='초당 마나 유지 확인 후 강화';
             } else if (policy === 'priority_upgrade') {
               if (!unlocked) {
                 dynamicLevelUpBadge = `Lv.${reqLv} 해금 후 최우선 레벨업`;
@@ -1593,6 +1625,14 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
             } else if (policy === 'keep_low') {
               dynamicLevelUpBadge = `저레벨 유지 (${gemTier}등급 고정 권장)`;
             }
+
+            const activeGemRec = gemDb.get(sl.active.id || '');
+            const maxSupportTier = stage.bracket?.maxSupportTier ?? 5;
+            const linkedSupports = sl.supports.filter((s) => (s.reqCharLevel || 1) <= characterLevel && (s.craftingLevel || 1) <= maxSupportTier);
+            const costMultiplier = linkedSupports.reduce((v, s) => v * (gemDb.get(s.id || '')?.costMultiplier ?? 100) / 100, 1);
+            const targetMaxTier = policy === 'keep_low' ? gemTier : Math.max(gemTier, maxGemTierNow);
+            const manaInfo = unlocked ? manaTarget(activeGemRec, gemTier, targetMaxTier, costMultiplier, 0) : null;
+            const isContinuous = Boolean(activeGemRec?.manaPerSecond);
 
             return (
               <div
@@ -1685,7 +1725,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
 
                 {renderSupportChain(sl, false)}
 
-                {sl.levelUpNote && (
+                {(sl.levelUpNote || manaInfo?.cost != null) && (
                   <div
                     style={{
                       marginTop: 8,
@@ -1716,9 +1756,16 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
                       {policy === 'keep_low' ? <PauseCircle size={12} /> : <ArrowUpCircle size={12} />}
                       {dynamicLevelUpBadge}
                     </span>
-                    <span style={{ fontSize: 11.5, color: '#cbd5e1', lineHeight: 1.45 }}>
-                      {sl.active.nameKo==='회오리바람'?'포션에 의존한다면 등급을 유지하고, 적 무리 안에서만 짧게 회전하세요.':sl.levelUpNote}
-                    </span>
+                    {manaInfo?.cost != null && (
+                      <span style={{ fontSize: 11, fontWeight: 700, color: '#7dd3fc' }}>
+                        예상 마나 {manaInfo.cost} {isContinuous ? '/ 초' : '/ 회'}
+                      </span>
+                    )}
+                    {sl.levelUpNote && (
+                      <span style={{ fontSize: 11.5, color: '#cbd5e1', lineHeight: 1.45 }}>
+                        {sl.active.nameKo==='회오리바람'?'포션에 의존한다면 등급을 유지하고, 적 무리 안에서만 짧게 회전하세요.':sl.levelUpNote}
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
@@ -2113,7 +2160,6 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
           </div>
         )}
       </div>
-      </>}
     </div>
   );
 };

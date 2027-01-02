@@ -151,6 +151,12 @@ export function extractNodeChoiceOptions(rawNodes, nodeId) {
   return [];
 }
 
+// Sacred Unity is free and hidden until all three spirit skills are allocated.
+// The tree export still gives it a direct edge from the starting node.
+export function isSacredUnity(node) {
+  return (node?.gggId ?? node?.id) === 'AscendancyHuntress2Notable9';
+}
+
 export function buildAscendancyAdjacency(rawNodes, ascendancyId, selectedEffectIds = new Set()) {
   const adj = new Map();
   const valid = new Set();
@@ -159,7 +165,7 @@ export function buildAscendancyAdjacency(rawNodes, ascendancyId, selectedEffectI
   for (const [id, node] of Object.entries(rawNodes)) {
     if (node.ascendancyId !== ascendancyId) continue;
     if (node.isMastery || node.isMultipleChoiceOption) continue;
-    if (isWarbandPlaceholderNode(node)) continue;
+    if (isWarbandPlaceholderNode(node) || isSacredUnity(node)) continue;
     if (node.hideConnection) continue;
 
     const uNodes = node.unlockConstraint?.nodes;
@@ -928,7 +934,7 @@ export function isAscendancyPathConnected(treeData, treePath) {
   const visited = new Set([ascStartId]);
   for (const id of ordered) {
     const node = treeData.nodes[id];
-    if (!node || node.hideConnection) return false;
+    if (!node || node.hideConnection || isSacredUnity(node)) return false;
     const nbs = adj.get(id);
     if (!nbs) return false;
     let attached = false;
@@ -954,7 +960,7 @@ export function rerouteAscendancyFromCache(treeData, buildDef, gemsData) {
   for (const [id, node] of Object.entries(rawNodes)) {
     if (node.ascendancyId !== ascId) continue;
     if (node.isMastery || node.isMultipleChoiceOption) continue;
-    if (isWarbandPlaceholderNode(node)) continue;
+    if (isWarbandPlaceholderNode(node) || isSacredUnity(node)) continue;
     if (node.hideConnection) continue;
     valid.add(id);
     adj.set(id, new Set());

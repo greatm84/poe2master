@@ -88,6 +88,40 @@ function matches(q, zone) {
     n.trim().toLowerCase() === zone.toLowerCase()));
 }
 
+function sameZone(a, b) {
+  return Boolean(a && b && a.trim().toLowerCase() === b.trim().toLowerCase());
+}
+
+/**
+ * Collects next-destination hints for essential quests tied to the current zone.
+ */
+function questNextMoves(items, completed, zone) {
+  if (!zone) return [];
+  const done = new Set(completed || []);
+  const seen = new Set();
+  const moves = [];
+  const push = (areaKo, questOrTargetKo, reason) => {
+    const key = `${areaKo}::${questOrTargetKo}`;
+    if (!areaKo || seen.has(key)) return;
+    seen.add(key);
+    moves.push({ areaKo, questOrTargetKo, reason });
+  };
+  for (const q of items) {
+    if (q.priority !== 'essential' || done.has(q.id)) continue;
+    if (matches(q, zone)) {
+      if (q.nextAreaKo && !sameZone(zone, q.nextAreaKo) && !sameZone(zone, q.nextAreaEn)) {
+        push(q.nextAreaKo, q.questOrTargetKo, q.nextReasonKo || q.howToKo);
+      }
+      continue;
+    }
+    const fromMatch = [...(q.fromAreasKo || []), ...(q.fromAreasEn || [])].some(a => sameZone(a, zone));
+    if (fromMatch) {
+      push(q.areaKo, q.questOrTargetKo, q.fromReasonKo || q.howToKo);
+    }
+  }
+  return moves;
+}
+
 function validateKeys(keys) {
   const used = new Set();
   for (const action of Object.keys(defaults)) {
@@ -99,4 +133,4 @@ function validateKeys(keys) {
     used.add(key);
   }
 }
-module.exports = { defaults, labels, detectLog, followLog, matches, validateKeys, gearCard };
+module.exports = { defaults, labels, detectLog, followLog, matches, questNextMoves, validateKeys, gearCard };

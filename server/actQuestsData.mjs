@@ -128,6 +128,9 @@ const QUEST_ITEMS = [
     spiritBonus: 30,
     ascPoints: 0,
     howToKo: '사냥터에서 이어지는 프레이쏜 내 의식 제단 3곳을 모두 완료해 [연무 속의 왕]을 소환·처치 후 [보석꽃 두개골]을 사용하세요. (+ 미가공 정신력 젬 1개 동시 획득)',
+    fromAreasKo: ['사냥터'],
+    fromAreasEn: ['Hunting Grounds'],
+    fromReasonKo: '사냥터에서 이어지는 프레이쏜으로 이동해 의식 제단 3곳과 [연무 속의 왕] 완료 (+정신력 30)',
   },
   {
     id: 'a1_una_lute_2p',
@@ -145,6 +148,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '오검 농지의 폐허 오두막(우나의 오두막)에서 [우나의 류트]를 회수한 뒤 [클리어펠 야영지]의 [우나]에게 반납하면 [특화의 서]를 받습니다.',
+    nextAreaKo: '클리어펠 야영지',
+    nextAreaEn: 'Clearfell Encampment',
+    nextReasonKo: '[우나의 류트] 회수 후 [우나]에게 반납 · 특화의 서(+2P) 수령',
   },
   {
     id: 'a1_renly_salvage',
@@ -162,6 +168,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '오검 마을 안 [렌리의 작업장]에서 대장장이 도구를 찾아 야영지 [렌리]에게 반납하면 퀄리티·소켓 화폐 파편을 추출하는 [분해 작업대]가 영구 해금됩니다.',
+    nextAreaKo: '클리어펠 야영지',
+    nextAreaEn: 'Clearfell Encampment',
+    nextReasonKo: '대장장이 도구 회수 후 [렌리]에게 반납 · 분해 작업대 해금',
   },
   {
     id: 'a1_candlemass_life',
@@ -198,6 +207,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 2,
     howToKo: '배반자의 통로에서 [배반자 발바라]를 처치하고 [발바라의 바리야]를 획득한 뒤 [세케마의 시련] 1층을 완료해 전직 클래스와 전직 포인트 +2P를 해금하세요.',
+    nextAreaKo: '세케마의 시련',
+    nextAreaEn: 'Trial of the Sekhemas',
+    nextReasonKo: '[발바라의 바리야] 획득 후 1층 완료 · 1차 전직 해금',
   },
   {
     id: 'a2_kabala_2p',
@@ -232,6 +244,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '케스(카발라 유물)와 뼈 구덩이(태양 유물)에서 얻은 유물 2개를 거신의 계곡 제단에 장착해 원하는 호신부 효과를 활성화하세요. (추후 제단 재방문 시 변경 가능)',
+    fromAreasKo: ['케스', '뼈 구덩이'],
+    fromAreasEn: ['Keth', 'The Bone Pits'],
+    fromReasonKo: '유물(케스 카발라 · 뼈 구덩이 태양) 획득 후 거신의 계곡 제단에 장착',
     isChoice: true,
     isRespecable: true,
     choices: [
@@ -265,6 +280,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '데샤르 필드 내 쓰러진 시신에서 [마지막 편지]를 주워 [아르듀라 카라반]의 [샴브린]에게 보고하면 [특화의 서]를 보상으로 받습니다.',
+    nextAreaKo: '아르듀라 카라반',
+    nextAreaEn: 'The Ardura Caravan',
+    nextReasonKo: '[마지막 편지] 회수 후 [샴브린]에게 보고 · 특화의 서(+2P) 수령',
   },
   {
     id: 'a2_spires_lightning',
@@ -318,6 +336,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '독액 지하실에서 오로크 독을 회수해 [지구라트 야영지]의 [세르비]에게 전달하고 3종 영약 중 1개를 선택하세요. (선택 후 변경 불가)',
+    nextAreaKo: '지구라트 야영지',
+    nextAreaEn: 'The Ziggurat Encampment',
+    nextReasonKo: '오로크 독 회수 후 [세르비]에게 전달 · 영구 독액 영약 선택',
     isChoice: true,
     isRespecable: false,
     choices: [
@@ -357,6 +378,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 2,
     howToKo: '키메랄 습지대에서 [키메라 자이클루시언] 처치 시 얻는 [키메랄 새겨진 결전]으로 [혼돈의 시련] 4단계를 클리어하면 누적 전직 4P를 달성합니다.',
+    nextAreaKo: '혼돈의 시련',
+    nextAreaEn: 'The Temple of Chaos',
+    nextReasonKo: '[키메랄 새겨진 결전] 획득 후 4단계 완료 · 2차 전직 해금',
   },
   {
     id: 'a3_blackjaw_fire',
@@ -408,6 +432,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '녹아내린 금고에서 [제련 장인 메크툴]을 처치하고 야영지의 [오즈월드]에게 보고하면 동일 아이템 3개를 1개로 재련하는 [재련 작업대]가 개방됩니다.',
+    nextAreaKo: '지구라트 야영지',
+    nextAreaEn: 'The Ziggurat Encampment',
+    nextReasonKo: '[제련 장인 메크툴] 처치 후 [오즈월드]에게 보고 · 재련 작업대 개방',
   },
   {
     id: 'a3_aggorat_2p',
@@ -425,6 +452,9 @@ const QUEST_ITEMS = [
     spiritBonus: 0,
     ascPoints: 0,
     howToKo: '웃자알 또는 아고라트 몬스터에게서 얻은 [제물 심장]을 아고라트 내 피의 제단에 올리고 제물 단검으로 찔러 [무기 세트 패시브 +2P]를 얻으세요.',
+    fromAreasKo: ['웃자알'],
+    fromAreasEn: ['Utzaal'],
+    fromReasonKo: '[제물 심장] 획득 후 아고라트 피의 제단에서 무기 세트 패시브 +2P 획득',
   },
 
   // ==================== ACT 4 ====================

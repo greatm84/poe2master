@@ -4,7 +4,15 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname,'..');
 if (!process.versions.electron) {
-  const {gearCard} = require('../electron/guide.cjs');
+  const {gearCard, questNextMoves} = require('../electron/guide.cjs');
+  const { ACT_QUEST_GUIDE } = require('../server/actQuestsData.mjs');
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, [], '사냥터').map(m => m.areaKo), ['프레이쏜']);
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, ['a1_freythorn_spirit'], '사냥터'), []);
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, [], '오검 농지').map(m => m.areaKo), ['클리어펠 야영지']);
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, [], '배반자의 통로').map(m => m.areaKo), ['세케마의 시련']);
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, [], '세케마의 시련'), []);
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, [], '뼈 구덩이').map(m => m.areaKo), ['거신의 계곡']);
+  assert.deepEqual(questNextMoves(ACT_QUEST_GUIDE.items, [], '키메랄 습지대').map(m => m.areaKo), ['혼돈의 시련']);
   const builds = require('../data/cache/builds-resolved.json');
   for (const build of builds) {
     const gear = build.equipmentSlots;
@@ -106,8 +114,10 @@ async function test() {
   await until(()=>panel.isVisible());
   const body=()=>panel.webContents.executeJavaScript('document.body.innerText');
   await until(async()=> (await body()).includes('미완료 필수'));
+  fs.appendFileSync(log,scene('사냥터'));
+  await until(async()=> { const t = await body(); return t.includes('까마귀종') && t.includes('다음 이동 · 프레이쏜'); });
   fs.appendFileSync(log,scene('키메랄 습지대')+scene('(unknown)'));
-  await until(async()=> (await body()).includes('혼돈의 시련'));
+  await until(async()=> { const t = await body(); return t.includes('혼돈의 시련') && t.includes('다음 이동 · 혼돈의 시련'); });
   click('첫 퀘스트');
   await until(async()=> (await body()).includes('표시할 항목이 없습니다'));
   click('빌드 스킬');

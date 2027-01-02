@@ -553,6 +553,12 @@ export interface ActQuestItem {
   isChoice?: boolean;
   isRespecable?: boolean;
   choices?: ActQuestChoiceOption[];
+  nextAreaKo?: string;
+  nextAreaEn?: string;
+  nextReasonKo?: string;
+  fromAreasKo?: string[];
+  fromAreasEn?: string[];
+  fromReasonKo?: string;
 }
 
 export interface ActQuestGuideData {

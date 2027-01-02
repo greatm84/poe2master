@@ -574,7 +574,9 @@ export const EXTRA_BUILDS_PART2 = [
       avoidKeywords: ['bow', 'crossbow', 'mace', 'slam', 'spell damage', 'totem', 'chaos damage'],
       keystoneTargets: ['Trusted Kinship'],
     },
-    ascendancyKeywords: ['mórrigan', 'mhacha', 'catha', 'sacred', 'natural', 'companion'],
+    // 자연의 질서 → 야생 보호자 → 모리건의 균형 → 우상 숭배
+    ascendancyPreferredNodes: ['45228', '39887', '37769', '62743', '21519', '765', '5733', '56489'],
+    ascendancyKeywords: ['반려수', '야수'],
     basicSkillGuides: [
       {
         skillNameKo: '창 찌르기',
@@ -603,7 +605,7 @@ export const EXTRA_BUILDS_PART2 = [
       },
       {
         bracketId: 'act2',
-        questFocus: '1차 전직(스피릿 워커) 후 Lv.22(7등급) 핵심 투척기 [빙하 창]과 야수 동반자 스킬 [짐승 길들이기]를 각인합니다! (정신력 30뿐일 때는 [짐승 길들이기](최대 정신력 약 30~45% 점유)와 [얼음의 전령(30)] 동시 유지가 불가하므로 장비 정신력을 챙기기 전에는 둘 중 하나만 활성화하세요.)',
+        questFocus: '1차 전직은 [반려수 생명력 및 범위] → [자연의 질서] 순으로 찍으세요. Lv.22에 7등급 [빙하 창]과 [짐승 길들이기]를 각인하고 2막 바스티리 외곽으로 돌아가 고유 야수 [토성파괴자]를 길들이세요. [야생 보호자]는 2차 전직에서 선택합니다. 정신력이 30이면 [짐승 길들이기]와 [얼음의 전령] 중 하나만 활성화하세요.',
         skillLinks: [
           { role: '주력 빙하 창 (7등급)', sourceType: 'skill_gem', activeGem: '빙하 창', supports: ['냉기 조율', '동결', '원소 병기 II'] },
           { role: '근접 동결 창', sourceType: 'skill_gem', activeGem: '서리의 송곳니', supports: ['빠른 공격 I', '얼음 쐐기 I', '원소 병기 II'] },

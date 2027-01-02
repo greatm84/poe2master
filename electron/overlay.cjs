@@ -3,7 +3,7 @@ const { inspectItem } = require('../server/loot.mjs');
 const { estimate, estimateRows } = require('../server/comparison.mjs');
 const fs = require('node:fs');
 const path = require('node:path');
-const { defaults, labels, detectLog, followLog, matches, validateKeys, gearCard } = require('./guide.cjs');
+const { defaults, labels, detectLog, followLog, matches, questNextMoves, validateKeys, gearCard } = require('./guide.cjs');
 
 module.exports = function startOverlay(main, icon, dir, guide, showMain) {
   const file = path.join(dir, 'overlay-settings.json');
@@ -61,14 +61,19 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
       return;
     }
     const current = localQuests();
+    const nextMoves = zone ? questNextMoves(guide.items, data.completed, zone) : [];
     const pending = guide.items.filter(q => q.priority === 'essential' && !data.completed.includes(q.id)
       && q.actNumber <= (act || data.act));
     target = mode === 'quest' ? current[0]?.id : null;
     const card = mode === 'gear' ? gearCard(data,slot,item) : null;
+    const questRows = [
+      ...current.slice(0,1).map(q => [(q.priority==='essential'?'필수':'추천')+' · '+q.questOrTargetKo,
+        q.rewardLabelKo+'\n'+q.howToKo]),
+      ...nextMoves.map(m => ['다음 이동 · '+m.areaKo, m.questOrTargetKo+'\n'+m.reason])
+    ];
     const rows = card ? card.rows : mode === 'gems' ? data.gems : mode === 'pending'
       ? pending.map(q => [q.actNumber+'막 · '+q.areaKo, q.questOrTargetKo+'  /  '+q.rewardLabelKo])
-      : current.slice(0,1).map(q => [(q.priority==='essential'?'필수':'추천')+' · '+q.questOrTargetKo,
-        q.rewardLabelKo+'\n'+q.howToKo]);
+      : questRows;
     const title = mode === 'quest' ? zone || '지역 감지 대기 중' :
       mode === 'pending' ? '현재 막까지 미완료 필수 · '+pending.length : data.build+' · Lv.'+data.level;
     const note = mode === 'quest' && !zone ? status : '표시할 항목이 없습니다.';
@@ -222,11 +227,12 @@ module.exports = function startOverlay(main, icon, dir, guide, showMain) {
     if (!prefs.enabled || !log) return;
     stop = followLog(log, (name, initial, chapter) => {
       zone = name;
-      const found = guide.items.find(q => matches(q,zone));
+      const found = guide.items.find(q => matches(q,zone) || questNextMoves([q], [], zone).length > 0);
       const enteredAct = chapter && chapter !== act;
       act = found?.actNumber || chapter || act;
-      if (!initial && data && prefs.auto && (enteredAct || localQuests().length)) {
-        show(localQuests().length ? 'quest' : 'pending',true);
+      const hasQuest = localQuests().length > 0 || questNextMoves(guide.items, data?.completed || [], zone).length > 0;
+      if (!initial && data && prefs.auto && (enteredAct || hasQuest)) {
+        show(hasQuest ? 'quest' : 'pending',true);
       } else if (mode === 'quest') hide();
       else if (mode) render();
     }, s => { status = s; });

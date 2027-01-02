@@ -82354,13 +82354,19 @@
         "Trusted Kinship"
       ]
     },
+    "ascendancyPreferredNodes": [
+      "45228",
+      "39887",
+      "37769",
+      "62743",
+      "21519",
+      "765",
+      "5733",
+      "56489"
+    ],
     "ascendancyKeywords": [
-      "mórrigan",
-      "mhacha",
-      "catha",
-      "sacred",
-      "natural",
-      "companion"
+      "반려수",
+      "야수"
     ],
     "basicSkillGuides": [
       {
@@ -82715,8 +82721,8 @@
             "nodeId": "62743",
             "nodeNameKo": "야생 보호자",
             "nodeNameEn": "Wild Protector",
-            "trialTier": 3,
-            "order": 5,
+            "trialTier": 2,
+            "order": 4,
             "nameKo": "야생 보호자",
             "nameEn": "Wild Protector",
             "color": "b",
@@ -82783,7 +82789,7 @@
       },
       {
         "bracketId": "act2",
-        "questFocus": "1차 전직(스피릿 워커) 후 Lv.22(7등급) 핵심 투척기 [빙하 창]과 야수 동반자 스킬 [짐승 길들이기]를 각인합니다! (정신력 30뿐일 때는 [짐승 길들이기](최대 정신력 약 30~45% 점유)와 [얼음의 전령(30)] 동시 유지가 불가하므로 장비 정신력을 챙기기 전에는 둘 중 하나만 활성화하세요.)",
+        "questFocus": "1차 전직은 [반려수 생명력 및 범위] → [자연의 질서] 순으로 찍으세요. Lv.22에 7등급 [빙하 창]과 [짐승 길들이기]를 각인하고 2막 바스티리 외곽으로 돌아가 고유 야수 [토성파괴자]를 길들이세요. [야생 보호자]는 2차 전직에서 선택합니다. 정신력이 30이면 [짐승 길들이기]와 [얼음의 전령] 중 하나만 활성화하세요.",
         "skillLinks": [
           {
             "role": "주력 빙하 창 (7등급)",
@@ -83104,8 +83110,8 @@
             "nodeId": "62743",
             "nodeNameKo": "야생 보호자",
             "nodeNameEn": "Wild Protector",
-            "trialTier": 3,
-            "order": 5,
+            "trialTier": 2,
+            "order": 4,
             "nameKo": "야생 보호자",
             "nameEn": "Wild Protector",
             "color": "b",
@@ -83561,8 +83567,8 @@
             "nodeId": "62743",
             "nodeNameKo": "야생 보호자",
             "nodeNameEn": "Wild Protector",
-            "trialTier": 3,
-            "order": 5,
+            "trialTier": 2,
+            "order": 4,
             "nameKo": "야생 보호자",
             "nameEn": "Wild Protector",
             "color": "b",
@@ -84126,8 +84132,8 @@
             "nodeId": "62743",
             "nodeNameKo": "야생 보호자",
             "nodeNameEn": "Wild Protector",
-            "trialTier": 3,
-            "order": 5,
+            "trialTier": 2,
+            "order": 4,
             "nameKo": "야생 보호자",
             "nameEn": "Wild Protector",
             "color": "b",
@@ -84730,8 +84736,8 @@
             "nodeId": "62743",
             "nodeNameKo": "야생 보호자",
             "nodeNameEn": "Wild Protector",
-            "trialTier": 3,
-            "order": 5,
+            "trialTier": 2,
+            "order": 4,
             "nameKo": "야생 보호자",
             "nameEn": "Wild Protector",
             "color": "b",
@@ -85377,14 +85383,14 @@
         "6530"
       ],
       "orderedAscNodes": [
-        "28254",
-        "5733",
-        "56489",
+        "45228",
+        "39887",
         "37769",
         "62743",
         "21519",
         "765",
-        "45228"
+        "5733",
+        "56489"
       ],
       "milestoneNotables": [
         {
@@ -85888,33 +85894,21 @@
       ],
       "ascNotables": [
         {
-          "id": "28254",
-          "order": 1,
+          "id": "39887",
+          "order": 2,
           "trialTier": 1,
-          "name": "신성한 합일",
-          "nameEn": "Sacred Unity",
+          "name": "자연의 질서",
+          "nameEn": "The Natural Order",
           "stats": [
-            "곰 혼백이 야생의 품 획득",
-            "혈기 수사슴이 적들을 향해 도약",
-            "올빼미 깃털로 강화된 스킬의 중앙 투사체가 지나간 자리에 솟구치는 지대를 남김"
-          ]
-        },
-        {
-          "id": "56489",
-          "order": 3,
-          "trialTier": 2,
-          "name": "우상 숭배",
-          "nameEn": "Idolatry",
-          "stats": [
-            "장비에 장착된 우상 하나당 반려수가 주는 피해 10% 증가",
-            "플레이어의 장비에 장착된 우상 하나당 스킬들의 점유 효율 2% 증가",
-            "플레이어의 장비에 장착된 비-우상 증강물 하나당 모든 원소 저항 -4%"
+            "야수 길들이기가 고유 야수 포획 가능 고유 길들인 야수는 최대 1마리까지 소환해 둘 수 있음",
+            "길들인 고유 야수의 이동 속도 30% 증가",
+            "고유 길들인 야수들이 무작위 아즈메리 혼백에 사로잡힘, 혼백은 20초마다 변경"
           ]
         },
         {
           "id": "62743",
-          "order": 5,
-          "trialTier": 3,
+          "order": 4,
+          "trialTier": 2,
           "name": "야생 보호자",
           "nameEn": "Wild Protector",
           "stats": [
@@ -85923,12 +85917,24 @@
         },
         {
           "id": "765",
-          "order": 7,
-          "trialTier": 4,
+          "order": 6,
+          "trialTier": 3,
           "name": "모리건의 균형",
           "nameEn": "The Mórrigan's Balance",
           "stats": [
             "반려수가 플레이어의 주 무기 피해의 60%와 동일한 추가 공격 피해를 줌"
+          ]
+        },
+        {
+          "id": "56489",
+          "order": 8,
+          "trialTier": 4,
+          "name": "우상 숭배",
+          "nameEn": "Idolatry",
+          "stats": [
+            "장비에 장착된 우상 하나당 반려수가 주는 피해 10% 증가",
+            "플레이어의 장비에 장착된 우상 하나당 스킬들의 점유 효율 2% 증가",
+            "플레이어의 장비에 장착된 비-우상 증강물 하나당 모든 원소 저항 -4%"
           ]
         }
       ],
@@ -85938,8 +85944,8 @@
           "nodeId": "62743",
           "nodeNameKo": "야생 보호자",
           "nodeNameEn": "Wild Protector",
-          "trialTier": 3,
-          "order": 5,
+          "trialTier": 2,
+          "order": 4,
           "nameKo": "야생 보호자",
           "nameEn": "Wild Protector",
           "color": "b",
