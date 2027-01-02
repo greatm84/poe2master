@@ -75,6 +75,8 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
     [classGroups, selectedBuild?.classId]
   );
 
+  const custom = activeGroup?.builds.filter(b=>!b.player) ?? [];
+  const morePlayers = activeGroup?.builds.slice(3).filter(b=>b.player) ?? [];
   const handleSelectClass = (grp: ClassGroup) => {
     const rememberedId = lastBuildByClass?.[grp.classId];
     const target =
@@ -160,7 +162,7 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                 [{activeGroup.classNameKo}] 추천 TOP 3 · 후보 {activeGroup.builds.length}개
               </span>
               <span style={{fontSize:12,color:'#94a3b8'}}>
-                공개 PoB {activeGroup.builds.filter(b=>b.player).length}개 · 기존 가이드 {activeGroup.builds.filter(b=>!b.player).length}개
+                공개 PoB {activeGroup.builds.filter(b=>b.player).length}개 · 커스텀 {custom.length}개
               </span>
               {showEnglishSub && (
                 <span style={{ fontSize: 12, color: '#94a3b8' }}>({activeGroup.classNameEn})</span>
@@ -177,7 +179,7 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
               return (
                 <button
                   key={b.id}
-                  data-build-id={b.id}
+                  data-build-id={b.player ? b.id : undefined}
                   type="button"
                   className={`build-variant-card ${isSelected ? 'selected' : ''}`}
                   onClick={() => onSelect(b.id)}
@@ -193,6 +195,7 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                   >
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5 }}>
                       <span className="badge-tier">{b.recommendation ? `${b.recommendation.rank}위 · ${b.recommendation.score}점` : '기본 가이드'}</span>
+                      {!b.player && <small style={{color:'#6ee7b7'}}>커스텀</small>}
                       {b.recommendation?.partial && <small style={{color:'#fbbf24'}}>일부 추정</small>}
                       <span style={{ fontSize: 12, fontWeight: 700, color: '#38bdf8' }}>
                         {b.ascendancyNameKo}
@@ -260,12 +263,21 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
               );
             })}
           </div>
-          {activeGroup.builds.length>3 && <details className="rank-detail">
-            <summary>다른 후보 및 기존 육성 가이드 {activeGroup.builds.length-3}개
-              {selectedBuild && !activeGroup.builds.slice(0,3).includes(selectedBuild) && ' · 선택 중 '+selectedBuild.buildTitleKo}
+          {custom.length>0 && <section className="rank-detail" aria-label="시너지 커스텀 빌드">
+            <strong>시너지 커스텀 빌드 · {custom.length}개</strong>　상위 3개에 포함된 빌드도 모두 표시합니다.
+            <div className="other-builds">
+              {custom.map(b=><button type="button" key={b.id} data-build-id={b.id}
+                aria-pressed={selectedId===b.id} className="poe-btn-ghost" onClick={()=>onSelect(b.id)}>
+                {selectedId===b.id && '✓ '}{b.buildTitleKo}
+              </button>)}
+            </div>
+          </section>}
+          {morePlayers.length>0 && <details className="rank-detail">
+            <summary>다른 공개 PoB 후보 {morePlayers.length}개
+              {selectedBuild && morePlayers.includes(selectedBuild) && ' · 선택 중 '+selectedBuild.buildTitleKo}
             </summary>
             <div className="other-builds">
-              {activeGroup.builds.slice(3).map(b=><button type="button" key={b.id} data-build-id={b.id} aria-pressed={selectedBuild?.id===b.id}
+              {morePlayers.map(b=><button type="button" key={b.id} data-build-id={b.id} aria-pressed={selectedBuild?.id===b.id}
                 className="poe-btn-ghost" onClick={()=>onSelect(b.id)}>
                 {b.recommendation?.variant?'같은 조합':b.recommendation?.rank+'위'} · {b.buildTitleKo} · {b.recommendation?.score}점
                 {b.player?' · Lv.'+b.player.level:' · 육성 가이드'}

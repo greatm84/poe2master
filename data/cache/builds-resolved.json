@@ -86170,6 +86170,3475 @@
     }
   },
   {
+    "id": "huntress-spiritwalker-rake",
+    "classId": "Huntress",
+    "classNameKo": "헌트리스",
+    "classNameEn": "Huntress",
+    "weaponTabKo": "창",
+    "attr": "DEX",
+    "isNew10": false,
+    "classIndex": 8,
+    "startNodeId": "50459",
+    "ascendancyId": "Huntress2",
+    "ascStartId": "63493",
+    "ascendancyNameKo": "스피릿 워커",
+    "ascendancyNameEn": "Spirit Walker",
+    "altAscendancyNote": "반려수 관리보다 반지 3개를 활용한 본체 강화가 좋다면 갈퀴질 리추얼리스트를 선택하세요.",
+    "archetypeBadgeKo": "출혈 · 반려수",
+    "tier": "커스텀",
+    "playstyleTags": [
+      "물리 창",
+      "출혈",
+      "반려수"
+    ],
+    "buildTitleKo": "갈퀴질 & 피의 사냥 · 반려수 스피릿 워커",
+    "buildTitleEn": "Rake & Blood Hunt Companion Spirit Walker",
+    "attributePlan": {
+      "weights": {
+        "DEX": 65,
+        "STR": 30,
+        "INT": 5
+      },
+      "guideKo": "창 요구치 및 회피/속도용 민첩(65%) 중심, 붉은 출혈·물리 보조 젬(포악함·상처 벌리기)용 힘(30%) 배분"
+    },
+    "summaryKo": "갈퀴질로 출혈을 걸고 피의 사냥으로 마무리하는 창 빌드입니다. 반려수가 전선을 맡지만, 소환에 쓸 정신력과 물리 피해가 높은 창이 필요합니다.",
+    "synergyPillars": [
+      {
+        "title": "갈퀴질과 피의 사냥",
+        "detail": "적이 혈액상실을 겪은 뒤 피의 사냥으로 출혈을 소모하세요. 폭발 후 갈퀴질로 다시 출혈을 겁니다."
+      },
+      {
+        "title": "물리 창과 모리건의 균형",
+        "detail": "창의 물리 피해는 출혈의 기반입니다. 3차 전직 후 반려수도 주 무기 피해의 60%만큼 추가 공격 피해를 얻습니다."
+      },
+      {
+        "title": "빌드 근거",
+        "detail": "poe.ninja의 갈퀴질 스피릿 워커 사례를 참고해 구성한 커스텀 가이드입니다. 반려수 피해는 주력기 비교 점수와 별도로 판단하세요."
+      }
+    ],
+    "passiveScoring": {
+      "keywords": [
+        {
+          "term": "bleed",
+          "weight": 18
+        },
+        {
+          "term": "spear",
+          "weight": 15
+        },
+        {
+          "term": "physical damage",
+          "weight": 14
+        },
+        {
+          "term": "aggravate",
+          "weight": 14
+        },
+        {
+          "term": "attack speed",
+          "weight": 10
+        },
+        {
+          "term": "evasion",
+          "weight": 9
+        },
+        {
+          "term": "maximum life",
+          "weight": 10
+        },
+        {
+          "term": "ailment",
+          "weight": 10
+        },
+        {
+          "term": "movement speed",
+          "weight": 8
+        }
+      ],
+      "avoidKeywords": [
+        "bow",
+        "crossbow",
+        "mace",
+        "slam",
+        "spell damage",
+        "totem",
+        "minion",
+        "chaos damage"
+      ],
+      "keystoneTargets": [
+        "Crimson Assault"
+      ]
+    },
+    "ascendancyKeywords": [
+      "반려수",
+      "야수"
+    ],
+    "basicSkillGuides": [
+      {
+        "skillNameKo": "창 찌르기",
+        "grantSourceKo": "창 장착 시 기본 부여",
+        "policy": "skip_or_optional",
+        "badgeKo": "2막 이후 보조 젬 불필요",
+        "reasonKo": "Lv.1~5에만 잠깐 사용하고 Lv.6 [갈퀴질] 해금 후에는 주력을 [갈퀴질]로 교체하세요.",
+        "optionalSupports": [
+          "빠른 공격 I"
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "bracketId": "act1",
+        "questFocus": "창 찌르기로 시작해 Lv.6 갈퀴질을 각인하세요. 안개 속의 왕 보상 후 피의 전령을 켜고 Lv.14에 신속한 공격을 추가합니다.",
+        "skillLinks": [
+          {
+            "role": "장비 기본 스킬 (각인 X)",
+            "sourceType": "item_inherent",
+            "grantSourceKo": "창 장착 시 기본 부여 (1막 초반 보조 후 2막 교체)",
+            "levelUpPolicy": "item_level",
+            "levelUpBadgeKo": "미가공 젬 불가 · 상위 장비 교체 시 자동 레벨업",
+            "levelUpNote": "장비 기본 부여 스킬은 미가공 스킬 젬으로 레벨업할 수 없습니다. 더 높은 아이템 레벨(ilvl)의 무기·덫 도구로 교체하면 스킬 레벨이 자동으로 올라갑니다.",
+            "replacedBySkill": "갈퀴질",
+            "active": {
+              "query": "창 찌르기",
+              "id": "Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand",
+              "nameEn": "Spear Stab",
+              "nameKo": "창 찌르기",
+              "color": "w",
+              "craftingLevel": 0,
+              "reqCharLevel": 1,
+              "isCraftable": false,
+              "isInherent": true,
+              "tags": [
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 I",
+                "id": "Metadata/Items/Gems/SupportGemBrutality",
+                "nameEn": "Brutality I",
+                "nameKo": "포악함 I",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "Lv.6~ 핵심 출혈 도약 (3등급)",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "갈퀴질",
+              "id": "Metadata/Items/Gem/SkillGemRake",
+              "nameEn": "Rake",
+              "nameKo": "갈퀴질",
+              "color": "g",
+              "craftingLevel": 3,
+              "reqCharLevel": 6,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "상처 벌리기",
+                "id": "Metadata/Items/Gems/SupportGemOpenWound",
+                "nameEn": "Open Wound",
+                "nameKo": "상처 벌리기",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing targets to take increased 물리 피해 from all sources while inflicted with Bleeding from those skills.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "꿰뚫는 칼날 I",
+                "id": "Metadata/Items/Gems/SupportGemImpalingBlade",
+                "nameEn": "Impaling Blade I",
+                "nameKo": "꿰뚫는 칼날 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "Lv.6~ 처형 돌진 (3등급)",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "optional_upgrade",
+            "levelUpBadgeKo": "여유 시 레벨업",
+            "levelUpNote": "보조 딜·초반 과도기 스킬입니다. 주력 스킬을 먼저 최신 등급으로 올린 뒤, 남는 상위 미가공 스킬 젬이 있을 때만 올려주세요. (다음 구간에서 교체됨)",
+            "active": {
+              "query": "약자 솎아내기",
+              "id": "Metadata/Items/Gem/SkillGemCullTheWeak",
+              "nameEn": "Cull The Weak",
+              "nameKo": "약자 솎아내기",
+              "color": "g",
+              "craftingLevel": 3,
+              "reqCharLevel": 6,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "넘치는 충전 I",
+                "id": "Metadata/Items/Gems/SupportGemProfusion",
+                "nameEn": "Charge Profusion I",
+                "nameKo": "넘치는 충전 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills that can generate Charges, giving them a chance to generate an additional Charge when they do so.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "Lv.14~ 연타 출혈 (5등급)",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "신속한 공격",
+              "id": "Metadata/Items/Gems/SkillGemRapidAssault",
+              "nameEn": "Rapid Assault",
+              "nameKo": "신속한 공격",
+              "color": "g",
+              "craftingLevel": 5,
+              "reqCharLevel": 14,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "duration"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "지속시간"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 I",
+                "id": "Metadata/Items/Gems/SupportGemBrutality",
+                "nameEn": "Brutality I",
+                "nameKo": "포악함 I",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "spiritSetup": [
+          {
+            "query": "피의 전령",
+            "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+            "nameEn": "Herald of Blood",
+            "nameKo": "피의 전령",
+            "color": "w",
+            "craftingLevel": 4,
+            "reqCharLevel": 10,
+            "isCraftable": true,
+            "cost": 30,
+            "note": "정신력 30 확보 후 사용하세요.",
+            "supportPolicy": "optional",
+            "supportBadgeKo": "여유 시 옵션 (추가 정신력 0)",
+            "supportNote": "초반에는 주력 스킬 링크를 먼저 맞추고, 1등급 보조 젬이 남을 때 추가 정신력 0인 아래 보조 젬을 연결하세요. ([활력 I]·[명상 I]·[정밀함 I] 등 유지형 버프 보조 젬은 추가 정신력이 필요해 아직 넣지 마세요.)",
+            "supports": [
+              {
+                "query": "Pin",
+                "id": "Metadata/Items/Gems/SupportGemPin",
+                "nameEn": "Pin",
+                "nameKo": "고정",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, allowing its 물리 피해 to Pin targets but making it unable to Stun.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Magnified Area I",
+                "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+                "nameEn": "Magnified Area I",
+                "nameKo": "범위 확대 I",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, making it larger.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "levelUpPolicy": "optional_upgrade",
+            "levelUpBadgeKo": "여유 시 레벨업 (상위 정신력 젬)",
+            "levelUpNote": "상위 미가공 정신력 젬을 쓰면 회피·방어·피해 수치가 오릅니다. 다만 정신력 젬은 희귀하므로 새 오라 해금용 1개를 먼저 확보한 뒤 여유분으로만 올리고, 능력치 요구치 증가에 주의하세요.",
+            "matched": true
+          }
+        ],
+        "rotation": "갈퀴질로 진입·출혈 부여 → 신속한 공격/창 찌르기 → 약자 솎아내기 마무리",
+        "gearAdvice": "물리 피해가 높은 창과 생명력·저항이 있는 버클러를 우선하세요.",
+        "bracket": {
+          "id": "act1",
+          "label": "Lv. 1–15",
+          "subLabel": "1막 · 오감 영지",
+          "minLevel": 1,
+          "maxLevel": 15,
+          "defaultLevel": 2,
+          "mainPointsHint": "1~17 P",
+          "ascPoints": 0,
+          "supportSockets": 2,
+          "baseSpirit": 30,
+          "maxActiveTier": 5,
+          "maxSupportTier": 1,
+          "maxSpiritTier": 4,
+          "campaignMilestone": "까마귀종(+2 패시브), 우나의 류트(+2 패시브), 안개 속의 왕(+30 정신력 · 4등급 정신력 젬), 베이라(+10% 냉기 저항)"
+        },
+        "unusedBasicSkills": [],
+        "ascendancySkills": [
+          {
+            "nodeId": "62743",
+            "nodeNameKo": "야생 보호자",
+            "nodeNameEn": "Wild Protector",
+            "trialTier": 2,
+            "order": 4,
+            "nameKo": "야생 보호자",
+            "nameEn": "Wild Protector",
+            "color": "b",
+            "usageMode": "persistent",
+            "tagsKo": [
+              "소환수",
+              "반려수",
+              "유지형",
+              "물리"
+            ],
+            "cooldown": null,
+            "cost": null,
+            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "comboPhase": "persistent",
+            "useInMapping": false,
+            "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
+            "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 I",
+                "id": "Metadata/Items/Gems/SupportGemBrutality",
+                "nameEn": "Brutality I",
+                "nameKo": "포악함 I",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+          }
+        ],
+        "supportAttributeSummary": {
+          "available": {
+            "STR": 12,
+            "DEX": 35,
+            "INT": 7
+          },
+          "required": {
+            "STR": 10,
+            "DEX": 15,
+            "INT": 0
+          },
+          "ok": true,
+          "passivePoints": 15
+        }
+      },
+      {
+        "bracketId": "act2",
+        "questFocus": "Lv.22에 피의 사냥과 짐승 길들이기를 각인하세요. 1차 전직에서 자연의 질서를 찍은 뒤 바스티리 외곽의 토성파괴자를 포획하세요. 포획 전에는 갈퀴질과 피의 사냥만으로 진행합니다.",
+        "skillLinks": [
+          {
+            "role": "주력 출혈 도약",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "갈퀴질",
+              "id": "Metadata/Items/Gem/SkillGemRake",
+              "nameEn": "Rake",
+              "nameKo": "갈퀴질",
+              "color": "g",
+              "craftingLevel": 3,
+              "reqCharLevel": 6,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "상처 벌리기",
+                "id": "Metadata/Items/Gems/SupportGemOpenWound",
+                "nameEn": "Open Wound",
+                "nameKo": "상처 벌리기",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing targets to take increased 물리 피해 from all sources while inflicted with Bleeding from those skills.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "꿰뚫는 칼날 I",
+                "id": "Metadata/Items/Gems/SupportGemImpalingBlade",
+                "nameEn": "Impaling Blade I",
+                "nameKo": "꿰뚫는 칼날 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "보스 출혈 폭발 (7등급)",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "피의 사냥",
+              "id": "Metadata/Items/Gems/SkillGemBloodHunt",
+              "nameEn": "Blood Hunt",
+              "nameKo": "피의 사냥",
+              "color": "g",
+              "craftingLevel": 7,
+              "reqCharLevel": 22,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "payoff"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "청산"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "범위 집중",
+                "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+                "nameEn": "Concentrated Area",
+                "nameKo": "범위 집중",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, causing that area to be smaller but any area damage it deals to be higher.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "혈액수정",
+                "id": "Metadata/Items/Gem/SupportGemHaemocrystals",
+                "nameEn": "Haemocrystals",
+                "nameKo": "혈액수정",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "직접 사용하는 공격 스킬을 보조하며, that Hit. Supported Skills cannot inflict Bleeding and Trigger Haemocrystals on Hitting a Bleeding target, to launch explosive blood-filled Fragments.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "이탈·격분",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "keep_low",
+            "levelUpBadgeKo": "저레벨 유지 (레벨업 비추천)",
+            "levelUpNote": "유틸·버프·기동·기폭 용도 스킬입니다. 상위 미가공 스킬 젬으로 레벨을 올려도 실효 이득 대비 마나 소모와 능력치 요구치만 커지므로 최초 해금 등급 그대로 유지하세요.",
+            "active": {
+              "query": "철수",
+              "id": "Metadata/Items/Gems/SkillGemDisengage",
+              "nameEn": "Disengage",
+              "nameKo": "철수",
+              "color": "g",
+              "craftingLevel": 1,
+              "reqCharLevel": 1,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "travel"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "이동 전용"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "힘줄 절단",
+                "id": "Metadata/Items/Gems/SupportGemMaim",
+                "nameEn": "Maim",
+                "nameKo": "힘줄 절단",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to Maim targets.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "Lv.14~ 연타 출혈 (5등급)",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "신속한 공격",
+              "id": "Metadata/Items/Gems/SkillGemRapidAssault",
+              "nameEn": "Rapid Assault",
+              "nameKo": "신속한 공격",
+              "color": "g",
+              "craftingLevel": 5,
+              "reqCharLevel": 14,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "duration"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "지속시간"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 I",
+                "id": "Metadata/Items/Gems/SupportGemBrutality",
+                "nameEn": "Brutality I",
+                "nameKo": "포악함 I",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "포획용 · 전투 전 준비",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "optional_upgrade",
+            "levelUpBadgeKo": "여유 시 레벨업",
+            "levelUpNote": "보조 딜·초반 과도기 스킬입니다. 주력 스킬을 먼저 최신 등급으로 올린 뒤, 남는 상위 미가공 스킬 젬이 있을 때만 올려주세요. (다음 구간에서 교체됨)",
+            "active": {
+              "query": "짐승 길들이기",
+              "id": "Metadata/Items/Gem/SkillGemTameBeast",
+              "nameEn": "Tame Beast",
+              "nameKo": "짐승 길들이기",
+              "color": "g",
+              "craftingLevel": 7,
+              "reqCharLevel": 22,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "minion",
+                "companion",
+                "persistent",
+                "duration"
+              ],
+              "tagsKo": [
+                "소환수",
+                "반려수",
+                "유지형",
+                "지속시간"
+              ],
+              "matched": true
+            },
+            "supports": []
+          }
+        ],
+        "spiritSetup": [
+          {
+            "query": "피의 전령",
+            "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+            "nameEn": "Herald of Blood",
+            "nameKo": "피의 전령",
+            "color": "w",
+            "craftingLevel": 4,
+            "reqCharLevel": 10,
+            "isCraftable": true,
+            "cost": 30,
+            "note": "반려수 소환 후 점유 여유가 있을 때만 피의 전령을 활성화하세요.",
+            "supportPolicy": "recommended",
+            "supportBadgeKo": "보조 젬 추천 (추가 정신력 0)",
+            "supportNote": "추가 정신력 점유 없이 화력·유틸을 끌어올려 주는 보조 젬입니다. (유지형 버프 보조 젬은 여분 정신력을 확보한 뒤 추가하세요.)",
+            "supports": [
+              {
+                "query": "Pin",
+                "id": "Metadata/Items/Gems/SupportGemPin",
+                "nameEn": "Pin",
+                "nameKo": "고정",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, allowing its 물리 피해 to Pin targets but making it unable to Stun.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Magnified Area I",
+                "id": "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+                "nameEn": "Magnified Area I",
+                "nameKo": "범위 확대 I",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, making it larger.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "levelUpPolicy": "optional_upgrade",
+            "levelUpBadgeKo": "여유 시 레벨업 (상위 정신력 젬)",
+            "levelUpNote": "상위 미가공 정신력 젬을 쓰면 회피·방어·피해 수치가 오릅니다. 다만 정신력 젬은 희귀하므로 새 오라 해금용 1개를 먼저 확보한 뒤 여유분으로만 올리고, 능력치 요구치 증가에 주의하세요.",
+            "matched": true
+          }
+        ],
+        "rotation": "갈퀴질로 출혈 → 혈액상실 확인 → 피의 사냥 → 갈퀴질 재사용",
+        "gearAdvice": "Lv.10 사슬침 또는 물리 피해가 높은 희귀 창을 사용하고, 갑옷과 목걸이에서 정신력을 확보하세요.",
+        "bracket": {
+          "id": "act2",
+          "label": "Lv. 16–32",
+          "subLabel": "2막 · 1차 전직",
+          "minLevel": 16,
+          "maxLevel": 32,
+          "defaultLevel": 28,
+          "mainPointsHint": "18~38 P",
+          "ascPoints": 2,
+          "supportSockets": 3,
+          "baseSpirit": 30,
+          "maxActiveTier": 9,
+          "maxSupportTier": 2,
+          "maxSpiritTier": 8,
+          "campaignMilestone": "세케마의 시련(1차 전직 +2), 카발라(+2 패시브), 데샤르 편지(+2 패시브), 2등급 보조 젬 & 7~9등급 스킬 젬 해금"
+        },
+        "unusedBasicSkills": [
+          {
+            "skillNameKo": "창 찌르기",
+            "nameEn": "Spear Stab",
+            "color": "w",
+            "grantSourceKo": "창 장착 시 기본 부여",
+            "policy": "skip_or_optional",
+            "badgeKo": "2막 이후 보조 젬 불필요",
+            "reasonKo": "Lv.1~5에만 잠깐 사용하고 Lv.6 [갈퀴질] 해금 후에는 주력을 [갈퀴질]로 교체하세요.",
+            "optionalSupports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "ascendancySkills": [
+          {
+            "nodeId": "62743",
+            "nodeNameKo": "야생 보호자",
+            "nodeNameEn": "Wild Protector",
+            "trialTier": 2,
+            "order": 4,
+            "nameKo": "야생 보호자",
+            "nameEn": "Wild Protector",
+            "color": "b",
+            "usageMode": "persistent",
+            "tagsKo": [
+              "소환수",
+              "반려수",
+              "유지형",
+              "물리"
+            ],
+            "cooldown": null,
+            "cost": null,
+            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "comboPhase": "persistent",
+            "useInMapping": false,
+            "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
+            "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "기습 공격",
+                "id": "Metadata/Items/Gems/SupportGemBlind",
+                "nameEn": "Surprise Attack",
+                "nameKo": "기습 공격",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+          }
+        ],
+        "supportAttributeSummary": {
+          "available": {
+            "STR": 27,
+            "DEX": 40,
+            "INT": 17
+          },
+          "required": {
+            "STR": 25,
+            "DEX": 15,
+            "INT": 5
+          },
+          "ok": true,
+          "passivePoints": 35
+        }
+      },
+      {
+        "bracketId": "act3_4",
+        "questFocus": "2차 전직에서 야생 보호자를 선택하세요. 곰과 포획한 야수의 동시 소환 조건을 확인하고 한 마리만 가능하면 상황에 맞춰 교체하세요.",
+        "skillLinks": [
+          {
+            "role": "주력 갈퀴질",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "갈퀴질",
+              "id": "Metadata/Items/Gem/SkillGemRake",
+              "nameEn": "Rake",
+              "nameKo": "갈퀴질",
+              "color": "g",
+              "craftingLevel": 3,
+              "reqCharLevel": 6,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "깊은 상처 I",
+                "id": "Metadata/Items/Gems/SupportGemDeepCuts",
+                "nameEn": "Deep Cuts I",
+                "nameKo": "깊은 상처 I",
+                "color": "r",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to deal less damage but inflict more potent Bleeding.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "근접 전투 I",
+                "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+                "nameEn": "Close Combat I",
+                "nameKo": "근접 전투 I",
+                "color": "g",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "보스 피의 사냥",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "피의 사냥",
+              "id": "Metadata/Items/Gems/SkillGemBloodHunt",
+              "nameEn": "Blood Hunt",
+              "nameKo": "피의 사냥",
+              "color": "g",
+              "craftingLevel": 7,
+              "reqCharLevel": 22,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "payoff"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "청산"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "범위 집중",
+                "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+                "nameEn": "Concentrated Area",
+                "nameKo": "범위 집중",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, causing that area to be smaller but any area damage it deals to be higher.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "근접 전투 I",
+                "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+                "nameEn": "Close Combat I",
+                "nameKo": "근접 전투 I",
+                "color": "g",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "혈액수정",
+                "id": "Metadata/Items/Gem/SupportGemHaemocrystals",
+                "nameEn": "Haemocrystals",
+                "nameKo": "혈액수정",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "직접 사용하는 공격 스킬을 보조하며, that Hit. Supported Skills cannot inflict Bleeding and Trigger Haemocrystals on Hitting a Bleeding target, to launch explosive blood-filled Fragments.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "연타 출혈 보조",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "현재 구간의 핵심 주력 딜 스킬입니다. 상위 미가공 스킬 젬을 얻으면 우선 레벨업해 화력을 확보하세요. (다음 구간 주력 교체 전까지 활용)",
+            "active": {
+              "query": "신속한 공격",
+              "id": "Metadata/Items/Gems/SkillGemRapidAssault",
+              "nameEn": "Rapid Assault",
+              "nameKo": "신속한 공격",
+              "color": "g",
+              "craftingLevel": 5,
+              "reqCharLevel": 14,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "duration"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "지속시간"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "꿰뚫는 칼날 II",
+                "id": "Metadata/Items/Gems/SupportGemImpalingBladeTwo",
+                "nameEn": "Impaling Blade II",
+                "nameKo": "꿰뚫는 칼날 II",
+                "color": "g",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "Supports Strikes you use yourself, causing a gigantic sword to periodically erupt from the earth on Hitting a target in front of you, Impaling them.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "상처 벌리기",
+                "id": "Metadata/Items/Gems/SupportGemOpenWound",
+                "nameEn": "Open Wound",
+                "nameKo": "상처 벌리기",
+                "color": "r",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing targets to take increased 물리 피해 from all sources while inflicted with Bleeding from those skills.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "spiritSetup": [
+          {
+            "query": "피의 전령",
+            "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+            "nameEn": "Herald of Blood",
+            "nameKo": "피의 전령",
+            "color": "w",
+            "craftingLevel": 4,
+            "reqCharLevel": 10,
+            "isCraftable": true,
+            "cost": 30,
+            "note": "반려수 소환 후 점유 여유가 있을 때만 피의 전령을 활성화하세요.",
+            "supportPolicy": "recommended",
+            "supportBadgeKo": "보조 젬 추천 (추가 정신력 0)",
+            "supportNote": "추가 정신력 점유 없이 화력·유틸을 끌어올려 주는 보조 젬입니다.",
+            "supports": [
+              {
+                "query": "Pin",
+                "id": "Metadata/Items/Gems/SupportGemPin",
+                "nameEn": "Pin",
+                "nameKo": "고정",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, allowing its 물리 피해 to Pin targets but making it unable to Stun.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Magnified Area II",
+                "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+                "nameEn": "Magnified Area II",
+                "nameKo": "범위 확대 II",
+                "color": "b",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, making it larger.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Bounty",
+                "id": "Metadata/Items/Gems/SupportGemBounty",
+                "nameEn": "Bounty",
+                "nameKo": "하사품",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing enemies it kills to grant Flask and Charm charges.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "상위 정신력 젬 레벨업 추천",
+            "levelUpNote": "젬 레벨에 따라 피해·효과 배율이 크게 오릅니다. 다음 구간 새 오라 해금용 미가공 정신력 젬을 먼저 확보한 뒤, 남는 상위 정신력 젬으로 꾸준히 레벨업하세요.",
+            "matched": true
+          }
+        ],
+        "rotation": "갈퀴질로 출혈 → 혈액상실 확인 → 피의 사냥 → 갈퀴질 재사용",
+        "gearAdvice": "Lv.33 사이타의 창은 출혈 피해를 더 빨리 줍니다. 물리 피해가 더 높은 희귀 창과 비교하세요.",
+        "bracket": {
+          "id": "act3_4",
+          "label": "Lv. 33–50",
+          "subLabel": "3–4막 · 2차 전직",
+          "minLevel": 33,
+          "maxLevel": 50,
+          "defaultLevel": 45,
+          "mainPointsHint": "39~60 P",
+          "ascPoints": 4,
+          "supportSockets": 3,
+          "baseSpirit": 60,
+          "maxActiveTier": 11,
+          "maxSupportTier": 3,
+          "maxSpiritTier": 8,
+          "campaignMilestone": "혼돈의 시련(2차 전직 +2), 거대 은빛주먹(+2 패시브), 3막 정신력 +30(총 60), 3등급 보조 젬 & 11등급 스킬 젬 해금"
+        },
+        "unusedBasicSkills": [
+          {
+            "skillNameKo": "창 찌르기",
+            "nameEn": "Spear Stab",
+            "color": "w",
+            "grantSourceKo": "창 장착 시 기본 부여",
+            "policy": "skip_or_optional",
+            "badgeKo": "2막 이후 보조 젬 불필요",
+            "reasonKo": "Lv.1~5에만 잠깐 사용하고 Lv.6 [갈퀴질] 해금 후에는 주력을 [갈퀴질]로 교체하세요.",
+            "optionalSupports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "ascendancySkills": [
+          {
+            "nodeId": "62743",
+            "nodeNameKo": "야생 보호자",
+            "nodeNameEn": "Wild Protector",
+            "trialTier": 2,
+            "order": 4,
+            "nameKo": "야생 보호자",
+            "nameEn": "Wild Protector",
+            "color": "b",
+            "usageMode": "persistent",
+            "tagsKo": [
+              "소환수",
+              "반려수",
+              "유지형",
+              "물리"
+            ],
+            "cooldown": null,
+            "cost": null,
+            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "comboPhase": "persistent",
+            "useInMapping": false,
+            "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
+            "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "기습 공격",
+                "id": "Metadata/Items/Gems/SupportGemBlind",
+                "nameEn": "Surprise Attack",
+                "nameKo": "기습 공격",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+          }
+        ],
+        "supportAttributeSummary": {
+          "available": {
+            "STR": 27,
+            "DEX": 55,
+            "INT": 17
+          },
+          "required": {
+            "STR": 20,
+            "DEX": 20,
+            "INT": 5
+          },
+          "ok": true,
+          "passivePoints": 58
+        }
+      },
+      {
+        "bracketId": "act5_6",
+        "questFocus": "3차 전직 모리건의 균형으로 주 무기 피해가 반려수 공격에 더해집니다. 창을 교체할 때 물리 피해와 반려수 피해를 함께 확인하세요.",
+        "skillLinks": [
+          {
+            "role": "4보조 갈퀴질",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "갈퀴질",
+              "id": "Metadata/Items/Gem/SkillGemRake",
+              "nameEn": "Rake",
+              "nameKo": "갈퀴질",
+              "color": "g",
+              "craftingLevel": 3,
+              "reqCharLevel": 6,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "깊은 상처 I",
+                "id": "Metadata/Items/Gems/SupportGemDeepCuts",
+                "nameEn": "Deep Cuts I",
+                "nameKo": "깊은 상처 I",
+                "color": "r",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to deal less damage but inflict more potent Bleeding.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "묵직한 휘두르기",
+                "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+                "nameEn": "Heavy Swing",
+                "nameKo": "묵직한 휘두르기",
+                "color": "r",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Melee Attacks, boosting their 물리 피해 at the cost of 공격 속도.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "근접 전투 I",
+                "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+                "nameEn": "Close Combat I",
+                "nameKo": "근접 전투 I",
+                "color": "g",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "4보조 피의 사냥",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "피의 사냥",
+              "id": "Metadata/Items/Gems/SkillGemBloodHunt",
+              "nameEn": "Blood Hunt",
+              "nameKo": "피의 사냥",
+              "color": "g",
+              "craftingLevel": 7,
+              "reqCharLevel": 22,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "payoff"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "청산"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "범위 집중",
+                "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+                "nameEn": "Concentrated Area",
+                "nameKo": "범위 집중",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, causing that area to be smaller but any area damage it deals to be higher.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "묵직한 휘두르기",
+                "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+                "nameEn": "Heavy Swing",
+                "nameKo": "묵직한 휘두르기",
+                "color": "r",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Melee Attacks, boosting their 물리 피해 at the cost of 공격 속도.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "근접 전투 I",
+                "id": "Metadata/Items/Gems/SupportGemCloseCombat",
+                "nameEn": "Close Combat I",
+                "nameKo": "근접 전투 I",
+                "color": "g",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "빠른 공격 II",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+                "nameEn": "Rapid Attacks II",
+                "nameKo": "빠른 공격 II",
+                "color": "g",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "spiritSetup": [
+          {
+            "query": "피의 전령",
+            "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+            "nameEn": "Herald of Blood",
+            "nameKo": "피의 전령",
+            "color": "w",
+            "craftingLevel": 4,
+            "reqCharLevel": 10,
+            "isCraftable": true,
+            "cost": 30,
+            "note": "반려수 소환 후 점유 여유가 있을 때만 피의 전령을 활성화하세요.",
+            "supportPolicy": "recommended",
+            "supportBadgeKo": "보조 젬 추천 (추가 정신력 0)",
+            "supportNote": "추가 정신력 점유 없이 화력·유틸을 끌어올려 주는 보조 젬입니다.",
+            "supports": [
+              {
+                "query": "Pin",
+                "id": "Metadata/Items/Gems/SupportGemPin",
+                "nameEn": "Pin",
+                "nameKo": "고정",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, allowing its 물리 피해 to Pin targets but making it unable to Stun.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Magnified Area II",
+                "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+                "nameEn": "Magnified Area II",
+                "nameKo": "범위 확대 II",
+                "color": "b",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, making it larger.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Bounty",
+                "id": "Metadata/Items/Gems/SupportGemBounty",
+                "nameEn": "Bounty",
+                "nameKo": "하사품",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing enemies it kills to grant Flask and Charm charges.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "상위 정신력 젬 레벨업 추천",
+            "levelUpNote": "젬 레벨에 따라 피해·효과 배율이 크게 오릅니다. 다음 구간 새 오라 해금용 미가공 정신력 젬을 먼저 확보한 뒤, 남는 상위 정신력 젬으로 꾸준히 레벨업하세요.",
+            "matched": true
+          }
+        ],
+        "rotation": "갈퀴질로 출혈 → 혈액상실 확인 → 피의 사냥 → 갈퀴질 재사용",
+        "gearAdvice": "물리 피해가 높은 창, 이동 속도 장화, 생명력과 저항이 붙은 반지를 사용하세요.",
+        "bracket": {
+          "id": "act5_6",
+          "label": "Lv. 51–68",
+          "subLabel": "5–6막 · 3차 전직",
+          "minLevel": 51,
+          "maxLevel": 68,
+          "defaultLevel": 62,
+          "mainPointsHint": "61~82 P",
+          "ascPoints": 6,
+          "supportSockets": 4,
+          "baseSpirit": 100,
+          "maxActiveTier": 14,
+          "maxSupportTier": 4,
+          "maxSpiritTier": 14,
+          "campaignMilestone": "오리아스 캠페인 완주(기본 정신력 100), 13~14등급 스킬·정신력 젬 & 4등급 보조 젬 해금, 4보조 소켓(상급 쥬얼러)"
+        },
+        "unusedBasicSkills": [
+          {
+            "skillNameKo": "창 찌르기",
+            "nameEn": "Spear Stab",
+            "color": "w",
+            "grantSourceKo": "창 장착 시 기본 부여",
+            "policy": "skip_or_optional",
+            "badgeKo": "2막 이후 보조 젬 불필요",
+            "reasonKo": "Lv.1~5에만 잠깐 사용하고 Lv.6 [갈퀴질] 해금 후에는 주력을 [갈퀴질]로 교체하세요.",
+            "optionalSupports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "ascendancySkills": [
+          {
+            "nodeId": "62743",
+            "nodeNameKo": "야생 보호자",
+            "nodeNameEn": "Wild Protector",
+            "trialTier": 2,
+            "order": 4,
+            "nameKo": "야생 보호자",
+            "nameEn": "Wild Protector",
+            "color": "b",
+            "usageMode": "persistent",
+            "tagsKo": [
+              "소환수",
+              "반려수",
+              "유지형",
+              "물리"
+            ],
+            "cooldown": null,
+            "cost": null,
+            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "comboPhase": "persistent",
+            "useInMapping": false,
+            "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
+            "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "기습 공격",
+                "id": "Metadata/Items/Gems/SupportGemBlind",
+                "nameEn": "Surprise Attack",
+                "nameKo": "기습 공격",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "육중한 소환수",
+                "id": "Metadata/Items/Gem/SupportGemEnormity",
+                "nameEn": "Hulking Minions",
+                "nameKo": "육중한 소환수",
+                "color": "b",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Skills which summon Reviving Minions. Supported Minions are larger, have more Life, and deal more damage, but cost significantly more Spirit.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+          }
+        ],
+        "supportAttributeSummary": {
+          "available": {
+            "STR": 27,
+            "DEX": 85,
+            "INT": 17
+          },
+          "required": {
+            "STR": 20,
+            "DEX": 15,
+            "INT": 5
+          },
+          "ok": true,
+          "passivePoints": 80
+        }
+      },
+      {
+        "bracketId": "endgame",
+        "questFocus": "4차 우상 숭배를 찍으면 우상이 아닌 증강물마다 원소 저항이 감소합니다. 우상 교체 후 저항과 반려수 점유량을 다시 확인하세요.",
+        "skillLinks": [
+          {
+            "role": "5보조 종결 갈퀴질",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "갈퀴질",
+              "id": "Metadata/Items/Gem/SkillGemRake",
+              "nameEn": "Rake",
+              "nameKo": "갈퀴질",
+              "color": "g",
+              "craftingLevel": 3,
+              "reqCharLevel": 6,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "깊은 상처 II",
+                "id": "Metadata/Items/Gems/SupportGemDeepCutsTwo",
+                "nameEn": "Deep Cuts II",
+                "nameKo": "깊은 상처 II",
+                "color": "r",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to deal less damage but inflict more potent Bleeding.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "상처 벌리기 II",
+                "id": "Metadata/Items/Gems/SupportGemOpenWoundTwo",
+                "nameEn": "Open Wound II",
+                "nameKo": "상처 벌리기 II",
+                "color": "r",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, increasing the duration of Bleeding they inflict and making targets take increased 물리 피해 from all sources for as long as that Bleeding lasts.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "물리 숙련",
+                "id": "Metadata/Items/Gems/SupportGemPhysicalMastery",
+                "nameEn": "Physical Mastery",
+                "nameKo": "물리 숙련",
+                "color": "b",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "Supports Physical Skills, granting them an additional level. Cannot Support Skills which do not have levels.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "묵직한 휘두르기",
+                "id": "Metadata/Items/Gems/SupportGemHeavySwing",
+                "nameEn": "Heavy Swing",
+                "nameKo": "묵직한 휘두르기",
+                "color": "r",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Melee Attacks, boosting their 물리 피해 at the cost of 공격 속도.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "근접 전투 II",
+                "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+                "nameEn": "Close Combat II",
+                "nameKo": "근접 전투 II",
+                "color": "g",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          },
+          {
+            "role": "5보조 종결 피의 사냥",
+            "sourceType": "skill_gem",
+            "grantSourceKo": null,
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "최우선 레벨업",
+            "levelUpNote": "핵심 주력 딜 스킬입니다. 더 높은 등급의 미가공 스킬 젬을 얻을 때마다 최우선으로 레벨업하세요! (레벨업 전 마나 소모·능력치 요구치만 확인)",
+            "active": {
+              "query": "피의 사냥",
+              "id": "Metadata/Items/Gems/SkillGemBloodHunt",
+              "nameEn": "Blood Hunt",
+              "nameKo": "피의 사냥",
+              "color": "g",
+              "craftingLevel": 7,
+              "reqCharLevel": 22,
+              "isCraftable": true,
+              "isInherent": false,
+              "tags": [
+                "dexterity",
+                "grants_active_skill",
+                "attack",
+                "melee",
+                "strike",
+                "area",
+                "physical",
+                "payoff"
+              ],
+              "tagsKo": [
+                "공격",
+                "근접",
+                "타격",
+                "효과 범위",
+                "물리",
+                "청산"
+              ],
+              "matched": true
+            },
+            "supports": [
+              {
+                "query": "범위 집중",
+                "id": "Metadata/Items/Gems/SupportGemConcentratedEffect",
+                "nameEn": "Concentrated Area",
+                "nameKo": "범위 집중",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, causing that area to be smaller but any area damage it deals to be higher.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "물리 숙련",
+                "id": "Metadata/Items/Gems/SupportGemPhysicalMastery",
+                "nameEn": "Physical Mastery",
+                "nameKo": "물리 숙련",
+                "color": "b",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "Supports Physical Skills, granting them an additional level. Cannot Support Skills which do not have levels.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "근접 전투 II",
+                "id": "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+                "nameEn": "Close Combat II",
+                "nameKo": "근접 전투 II",
+                "color": "g",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "Supports Attacks that Hit, causing them to deal more damage to targets based on how close they are to you.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "중량",
+                "id": "Metadata/Items/Gem/SupportGemHeft",
+                "nameEn": "Heft",
+                "nameKo": "중량",
+                "color": "r",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "Supports Skills which deal damage, increasing the maximum 물리 피해 of their Hits.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "빠른 공격 II",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+                "nameEn": "Rapid Attacks II",
+                "nameKo": "빠른 공격 II",
+                "color": "g",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "spiritSetup": [
+          {
+            "query": "피의 전령",
+            "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+            "nameEn": "Herald of Blood",
+            "nameKo": "피의 전령",
+            "color": "w",
+            "craftingLevel": 4,
+            "reqCharLevel": 10,
+            "isCraftable": true,
+            "cost": 30,
+            "note": "반려수 소환 후 점유 여유가 있을 때만 피의 전령을 활성화하세요.",
+            "supportPolicy": "recommended",
+            "supportBadgeKo": "보조 젬 추천 (추가 정신력 0)",
+            "supportNote": "추가 정신력 점유 없이 화력·유틸을 끌어올려 주는 보조 젬입니다.",
+            "supports": [
+              {
+                "query": "Pin",
+                "id": "Metadata/Items/Gems/SupportGemPin",
+                "nameEn": "Pin",
+                "nameKo": "고정",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, allowing its 물리 피해 to Pin targets but making it unable to Stun.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Magnified Area II",
+                "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+                "nameEn": "Magnified Area II",
+                "nameKo": "범위 확대 II",
+                "color": "b",
+                "craftingLevel": 3,
+                "reqCharLevel": 33,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, with an 효과 범위, making it larger.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "Bounty",
+                "id": "Metadata/Items/Gems/SupportGemBounty",
+                "nameEn": "Bounty",
+                "nameKo": "하사품",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing enemies it kills to grant Flask and Charm charges.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "levelUpPolicy": "priority_upgrade",
+            "levelUpBadgeKo": "상위 정신력 젬 레벨업 추천",
+            "levelUpNote": "젬 레벨에 따라 피해·효과 배율이 크게 오릅니다. 다음 구간 새 오라 해금용 미가공 정신력 젬을 먼저 확보한 뒤, 남는 상위 정신력 젬으로 꾸준히 레벨업하세요.",
+            "matched": true
+          }
+        ],
+        "rotation": "갈퀴질로 출혈 → 혈액상실 확인 → 피의 사냥 → 갈퀴질 재사용",
+        "gearAdvice": "반려수 유지가 가능한 정신력을 먼저 확보하고 창의 물리 피해와 출혈 피해를 높이세요.",
+        "bracket": {
+          "id": "endgame",
+          "label": "Lv. 69–95+",
+          "subLabel": "엔드게임 · 4차 전직",
+          "minLevel": 69,
+          "maxLevel": 95,
+          "defaultLevel": 90,
+          "mainPointsHint": "83~115 P",
+          "ascPoints": 8,
+          "supportSockets": 5,
+          "baseSpirit": 100,
+          "maxActiveTier": 20,
+          "maxSupportTier": 5,
+          "maxSpiritTier": 20,
+          "campaignMilestone": "아틀라스 진입, 4차 전직(총 8P), 5보조 소켓(완벽한 쥬얼러 오브), 5등급 보조 젬 & 코어 고유 장비 완성"
+        },
+        "unusedBasicSkills": [
+          {
+            "skillNameKo": "창 찌르기",
+            "nameEn": "Spear Stab",
+            "color": "w",
+            "grantSourceKo": "창 장착 시 기본 부여",
+            "policy": "skip_or_optional",
+            "badgeKo": "2막 이후 보조 젬 불필요",
+            "reasonKo": "Lv.1~5에만 잠깐 사용하고 Lv.6 [갈퀴질] 해금 후에는 주력을 [갈퀴질]로 교체하세요.",
+            "optionalSupports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ]
+          }
+        ],
+        "ascendancySkills": [
+          {
+            "nodeId": "62743",
+            "nodeNameKo": "야생 보호자",
+            "nodeNameEn": "Wild Protector",
+            "trialTier": 2,
+            "order": 4,
+            "nameKo": "야생 보호자",
+            "nameEn": "Wild Protector",
+            "color": "b",
+            "usageMode": "persistent",
+            "tagsKo": [
+              "소환수",
+              "반려수",
+              "유지형",
+              "물리"
+            ],
+            "cooldown": null,
+            "cost": null,
+            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "comboPhase": "persistent",
+            "useInMapping": false,
+            "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
+            "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
+            "supports": [
+              {
+                "query": "빠른 공격 I",
+                "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+                "nameEn": "Rapid Attacks I",
+                "nameKo": "빠른 공격 I",
+                "color": "g",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "기습 공격",
+                "id": "Metadata/Items/Gems/SupportGemBlind",
+                "nameEn": "Surprise Attack",
+                "nameKo": "기습 공격",
+                "color": "g",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "육중한 소환수",
+                "id": "Metadata/Items/Gem/SupportGemEnormity",
+                "nameEn": "Hulking Minions",
+                "nameKo": "육중한 소환수",
+                "color": "b",
+                "craftingLevel": 4,
+                "reqCharLevel": 51,
+                "isCraftable": true,
+                "supportText": "Supports Skills which summon Reviving Minions. Supported Minions are larger, have more Life, and deal more damage, but cost significantly more Spirit.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "소환수 숙련",
+                "id": "Metadata/Items/Gems/SupportGemMinionMastery",
+                "nameEn": "Minion Mastery",
+                "nameKo": "소환수 숙련",
+                "color": "b",
+                "craftingLevel": 5,
+                "reqCharLevel": 68,
+                "isCraftable": true,
+                "supportText": "소환수 스킬을 보조하며, granting them an additional level. Cannot Support Skills which do not have levels.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "포악함 II",
+                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+                "nameEn": "Brutality II",
+                "nameKo": "포악함 II",
+                "color": "r",
+                "craftingLevel": 2,
+                "reqCharLevel": 16,
+                "isCraftable": true,
+                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "addsSpiritCost": false,
+                "matched": true
+              }
+            ],
+            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+          }
+        ],
+        "supportAttributeSummary": {
+          "available": {
+            "STR": 32,
+            "DEX": 95,
+            "INT": 17
+          },
+          "required": {
+            "STR": 20,
+            "DEX": 15,
+            "INT": 15
+          },
+          "ok": true,
+          "passivePoints": 115
+        }
+      }
+    ],
+    "equipmentSlots": [
+      {
+        "slot": "무기 (창)",
+        "baseType": "바다유리 창 / 날개 창",
+        "priorityMods": [
+          "물리 피해 #% 증가",
+          "물리 피해 추가",
+          "근접/투사체 스킬 레벨 +3~5",
+          "치명타/공격 속도"
+        ],
+        "runeOrCore": "물리 % 룬",
+        "uniqueOptions": [
+          "Saitha's Spear",
+          "Chainsting"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Saitha's Spear",
+            "requiredLevel": 33,
+            "nameKo": "사이타의 창",
+            "baseType": "Barbed Spear",
+            "baseTypeKo": "가시 돋친 창",
+            "itemClass": "Spear",
+            "itemClassKo": "창",
+            "mods": [
+              "스킬 부여: 창 투척",
+              "플레이어가 유발한 출혈이 피해 (10—20)% 가속",
+              "물리 피해 (14—26)~(27—32) 추가",
+              "화염 피해 (33—41)~(47—53) 추가",
+              "명중 시 (15—25)%의 확률로 출혈 유발",
+              "이 무기로 아무 출혈이나 가중시키면 대상에게 걸린 모든 점화도 가중",
+              "명중 시 (25—40)%의 확률로 출혈 가중"
+            ],
+            "matched": true
+          },
+          {
+            "name": "Chainsting",
+            "requiredLevel": 10,
+            "nameKo": "사슬침",
+            "baseType": "Hunting Spear",
+            "baseTypeKo": "사냥 창",
+            "itemClass": "Spear",
+            "itemClassKo": "창",
+            "mods": [
+              "스킬 부여: 창 투척",
+              "명중 시 (15—25)%의 확률로 힘줄 절단",
+              "물리 피해 (13—17)~(22—28) 추가",
+              "정확도 +(100—150)",
+              "공격 속도 10% 증가",
+              "이 무기로 명중한 모든 피해가 고정 축적에 반영",
+              "이 무기의 투사체 속도 (20—30)% 증가"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "보조무기 (버클러)",
+        "baseType": "버클러 방패",
+        "priorityMods": [
+          "막기 확률",
+          "회피",
+          "생명력 최대치",
+          "원소 저항"
+        ],
+        "runeOrCore": "저항 룬",
+        "uniqueOptions": [
+          "Oaksworn",
+          "Svalinn"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Oaksworn",
+            "requiredLevel": 7,
+            "nameKo": "참나무맹세",
+            "baseType": "Shield",
+            "baseTypeKo": "부적 문양 방패",
+            "itemClass": "Shield",
+            "itemClassKo": "문양 방패",
+            "mods": [
+              "스킬 부여: 방패 들기",
+              "막기 확률 (20—30)% 증가",
+              "방어도 및 에너지 보호막 (80—120)% 증가",
+              "카오스 저항 +(34—46)%",
+              "생명력 재생 속도 50% 증가"
+            ],
+            "matched": true
+          },
+          {
+            "name": "Svalinn",
+            "requiredLevel": 60,
+            "nameKo": "스발린",
+            "baseType": "Shield",
+            "baseTypeKo": "도가니 거대 방패",
+            "itemClass": "Shield",
+            "itemClassKo": "거대 방패",
+            "mods": [
+              "스킬 부여: 방패 들기",
+              "스킬 부여: 레벨 14 막기 시 시전",
+              "최대 룬 수호 +(50—100)",
+              "방어도 (200—300)% 증가",
+              "피해 막기 확률에 행운 적용",
+              "피격을 막아낼 시 피해의 (0—20)%를 받음"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "투구",
+        "baseType": "회피/방어 복합 투구",
+        "priorityMods": [
+          "생명력 최대치",
+          "회피",
+          "원소 저항",
+          "힘/민첩"
+        ],
+        "runeOrCore": "저항 룬",
+        "uniqueOptions": [
+          "Starkonja's Head"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Starkonja's Head",
+            "requiredLevel": 50,
+            "nameKo": "스타콘자의 머리",
+            "baseType": "Leatherbound Hood",
+            "baseTypeKo": "가죽묶음 두건",
+            "itemClass": "Helmet",
+            "itemClassKo": "투구",
+            "mods": [
+              "회피 (100—200)% 증가",
+              "치명타 확률 (15—25)% 증가",
+              "민첩 +(60—80)",
+              "낮은 생명력 상태일 때 일반 회피 150% 증가",
+              "명중 피해의 15%가 자신보다 피해를 받는 반려수의 생명력에 먼저 적용"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "갑옷",
+        "baseType": "회피/ES 복합 갑옷",
+        "priorityMods": [
+          "고수치 회피",
+          "생명력 최대치",
+          "정신력 (+30~50)",
+          "원소 저항"
+        ],
+        "runeOrCore": "방어/저항 룬",
+        "uniqueOptions": [
+          "Belly of the Beast",
+          "Morior Invictus"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Belly of the Beast",
+            "requiredLevel": 33,
+            "nameKo": "짐승의 소굴",
+            "baseType": "Explorer Armour",
+            "baseTypeKo": "탐험가 방어구",
+            "itemClass": "Body Armour",
+            "itemClassKo": "갑옷",
+            "mods": [
+              "방어도 및 회피 (100—150)% 증가",
+              "생명력 최대치 +(100—150)",
+              "기절 한계치 +(100—150)",
+              "플라스크로 회복하는 생명력이 최대 생명력을 초과하여 넘칠 수 있음",
+              "플라스크로 회복하는 생명력이 즉시 적용",
+              "(25—30)~(35—40) 물리 가시 피해"
+            ],
+            "matched": true
+          },
+          {
+            "name": "Morior Invictus",
+            "requiredLevel": 65,
+            "nameKo": "모리오르 인빅투스",
+            "baseType": "Grand Regalia",
+            "baseTypeKo": "우수한 예복",
+            "itemClass": "Body Armour",
+            "itemClassKo": "갑옷",
+            "mods": [
+              "방어도, 회피, 에너지 보호막 (300—400)% 증가",
+              "무작위 홈 속성 3개 부여"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "장갑",
+        "baseType": "STR/DEX 장갑",
+        "priorityMods": [
+          "공격 시 물리 피해 추가",
+          "공격 속도",
+          "근접 스킬 레벨",
+          "생명력 최대치"
+        ],
+        "runeOrCore": "공격 속도 룬",
+        "uniqueOptions": [
+          "Deathblow"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Deathblow",
+            "requiredLevel": 33,
+            "nameKo": "죽음의 일격",
+            "baseType": "Doubled Gauntlets",
+            "baseTypeKo": "이중 건틀릿",
+            "itemClass": "Gloves",
+            "itemClassKo": "장갑",
+            "mods": [
+              "방어도 및 회피 (100—150)% 증가",
+              "공격 속도 (5—10)% 증가",
+              "처치한 적 하나당 생명력 (20—30) 획득",
+              "처치한 적 하나당 마나 (20—30) 획득",
+              "처치한 희귀 또는 고유 적의 위세 하나당 사신의 손길 1 획득",
+              "마무리 타격"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "장화",
+        "baseType": "회피 장화",
+        "priorityMods": [
+          "이동 속도 30%+",
+          "생명력 최대치",
+          "원소 저항 2줄"
+        ],
+        "runeOrCore": "저항 룬",
+        "uniqueOptions": [
+          "Wake of Destruction"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Wake of Destruction",
+            "requiredLevel": 16,
+            "nameKo": "파괴의 경야",
+            "baseType": "Secured Leggings",
+            "baseTypeKo": "보안 레깅스",
+            "itemClass": "Boots",
+            "itemClassKo": "장화",
+            "mods": [
+              "이동 속도 10% 증가",
+              "방어도 및 에너지 보호막 (30—60)% 증가",
+              "공격 시 번개 피해 1~(30—50) 추가",
+              "이동 중 8초 동안 지속되는 감전 지대 생성"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "목걸이",
+        "baseType": "태양 / 비취 목걸이",
+        "priorityMods": [
+          "근접 스킬 레벨 +2~3",
+          "정신력",
+          "생명력 최대치",
+          "물리/출혈 피해"
+        ],
+        "runeOrCore": "성유 부여: 육중한 타격 / 상처 벌리기",
+        "uniqueOptions": [
+          "The Anvil",
+          "Astramentis"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "The Anvil",
+            "requiredLevel": 18,
+            "nameKo": "모루",
+            "baseType": "Bloodstone Amulet",
+            "baseTypeKo": "혈석 목걸이",
+            "itemClass": "Amulet",
+            "itemClassKo": "목걸이",
+            "mods": [
+              "생명력 최대치 +(30—40)",
+              "이동 속도 10% 감소",
+              "스킬 속도 10% 감소",
+              "방어도 (25—50)% 증가",
+              "막기 확률 25% 증가",
+              "최대 막기 확률 +(5—10)%"
+            ],
+            "matched": true
+          },
+          {
+            "name": "Astramentis",
+            "requiredLevel": 24,
+            "nameKo": "별의 보석",
+            "baseType": "Stellar Amulet",
+            "baseTypeKo": "별의 목걸이",
+            "itemClass": "Amulet",
+            "itemClassKo": "목걸이",
+            "mods": [
+              "모든 능력치 +(5—7)",
+              "모든 능력치 +(50—100)",
+              "공격 명중 시 받는 물리 피해 -4"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "반지",
+        "baseType": "철 / 분광 반지",
+        "priorityMods": [
+          "공격 시 물리 피해 추가",
+          "생명력 최대치",
+          "생명력 흡수",
+          "원소/카오스 저항"
+        ],
+        "runeOrCore": "—",
+        "uniqueOptions": [],
+        "uniqueDetails": []
+      },
+      {
+        "slot": "허리띠",
+        "baseType": "무거운 / 세공 허리띠",
+        "priorityMods": [
+          "생명력 최대치",
+          "원소 저항",
+          "플라스크 회복",
+          "호신부 슬롯"
+        ],
+        "runeOrCore": "출혈/기절 방지 호신부",
+        "uniqueOptions": [
+          "Ingenuity",
+          "Ryslatha's Coil"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Ingenuity",
+            "requiredLevel": 55,
+            "nameKo": "기발함",
+            "baseType": "Utility Belt",
+            "baseTypeKo": "특수 허리띠",
+            "itemClass": "Belt",
+            "itemClassKo": "허리띠",
+            "mods": [
+              "호신부 슬롯 (1—2)개 보유",
+              "플라스크 회복량의 20%를 즉시 회복",
+              "호신부 충전량 (20—-20)% 감소",
+              "호신부 충전 소모량 (10—-10)% 감소",
+              "장착 중인 왼쪽 반지로 받는 보너스 (20—30)% 증가",
+              "장착 중인 오른쪽 반지로 받는 보너스 (20—30)% 증가"
+            ],
+            "matched": true
+          },
+          {
+            "name": "Ryslatha's Coil",
+            "requiredLevel": 31,
+            "nameKo": "리슬라사의 감개",
+            "baseType": "Ornate Belt",
+            "baseTypeKo": "화려한 허리띠",
+            "itemClass": "Belt",
+            "itemClassKo": "허리띠",
+            "mods": [
+              "호신부 슬롯 (1—2)개 보유",
+              "호신부 충전 소모량 (15—10)% 감소",
+              "생명력 최대치 +(80—100)",
+              "플라스크로 얻는 생명력 회복 속도 (30—50)% 증가",
+              "최대 물리 공격 피해 (30—40)% 증폭",
+              "최소 물리 공격 피해 30% 감폭"
+            ],
+            "matched": true
+          }
+        ]
+      },
+      {
+        "slot": "플라스크 & 호신부",
+        "baseType": "궁극의 생명력 플라스크 + 마나 플라스크",
+        "priorityMods": [
+          "즉시 회복 / 충전 증가"
+        ],
+        "runeOrCore": "—",
+        "uniqueOptions": [
+          "Olroth's Resolve"
+        ],
+        "uniqueDetails": [
+          {
+            "name": "Olroth's Resolve",
+            "requiredLevel": 60,
+            "nameKo": "올로스의 결의",
+            "baseType": "Ultimate Life Flask",
+            "baseTypeKo": "극한의 생명력 플라스크",
+            "itemClass": "Flask",
+            "itemClassKo": "생명력 플라스크",
+            "mods": [
+              "사용 1회당 충전 소모량 (100—150)% 증가",
+              "효과가 종료되면 현재 룬 수호의 50%를 상실하고10초 동안 상실량의 200%를 가호로 획득"
+            ],
+            "matched": true
+          }
+        ]
+      }
+    ],
+    "mainPathTemplateId": "huntress-ritualist-bleed",
+    "ascendancyPreferredNodes": [
+      "45228",
+      "39887",
+      "37769",
+      "62743",
+      "21519",
+      "765",
+      "5733",
+      "56489"
+    ],
+    "treePath": {
+      "startNodeId": "50459",
+      "ascStartId": "63493",
+      "ascendancyId": "Huntress2",
+      "orderedMainNodes": [
+        "13828",
+        "49691",
+        "31409",
+        "50437",
+        "35987",
+        "29843",
+        "20831",
+        "55397",
+        "44527",
+        "29582",
+        "19104",
+        "43923",
+        "28992",
+        "40630",
+        "21280",
+        "30047",
+        "18882",
+        "26786",
+        "42250",
+        "16484",
+        "18923",
+        "9085",
+        "29941",
+        "60829",
+        "36630",
+        "28268",
+        "61104",
+        "60735",
+        "41538",
+        "15644",
+        "33838",
+        "46182",
+        "64747",
+        "51213",
+        "39570",
+        "56330",
+        "33391",
+        "49661",
+        "28101",
+        "43867",
+        "10423",
+        "46402",
+        "37220",
+        "17955",
+        "50342",
+        "5227",
+        "28050",
+        "63888",
+        "35901",
+        "12120",
+        "51606",
+        "62464",
+        "17854",
+        "65059",
+        "57517",
+        "56270",
+        "24525",
+        "63086",
+        "33342",
+        "544",
+        "19183",
+        "27500",
+        "11825",
+        "42794",
+        "31433",
+        "54984",
+        "37951",
+        "3994",
+        "9089",
+        "34908",
+        "6530",
+        "1448",
+        "18055",
+        "62438",
+        "3597",
+        "28272",
+        "34015",
+        "24287",
+        "24786",
+        "4378",
+        "6330",
+        "15207",
+        "60034",
+        "58848",
+        "22962",
+        "22817",
+        "55724",
+        "42714",
+        "21225",
+        "9240",
+        "36677",
+        "9227",
+        "35223",
+        "55680",
+        "61112",
+        "46882",
+        "13895",
+        "38369",
+        "18910",
+        "10265",
+        "24269",
+        "42118",
+        "57518",
+        "31366",
+        "65265",
+        "15625",
+        "23253",
+        "22811",
+        "5305",
+        "3431",
+        "43082",
+        "8789",
+        "63182",
+        "29930",
+        "37266"
+      ],
+      "orderedAscNodes": [
+        "45228",
+        "39887",
+        "37769",
+        "62743",
+        "21519",
+        "765",
+        "5733",
+        "56489"
+      ],
+      "milestoneNotables": [
+        {
+          "id": "35987",
+          "order": 5,
+          "recommendedLevel": 5,
+          "name": "흐릿함",
+          "nameEn": "Blur",
+          "type": "notable",
+          "stats": [
+            "이동 속도 4% 증가",
+            "회피 20% 증가",
+            "민첩 +10"
+          ],
+          "koSummaries": [
+            "이동 속도 +4%",
+            "회피 +20%"
+          ]
+        },
+        {
+          "id": "20831",
+          "order": 7,
+          "recommendedLevel": 7,
+          "name": "고양이 같은 날렵함",
+          "nameEn": "Catlike Agility",
+          "type": "notable",
+          "stats": [
+            "회피 25% 증가",
+            "최근 4초 이내 회피 구르기를 한 경우 회피 40% 증가",
+            "이동 중 스킬 사용 시 적용되는 이동 속도 페널티 3% 감소"
+          ],
+          "koSummaries": [
+            "회피 +25%",
+            "회피 +40%"
+          ]
+        },
+        {
+          "id": "44527",
+          "order": 9,
+          "recommendedLevel": 8,
+          "name": "자연과의 조율",
+          "nameEn": "Attuned with Nature",
+          "type": "notable",
+          "stats": [
+            "생명력이 최대일 때 기절 한계치 25% 증가",
+            "원소 상태 이상 한계치 25% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "19104",
+          "order": 11,
+          "recommendedLevel": 10,
+          "name": "반사 작용",
+          "nameEn": "Reflex Action",
+          "type": "notable",
+          "stats": [
+            "흘려보내기 피해 30% 증가",
+            "흘려보내는 동안 회피 30% 증가"
+          ],
+          "koSummaries": [
+            "회피 +30%"
+          ]
+        },
+        {
+          "id": "28992",
+          "order": 13,
+          "recommendedLevel": 12,
+          "name": "원초적 본능",
+          "nameEn": "Primal Instinct",
+          "type": "notable",
+          "stats": [
+            "공격 속도 8% 증가",
+            "효과 범위 6% 증가",
+            "민첩 +10"
+          ],
+          "koSummaries": [
+            "공격 속도 +8%"
+          ]
+        },
+        {
+          "id": "9085",
+          "order": 22,
+          "recommendedLevel": 19,
+          "name": "진홍색 공격",
+          "nameEn": "Crimson Assault",
+          "type": "keystone",
+          "stats": [
+            "플레이어가 유발하는 출혈이 가중됨 기본 출혈 지속시간 1초 플레이어가 유발하는 출혈의 강도 50% 증폭"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "36630",
+          "order": 25,
+          "recommendedLevel": 21,
+          "name": "비치명상",
+          "nameEn": "Non Lethal",
+          "type": "notable",
+          "stats": [
+            "출혈 중인 적에게 공격 명중 시 10%의 확률로 힘줄 절단 유발",
+            "출혈 지속시간 20% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "61104",
+          "order": 27,
+          "recommendedLevel": 23,
+          "name": "비틀거리는 상처",
+          "nameEn": "Staggering Wounds",
+          "type": "notable",
+          "stats": [
+            "플레이어가 유발하는 출혈의 강도 15% 증가",
+            "명중 시 50%의 확률로 출혈 중인 적을 밀어냄"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "60735",
+          "order": 28,
+          "recommendedLevel": 24,
+          "name": "[Jewel|주얼] 슬롯",
+          "nameEn": "[Jewel] Socket",
+          "type": "jewel",
+          "stats": [],
+          "koSummaries": []
+        },
+        {
+          "id": "15644",
+          "order": 30,
+          "recommendedLevel": 26,
+          "name": "탈피",
+          "nameEn": "Shedding Skin",
+          "type": "notable",
+          "stats": [
+            "원소 상태 이상 한계치 40% 증가",
+            "플레이어에게 적용되는 상태 이상 지속시간 10% 감소"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "46182",
+          "order": 32,
+          "recommendedLevel": 27,
+          "name": "격렬한 투약",
+          "nameEn": "Intense Dose",
+          "type": "notable",
+          "stats": [
+            "상태 이상 유발 확률 20% 증가",
+            "적에게 적용되는 피해를 주는 상태 이상의 지속시간 15% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "51213",
+          "order": 34,
+          "recommendedLevel": 29,
+          "name": "소모성",
+          "nameEn": "Wasting",
+          "type": "notable",
+          "stats": [
+            "적에게 적용되는 피해를 주는 상태 이상의 지속시간 15% 증가",
+            "상태 이상의 영향을 받는 적에게 주는 명중 피해 30% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "49661",
+          "order": 38,
+          "recommendedLevel": 32,
+          "name": "완벽한 칼침",
+          "nameEn": "Perfectly Placed Knife",
+          "type": "notable",
+          "stats": [
+            "출혈 중인 적에 대한 공격 피해 30% 증가",
+            "플레이어가 치명타 명중으로 유발하는 출혈의 강도 30% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "10423",
+          "order": 41,
+          "recommendedLevel": 35,
+          "name": "지옥불 노출",
+          "nameEn": "Exposed to the Inferno",
+          "type": "notable",
+          "stats": [
+            "피해가 화염 저항 18% 관통",
+            "노출된 적에 대한 상태 이상 지속시간 15% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "17955",
+          "order": 44,
+          "recommendedLevel": 37,
+          "name": "조심스러운 고려",
+          "nameEn": "Careful Consideration",
+          "type": "notable",
+          "stats": [
+            "최근 4초 이내 명중당한 경우 회피 30% 감소",
+            "최근 4초 이내 명중되지 않은 경우 회피 100% 증가"
+          ],
+          "koSummaries": [
+            "회피 +100%"
+          ]
+        },
+        {
+          "id": "5227",
+          "order": 46,
+          "recommendedLevel": 39,
+          "name": "탈출 전략",
+          "nameEn": "Escape Strategy",
+          "type": "notable",
+          "stats": [
+            "최근 4초 이내 명중당한 경우 회피 100% 증가",
+            "최근 4초 이내 명중되지 않은 경우 회피 30% 감소"
+          ],
+          "koSummaries": [
+            "회피 +100%"
+          ]
+        },
+        {
+          "id": "51606",
+          "order": 51,
+          "recommendedLevel": 43,
+          "name": "이동의 자유",
+          "nameEn": "Freedom of Movement",
+          "type": "notable",
+          "stats": [
+            "회피 20% 증가",
+            "디버프의 감속 효력 10% 감소",
+            "이동 중 스킬 사용 시 적용되는 이동 속도 페널티 5% 감소"
+          ],
+          "koSummaries": [
+            "회피 +20%"
+          ]
+        },
+        {
+          "id": "17854",
+          "order": 53,
+          "recommendedLevel": 44,
+          "name": "탈출 속도",
+          "nameEn": "Escape Velocity",
+          "type": "notable",
+          "stats": [
+            "이동 속도 3% 증가",
+            "회피 30% 증가"
+          ],
+          "koSummaries": [
+            "이동 속도 +3%",
+            "회피 +30%"
+          ]
+        },
+        {
+          "id": "63086",
+          "order": 58,
+          "recommendedLevel": 49,
+          "name": "빠른 타격",
+          "nameEn": "Strike Fast",
+          "type": "notable",
+          "stats": [
+            "공격 속도 3% 증가",
+            "최근 4초 이내 명중한 적 하나당 출혈 강도 5%씩, 최대 50% 증가"
+          ],
+          "koSummaries": [
+            "공격 속도 +3%"
+          ]
+        },
+        {
+          "id": "19183",
+          "order": 61,
+          "recommendedLevel": 51,
+          "name": "정곡 노리기",
+          "nameEn": "Strike True",
+          "type": "notable",
+          "stats": [
+            "공격 효과 범위 10% 증가",
+            "최근 4초 이내 출혈을 소모한 경우 플레이어가 유발하는 출혈의 강도 25% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "31433",
+          "order": 65,
+          "recommendedLevel": 54,
+          "name": "촉매 작용",
+          "nameEn": "Catalysis",
+          "type": "notable",
+          "stats": [
+            "공격 스킬의 원소 피해 20% 증가",
+            "피격 시 물리 피해의 5%를 무작위 원소 피해로 받음"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "34908",
+          "order": 70,
+          "recommendedLevel": 58,
+          "name": "든든한 튕겨내기",
+          "nameEn": "Staunch Deflection",
+          "type": "notable",
+          "stats": [
+            "회피의 8%와 동일한 튕겨내기 평점 획득",
+            "튕겨낸 명중이 플레이어에게 힘줄 절단을 유발하지 않음",
+            "튕겨낸 명중이 플레이어에게 출혈을 유발하지 않음"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "1448",
+          "order": 72,
+          "recommendedLevel": 60,
+          "name": "고양이의 유대",
+          "nameEn": "Bond of the Cat",
+          "type": "notable",
+          "stats": [
+            "반려수의 이동 속도 20% 증가",
+            "이동 중 스킬 사용 시 적용되는 이동 속도 페널티 5% 감소"
+          ],
+          "koSummaries": [
+            "이동 속도 +20%"
+          ]
+        },
+        {
+          "id": "28272",
+          "order": 76,
+          "recommendedLevel": 63,
+          "name": "가을 숲",
+          "nameEn": "Autumn Forest",
+          "type": "notable",
+          "stats": [
+            "생명력 플라스크가 1초마다 충전 0.25 획득",
+            "식물 스킬의 스킬 효과 지속시간 20% 증가",
+            "물리 피해 20% 증가"
+          ],
+          "koSummaries": [
+            "물리 피해 +20%"
+          ]
+        },
+        {
+          "id": "60034",
+          "order": 83,
+          "recommendedLevel": 69,
+          "name": "사냥의 전율",
+          "nameEn": "Thrill of the Hunt",
+          "type": "notable",
+          "stats": [
+            "출혈 중인 적 처치 시 최대 생명력의 3% 회복",
+            "출혈 중인 적 처치 시 격노 3 획득"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "22817",
+          "order": 86,
+          "recommendedLevel": 71,
+          "name": "가시 돋친 머리",
+          "nameEn": "Barbed Head",
+          "type": "notable",
+          "stats": [
+            "플레이어가 유발한 출혈이 피해 12% 가속"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "42714",
+          "order": 88,
+          "recommendedLevel": 73,
+          "name": "능숙한 사냥꾼",
+          "nameEn": "Practised Hunter",
+          "type": "notable",
+          "stats": [
+            "최근 4초 이내 출혈 중인 적을 처치한 경우 주는 피해 30% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "9227",
+          "order": 92,
+          "recommendedLevel": 76,
+          "name": "집중된 내지르기",
+          "nameEn": "Focused Thrust",
+          "type": "notable",
+          "stats": [
+            "포위당한 상태일 때 창의 근접 피해 75% 증가",
+            "3미터 내에 적이 없을 경우 창의 투사체 피해 40% 증가"
+          ],
+          "koSummaries": [
+            "근접 피해 +75%",
+            "투사체 피해 +40%"
+          ]
+        },
+        {
+          "id": "61112",
+          "order": 95,
+          "recommendedLevel": 79,
+          "name": "구르기 타격",
+          "nameEn": "Roll and Strike",
+          "type": "notable",
+          "stats": [
+            "창 사용 시 피해 25% 증가",
+            "창 사용 시 공격 속도 10% 증가"
+          ],
+          "koSummaries": [
+            "공격 속도 +10%"
+          ]
+        },
+        {
+          "id": "46882",
+          "order": 96,
+          "recommendedLevel": 80,
+          "name": "[Jewel|주얼] 슬롯",
+          "nameEn": "[Jewel] Socket",
+          "type": "jewel",
+          "stats": [],
+          "koSummaries": []
+        },
+        {
+          "id": "13895",
+          "order": 97,
+          "recommendedLevel": 81,
+          "name": "정확한 지점",
+          "nameEn": "Precise Point",
+          "type": "notable",
+          "stats": [
+            "창 사용 시 피해 25% 증가",
+            "창 사용 시 정확도 25% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "10265",
+          "order": 100,
+          "recommendedLevel": 83,
+          "name": "투창",
+          "nameEn": "Javelin",
+          "type": "notable",
+          "stats": [
+            "창 사용 시 치명타 피해 보너스 40% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "65265",
+          "order": 105,
+          "recommendedLevel": 87,
+          "name": "재빠른 훼방",
+          "nameEn": "Swift Interruption",
+          "type": "notable",
+          "stats": [
+            "최근 4초 이내 흘려보내기에 성공한 경우 공격 속도 12% 증가",
+            "최근 4초 이내 흘려보내기에 성공한 경우 이동 속도 6% 증가"
+          ],
+          "koSummaries": [
+            "공격 속도 +12%",
+            "이동 속도 +6%"
+          ]
+        },
+        {
+          "id": "22811",
+          "order": 108,
+          "recommendedLevel": 90,
+          "name": "야생 고양이",
+          "nameEn": "The Wild Cat",
+          "type": "notable",
+          "stats": [
+            "회피의 12%와 동일한 튕겨내기 평점 획득",
+            "이동 중 회피 40% 증가",
+            "민첩 +10"
+          ],
+          "koSummaries": [
+            "회피 +40%"
+          ]
+        },
+        {
+          "id": "43082",
+          "order": 111,
+          "recommendedLevel": 92,
+          "name": "가속",
+          "nameEn": "Acceleration",
+          "type": "notable",
+          "stats": [
+            "이동 속도 3% 증가",
+            "스킬 속도 6% 증가"
+          ],
+          "koSummaries": [
+            "이동 속도 +3%",
+            "스킬 속도 +6%"
+          ]
+        },
+        {
+          "id": "37266",
+          "order": 115,
+          "recommendedLevel": 95,
+          "name": "자양분을 주는 동료",
+          "nameEn": "Nourishing Ally",
+          "type": "notable",
+          "stats": [
+            "반려수의 최대 생명력 20% 증가",
+            "반려수가 접근해 있는 동안 생명력 회복 속도 20% 증가"
+          ],
+          "koSummaries": []
+        }
+      ],
+      "ascNotables": [
+        {
+          "id": "39887",
+          "order": 2,
+          "trialTier": 1,
+          "name": "자연의 질서",
+          "nameEn": "The Natural Order",
+          "stats": [
+            "야수 길들이기가 고유 야수 포획 가능 고유 길들인 야수는 최대 1마리까지 소환해 둘 수 있음",
+            "길들인 고유 야수의 이동 속도 30% 증가",
+            "고유 길들인 야수들이 무작위 아즈메리 혼백에 사로잡힘, 혼백은 20초마다 변경"
+          ]
+        },
+        {
+          "id": "62743",
+          "order": 4,
+          "trialTier": 2,
+          "name": "야생 보호자",
+          "nameEn": "Wild Protector",
+          "stats": [
+            "스킬 부여: 야생 보호자"
+          ]
+        },
+        {
+          "id": "765",
+          "order": 6,
+          "trialTier": 3,
+          "name": "모리건의 균형",
+          "nameEn": "The Mórrigan's Balance",
+          "stats": [
+            "반려수가 플레이어의 주 무기 피해의 60%와 동일한 추가 공격 피해를 줌"
+          ]
+        },
+        {
+          "id": "56489",
+          "order": 8,
+          "trialTier": 4,
+          "name": "우상 숭배",
+          "nameEn": "Idolatry",
+          "stats": [
+            "장비에 장착된 우상 하나당 반려수가 주는 피해 10% 증가",
+            "플레이어의 장비에 장착된 우상 하나당 스킬들의 점유 효율 2% 증가",
+            "플레이어의 장비에 장착된 비-우상 증강물 하나당 모든 원소 저항 -4%"
+          ]
+        }
+      ],
+      "ascNodeChoices": {},
+      "ascendancyGrantedSkills": [
+        {
+          "nodeId": "62743",
+          "nodeNameKo": "야생 보호자",
+          "nodeNameEn": "Wild Protector",
+          "trialTier": 2,
+          "order": 4,
+          "nameKo": "야생 보호자",
+          "nameEn": "Wild Protector",
+          "color": "b",
+          "usageMode": "persistent",
+          "tagsKo": [
+            "소환수",
+            "반려수",
+            "유지형",
+            "물리"
+          ],
+          "cooldown": null,
+          "cost": null
+        }
+      ],
+      "attributeChoices": {
+        "11825": "DEX",
+        "16484": "INT",
+        "18882": "STR",
+        "18923": "DEX",
+        "21280": "STR",
+        "24287": "DEX",
+        "24786": "DEX",
+        "26786": "STR",
+        "27500": "DEX",
+        "28050": "DEX",
+        "30047": "STR",
+        "34015": "DEX",
+        "35901": "DEX",
+        "42118": "STR",
+        "42250": "INT",
+        "54984": "DEX",
+        "63888": "DEX"
+      },
+      "attributeNodes": [
+        {
+          "id": "21280",
+          "order": 15,
+          "recommendedLevel": 13,
+          "attr": "STR"
+        },
+        {
+          "id": "30047",
+          "order": 16,
+          "recommendedLevel": 14,
+          "attr": "STR"
+        },
+        {
+          "id": "18882",
+          "order": 17,
+          "recommendedLevel": 15,
+          "attr": "STR"
+        },
+        {
+          "id": "26786",
+          "order": 18,
+          "recommendedLevel": 16,
+          "attr": "STR"
+        },
+        {
+          "id": "42250",
+          "order": 19,
+          "recommendedLevel": 17,
+          "attr": "INT"
+        },
+        {
+          "id": "16484",
+          "order": 20,
+          "recommendedLevel": 17,
+          "attr": "INT"
+        },
+        {
+          "id": "18923",
+          "order": 21,
+          "recommendedLevel": 18,
+          "attr": "DEX"
+        },
+        {
+          "id": "28050",
+          "order": 47,
+          "recommendedLevel": 40,
+          "attr": "DEX"
+        },
+        {
+          "id": "63888",
+          "order": 48,
+          "recommendedLevel": 40,
+          "attr": "DEX"
+        },
+        {
+          "id": "35901",
+          "order": 49,
+          "recommendedLevel": 41,
+          "attr": "DEX"
+        },
+        {
+          "id": "27500",
+          "order": 62,
+          "recommendedLevel": 52,
+          "attr": "DEX"
+        },
+        {
+          "id": "11825",
+          "order": 63,
+          "recommendedLevel": 53,
+          "attr": "DEX"
+        },
+        {
+          "id": "54984",
+          "order": 66,
+          "recommendedLevel": 55,
+          "attr": "DEX"
+        },
+        {
+          "id": "34015",
+          "order": 77,
+          "recommendedLevel": 64,
+          "attr": "DEX"
+        },
+        {
+          "id": "24287",
+          "order": 78,
+          "recommendedLevel": 65,
+          "attr": "DEX"
+        },
+        {
+          "id": "24786",
+          "order": 79,
+          "recommendedLevel": 66,
+          "attr": "DEX"
+        },
+        {
+          "id": "42118",
+          "order": 102,
+          "recommendedLevel": 85,
+          "attr": "STR"
+        }
+      ],
+      "validation": {
+        "mainPointCount": 115,
+        "ascPointCount": 8,
+        "mainConnected": true,
+        "ascConnected": true
+      }
+    }
+  },
+  {
     "id": "druid-shaman-hybrid",
     "classId": "Druid",
     "classNameKo": "드루이드",

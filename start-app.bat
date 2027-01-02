@@ -2,7 +2,8 @@
 setlocal
 cd /d "%~dp0"
 
-if not exist "%~dp0dist\index.html" (
+node scripts\check-ui-build.cjs
+if errorlevel 1 (
   echo [PoE2 Master] Building UI bundle...
   call npm run build
   if errorlevel 1 (

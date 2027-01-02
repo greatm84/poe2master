@@ -14,23 +14,25 @@ import { resolveEffectiveTreeNodes } from '../src/utils/passiveTreeOverrides.ts'
 const state=await readCachedData();
 const {tree,gems,uniques}=state;
 {
-  const frost=state.builds.find(b=>b.id==='huntress-spiritwalker-frost');
-  const expected=['45228','39887','37769','62743','21519','765','5733','56489'];
-  assert.deepEqual(frost.treePath.orderedAscNodes,expected);
-  assert.equal(isAscendancyPathConnected(tree,frost.treePath),true);
-  assert.equal(isAscendancyPathConnected(tree,{...frost.treePath,orderedAscNodes:['28254','5733']}),false);
-  assert.deepEqual(rerouteAscendancyFromCache(tree,frost,gems).orderedAscNodes,expected);
-  const raw=Object.fromEntries(Object.entries(tree.nodes)
-    .filter(([id,n])=>id===frost.startNodeId || n.ascendancyId===frost.ascendancyId)
-    .map(([id,n])=>[id,{...n,id:n.gggId,out:[]}]));
-  for (const [a,b] of tree.edges) if (raw[a] && raw[b]) raw[a].out.push(b);
-  assert.deepEqual(routeBuildTree(raw,frost).orderedAscNodes,expected);
-  assert.equal(frost.treePath.ascNotables[0].name,'자연의 질서');
-  assert.match(frost.stages.find(s=>s.bracketId==='act2').questFocus,/자연의 질서.*토성파괴자/);
-  for (const stage of frost.stages) {
-    const bear=stage.ascendancySkills.find(s=>s.nodeId==='62743');
-    assert.equal(bear.trialTier,2);
-    assert.equal(bear.order,4);
+  for(const id of ['huntress-spiritwalker-frost','huntress-spiritwalker-rake']){
+    const walker=state.builds.find(b=>b.id===id);
+    const expected=['45228','39887','37769','62743','21519','765','5733','56489'];
+    assert.deepEqual(walker.treePath.orderedAscNodes,expected);
+    assert.equal(isAscendancyPathConnected(tree,walker.treePath),true);
+    assert.equal(isAscendancyPathConnected(tree,{...walker.treePath,orderedAscNodes:['28254','5733']}),false);
+    assert.deepEqual(rerouteAscendancyFromCache(tree,walker,gems).orderedAscNodes,expected);
+    const raw=Object.fromEntries(Object.entries(tree.nodes)
+      .filter(([id,n])=>id===walker.startNodeId || n.ascendancyId===walker.ascendancyId)
+      .map(([id,n])=>[id,{...n,id:n.gggId,out:[]}]));
+    for (const [a,b] of tree.edges) if (raw[a] && raw[b]) raw[a].out.push(b);
+    assert.deepEqual(routeBuildTree(raw,walker).orderedAscNodes,expected);
+    assert.equal(walker.treePath.ascNotables[0].name,'자연의 질서');
+    assert.match(walker.stages.find(s=>s.bracketId==='act2').questFocus,/자연의 질서.*토성파괴자/);
+    for (const stage of walker.stages) {
+      const bear=stage.ascendancySkills.find(s=>s.nodeId==='62743');
+      assert.equal(bear.trialTier,2);
+      assert.equal(bear.order,4);
+    }
   }
 }
 const players=await fs.readFile(CACHE_DIR+'/player-exports.json','utf8').then(JSON.parse).catch(()=>null);

@@ -1974,9 +1974,14 @@ export async function rebuildBuildsFromCache() {
   );
 
   for (const def of BUILD_DEFINITIONS) {
-    const tp = existingTreePathsByBuildId[def.id];
+    let tp = existingTreePathsByBuildId[def.id];
+    if (!tp && def.mainPathTemplateId) {
+      const template=existingTreePathsByBuildId[def.mainPathTemplateId];
+      if (!template || template.startNodeId!==def.startNodeId) throw Error('Missing main path for '+def.id);
+      tp={...template,ascStartId:def.ascStartId,ascendancyId:def.ascendancyId,ascNodeChoices:{},orderedAscNodes:[]};
+    }
     if (!tp) continue;
-    if (!isAscendancyPathConnected(treeData, tp)) {
+    if (!existingTreePathsByBuildId[def.id] || !isAscendancyPathConnected(treeData, tp)) {
       const rerouted = rerouteAscendancyFromCache(treeData, def, gemsData);
       existingTreePathsByBuildId[def.id] = {
         ...tp,

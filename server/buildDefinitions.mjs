@@ -1839,10 +1839,61 @@ export const FLAGSHIP_BUILD_DEFINITIONS = [
   },
 ];
 
+// Keep the validated physical spear links and the companion ascendancy in sync
+// with their source guides. Ring bonuses belong to the Ritualist only.
+function rakeSpiritWalker() {
+  const bleed=EXTRA_BUILDS_PART2.find(b=>b.id==='huntress-ritualist-bleed');
+  const walker=EXTRA_BUILDS_PART2.find(b=>b.id==='huntress-spiritwalker-frost');
+  const tame=walker.stages[1].skillLinks.find(l=>l.activeGem==='짐승 길들이기');
+  const focus=[
+    '창 찌르기로 시작해 Lv.6 갈퀴질을 각인하세요. 안개 속의 왕 보상 후 피의 전령을 켜고 Lv.14에 신속한 공격을 추가합니다.',
+    'Lv.22에 피의 사냥과 짐승 길들이기를 각인하세요. 1차 전직에서 자연의 질서를 찍은 뒤 바스티리 외곽의 토성파괴자를 포획하세요. 포획 전에는 갈퀴질과 피의 사냥만으로 진행합니다.',
+    '2차 전직에서 야생 보호자를 선택하세요. 곰과 포획한 야수의 동시 소환 조건을 확인하고 한 마리만 가능하면 상황에 맞춰 교체하세요.',
+    '3차 전직 모리건의 균형으로 주 무기 피해가 반려수 공격에 더해집니다. 창을 교체할 때 물리 피해와 반려수 피해를 함께 확인하세요.',
+    '4차 우상 숭배를 찍으면 우상이 아닌 증강물마다 원소 저항이 감소합니다. 우상 교체 후 저항과 반려수 점유량을 다시 확인하세요.',
+  ];
+  const gear=[
+    '물리 피해가 높은 창과 생명력·저항이 있는 버클러를 우선하세요.',
+    'Lv.10 사슬침 또는 물리 피해가 높은 희귀 창을 사용하고, 갑옷과 목걸이에서 정신력을 확보하세요.',
+    'Lv.33 사이타의 창은 출혈 피해를 더 빨리 줍니다. 물리 피해가 더 높은 희귀 창과 비교하세요.',
+    '물리 피해가 높은 창, 이동 속도 장화, 생명력과 저항이 붙은 반지를 사용하세요.',
+    '반려수 유지가 가능한 정신력을 먼저 확보하고 창의 물리 피해와 출혈 피해를 높이세요.',
+  ];
+  return {
+    ...bleed,id:'huntress-spiritwalker-rake',mainPathTemplateId:bleed.id,
+    ascendancyId:walker.ascendancyId,ascStartId:walker.ascStartId,
+    ascendancyNameKo:walker.ascendancyNameKo,ascendancyNameEn:walker.ascendancyNameEn,
+    ascendancyPreferredNodes:walker.ascendancyPreferredNodes,ascendancyKeywords:walker.ascendancyKeywords,
+    buildTitleKo:'갈퀴질 & 피의 사냥 · 반려수 스피릿 워커',buildTitleEn:'Rake & Blood Hunt Companion Spirit Walker',
+    archetypeBadgeKo:'출혈 · 반려수',tier:'커스텀',ratings:undefined,
+    playstyleTags:['물리 창','출혈','반려수'],
+    altAscendancyNote:'반려수 관리보다 반지 3개를 활용한 본체 강화가 좋다면 갈퀴질 리추얼리스트를 선택하세요.',
+    summaryKo:'갈퀴질로 출혈을 걸고 피의 사냥으로 마무리하는 창 빌드입니다. 반려수가 전선을 맡지만, 소환에 쓸 정신력과 물리 피해가 높은 창이 필요합니다.',
+    synergyPillars:[
+      {title:'갈퀴질과 피의 사냥',detail:'적이 혈액상실을 겪은 뒤 피의 사냥으로 출혈을 소모하세요. 폭발 후 갈퀴질로 다시 출혈을 겁니다.'},
+      {title:'물리 창과 모리건의 균형',detail:'창의 물리 피해는 출혈의 기반입니다. 3차 전직 후 반려수도 주 무기 피해의 60%만큼 추가 공격 피해를 얻습니다.'},
+      {title:'빌드 근거',detail:'poe.ninja의 갈퀴질 스피릿 워커 사례를 참고해 구성한 커스텀 가이드입니다. 반려수 피해는 주력기 비교 점수와 별도로 판단하세요.'},
+    ],
+    stages:bleed.stages.map((st,i)=>({
+      ...st,questFocus:focus[i],gearAdvice:gear[i],
+      skillLinks:i===1?[...st.skillLinks,{...tame,role:'포획용 · 전투 전 준비',supports:[]}]:
+        st.skillLinks.filter(l=>l.activeGem!=='솔라리스의 창'),
+      spiritSetup:[{...st.spiritSetup[0],note:i?'반려수 소환 후 점유 여유가 있을 때만 피의 전령을 활성화하세요.':'정신력 30 확보 후 사용하세요.'}],
+      rotation:i?'갈퀴질로 출혈 → 혈액상실 확인 → 피의 사냥 → 갈퀴질 재사용':st.rotation,
+    })),
+    equipmentSlots:bleed.equipmentSlots.map(s=>{
+      if (s.slot.startsWith('반지')) return {...s,slot:'반지',baseType:'철 / 분광 반지',uniqueOptions:[]};
+      if (s.slot==='무기 (창)') return {...s,uniqueOptions:["Saitha's Spear",'Chainsting']};
+      return s;
+    }),
+  };
+}
+
 const ALL_RAW_BUILDS = [
   ...FLAGSHIP_BUILD_DEFINITIONS,
   ...EXTRA_BUILDS_PART1,
   ...EXTRA_BUILDS_PART2,
+  rakeSpiritWalker(),
 ];
 
 const CANONICAL_CLASS_ORDER = [

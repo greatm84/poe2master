@@ -318,6 +318,11 @@ export function buildDynamicCombatCombo({
     const role = link?.role || '';
     const policy = link?.levelUpPolicy;
     const color = getColor(nameKo);
+    if (nameKo==='갈퀴질') return {nameKo,phase:3,color,phaseLabel:'출혈 부여',actionNote:ownedSet.has('피의 사냥')?'무리로 도약 · 출혈 소모 후 다시 사용':'무리로 도약해 출혈 유지'};
+    if (build.id==='huntress-spiritwalker-rake' && nameKo==='철수') return {nameKo,phase:3,color,phaseLabel:'위치 조정',actionNote:'적에게 포위됐을 때 이탈용으로 사용'};
+    if (build.id==='huntress-spiritwalker-rake' && nameKo==='신속한 공격') return {nameKo,phase:3,color,phaseLabel:'연타',actionNote:'가까운 단일 적에게 연속 공격'};
+    if (nameKo==='피의 사냥') return {nameKo,phase:4,color,phaseLabel:'출혈 소모',actionNote:'혈액상실을 확인한 뒤 명중시켜 폭발'};
+    if (nameKo==='짐승 길들이기') return {nameKo,phase:1,color,phaseLabel:'전투 전 준비',actionNote:'야수 포획 후 소환 · 전투 중 반복 사용 불필요'};
 
     if (build.player && link?.triggeredBy && (ownedSet.has(link.triggeredBy) ||
         stage.spiritSetup.some(g=>g.nameKo===link.triggeredBy))) {

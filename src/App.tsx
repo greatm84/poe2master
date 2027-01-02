@@ -661,7 +661,7 @@ export function App() {
             <a href={selectedBuild.player.url} target="_blank" rel="noopener noreferrer">PoB 원본 ↗</a>
             <VideoLink href={selectedBuild.player.video}>관련 영상</VideoLink>
             <a href={selectedBuild.player.index} target="_blank" rel="noopener noreferrer">수집 목록 ↗</a>
-          </div> : <>
+          </div> : selectedBuild.ratings ? <>
           <small style={{color:'#94a3b8'}}>기존 가이드 평가 · 자동 순위 계산에서 제외</small>
           <div className="rating-row">
             {[
@@ -682,7 +682,12 @@ export function App() {
             ))}
           </div>
 
-          </>}
+          </> : selectedBuild.id==='huntress-spiritwalker-rake' && <div className="rank-detail">
+            <strong>커스텀 육성 가이드 · 출혈과 반려수</strong>
+            <p>갈퀴질 사용 사례를 참고한 조합입니다. 순위 계산에는 앱이 수집한 표본만 사용합니다.</p>
+            <a href="https://poe.ninja/ko/poe2/builds/conquerorsofwraeclast?skills=Rake" target="_blank" rel="noopener noreferrer">갈퀴질 사용 사례 ↗</a>
+            <a href="https://poe2db.tw/kr/Blood_Hunt" target="_blank" rel="noopener noreferrer">피의 사냥 효과 ↗</a>
+          </div>}
           <div className="poe-card" style={{ padding: '10px 12px', fontSize: 12.5 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
               <span style={{ fontWeight: 700, color: '#34d399', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
@@ -874,6 +879,7 @@ export function App() {
         {activeTab === 'loot' && <LootPanel {...loot}/>}
         {activeTab === 'synergy' && (
           <SynergyLabPanel
+            key={selectedBuild.id}
             build={selectedBuild}
             characterLevel={characterLevel}
             gems={gems}

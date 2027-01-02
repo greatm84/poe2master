@@ -352,7 +352,7 @@ export interface ClassBuild {
   archetypeBadgeKo?: string;
   tier: string;
   playstyleTags: string[];
-  ratings: {
+  ratings?: {
     clear: number;
     boss: number;
     survival: number;

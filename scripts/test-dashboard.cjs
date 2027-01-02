@@ -13,7 +13,8 @@ if(!process.versions.electron){
       if(fs.existsSync(path.join(root,f))) fs.copyFileSync(path.join(root,f),path.join(dir,f));
     }
     fs.writeFileSync(path.join(cache,'overlay-settings.json'),JSON.stringify({enabled:false,auto:false}));
-    for (const pass of ['set','restore','newPort','all']){
+    const custom=['custom','customRestore'];
+    for (const pass of (process.argv.includes('--custom')?custom:['set','restore','newPort','all',...custom])){
       const result=spawnSync(require('electron'),[__filename,dir,pass],{stdio:'inherit',timeout:pass==='all'?180000:80000,
         env:{...process.env,PORT:pass==='newPort'?'32942':'32941',POE2_DEV_URL:''}});
       if(result.error) throw result.error;
@@ -73,6 +74,39 @@ async function test(){
     assert.equal(s.count,enabled?2:0);
   };
   await wait(700);
+  if(pass==='customRestore'){
+    const s=await state();
+    assert.equal(s.id,'huntress-spiritwalker-rake');
+    assert.equal(s.trial,'1차 (2P)');
+    assert.equal(s.level,'26');
+    assert(s.map.includes('갈퀴질') && !s.boss.includes('피의 사냥') && !s.priority.includes('피의 사냥'));
+    console.log('PASS: custom restore');
+    return;
+  }
+  if(pass==='custom'){
+    await click('.class-tile','헌트리스');
+    await click('.tab-btn','스킬 · 보조젬');
+    assert.equal(await run(`document.querySelectorAll('[aria-label="시너지 커스텀 빌드"] button').length`),4);
+    const id='huntress-spiritwalker-rake';
+    await select(id);
+    await run(`(()=>{const input=document.querySelector('input[type=range]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'26');input.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+    await wait(350);
+    await click('button','1차 (2P)');
+    const s=await state();
+    console.log(s);
+    assert.equal(s.id,id);
+    assert.equal(s.trial,'1차 (2P)');
+    assert(s.map.includes('갈퀴질') && s.boss.includes('피의 사냥'));
+    await skill('피의 사냥');
+    const off=await state();
+    assert(!off.boss.includes('피의 사냥') && !off.priority.includes('피의 사냥'));
+    await skill('피의 사냥');
+    assert.equal((await state()).boss,s.boss);
+    await skill('피의 사냥');
+    await wait(600);
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if(pass==='all'){
     await click('.tab-btn','스킬 · 보조젬');
     const report=await run(`(async()=>{
