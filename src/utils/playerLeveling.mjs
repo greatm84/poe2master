@@ -156,7 +156,7 @@ function gearPlan(build,main,level,gate) {
     const requiredLevel=replace?u.requiredLevel:Math.max(slot.itemLevelReq || 0,u?.requiredLevel || 0);
     const incompatible=(i===1 && (twoHanded || (family==='Bow' && u?.itemClassKo!=='화살통'))) ||
       (i===0 && main.tags.includes('attack') && ['Bow','Crossbow','Quarterstaff','Spear','Sword','Mace'].includes(family)
-        && u && !u.itemClassKo?.includes(weapon));
+        && u && !u.itemClassKo?.includes(weapon) && !(family==='Crossbow' && u.itemClassKo==='쇠뇌'));
     const available=!!u && requiredLevel>0 && level>=requiredLevel && !incompatible;
     const empty=base.includes('비움') || (slot.slot==='반지 3' && !available);
     const alternative=empty?(i===1?base:'추가 슬롯 필요'):(level<16?'마법 또는 희귀 ':'희귀 ')+base;
@@ -203,7 +203,7 @@ function supportPicker(db) {
 }
 
 export function createLevelGuide(source,tree,db,brackets,uniques=[],manual) {
-  if (!source?.player || !tree || !brackets.length || !db || !Object.keys(db).length) return source;
+  if (!(source?.player || source?.prediction) || !tree || !brackets.length || !db || !Object.keys(db).length) return source;
   const snapshot=source.stages.at(-1), first=snapshot.skillLinks[0];
   const target=db[first.active.id] || first.active;
   tree={...tree,nodes:resolveEffectiveTreeNodes(tree,source.classId,source.ascendancyId)};
@@ -264,7 +264,7 @@ export function createLevelGuide(source,tree,db,brackets,uniques=[],manual) {
       used.add(link.active.nameKo);
     }
     const skillLinks=links.map((l,i)=>({...l,role:i===0?(useStarter?'임시 주력':'주력'):'보조 스킬',
-      supports:pick(db[l.active.id] || l.active,l.supports,bracket,level,true)
+      supports:pick(db[l.active.id] || l.active,l.supports,bracket,level,!source.prediction || useStarter)
         .slice(0,(l.sourceType==='item_inherent'?Math.min(ascSlots,bracket.supportSockets):bracket.supportSockets)-(l.socketed?.length||0))}));
     const ascendancySkills=Object.values(ascGuides).flatMap(sk=>{
       const node=build.treePath.ascNotables.find(n=>n.id===String(sk.nodeId));

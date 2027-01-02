@@ -75,7 +75,8 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
     [classGroups, selectedBuild?.classId]
   );
 
-  const custom = activeGroup?.builds.filter(b=>!b.player) ?? [];
+  const custom = activeGroup?.builds.filter(b=>!b.player && !b.prediction) ?? [];
+  const prediction = activeGroup?.builds.find(b=>b.prediction);
   const morePlayers = activeGroup?.builds.slice(3).filter(b=>b.player) ?? [];
   const handleSelectClass = (grp: ClassGroup) => {
     const rememberedId = lastBuildByClass?.[grp.classId];
@@ -162,7 +163,7 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                 [{activeGroup.classNameKo}] 추천 TOP 3 · 후보 {activeGroup.builds.length}개
               </span>
               <span style={{fontSize:12,color:'#94a3b8'}}>
-                공개 PoB {activeGroup.builds.filter(b=>b.player).length}개 · 커스텀 {custom.length}개
+                공개 PoB {activeGroup.builds.filter(b=>b.player).length}개 · 커스텀 {custom.length}개{prediction && ' · 자체 예측 1개'}
               </span>
               {showEnglishSub && (
                 <span style={{ fontSize: 12, color: '#94a3b8' }}>({activeGroup.classNameEn})</span>
@@ -195,7 +196,7 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
                   >
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 5 }}>
                       <span className="badge-tier">{b.recommendation ? `${b.recommendation.rank}위 · ${b.recommendation.score}점` : '기본 가이드'}</span>
-                      {!b.player && <small style={{color:'#6ee7b7'}}>커스텀</small>}
+                      {!b.player && <small style={{color:'#6ee7b7'}}>{b.prediction?'자체 예측':'커스텀'}</small>}
                       {b.recommendation?.partial && <small style={{color:'#fbbf24'}}>일부 추정</small>}
                       <span style={{ fontSize: 12, fontWeight: 700, color: '#38bdf8' }}>
                         {b.ascendancyNameKo}
@@ -263,6 +264,16 @@ export const ClassSelectorStrip: React.FC<ClassSelectorStripProps> = ({
               );
             })}
           </div>
+          {prediction?.prediction && <section className="rank-detail" aria-label="자체 예측 빌드">
+            <strong style={{color:'#6ee7b7'}}>자체 예측 추천</strong>　주력기 {prediction.prediction.skills}종 · 패시브 경로별 보조 조합 {prediction.prediction.tested.toLocaleString()}건 비교
+            <div className="other-builds">
+              <button type="button" className="poe-btn-ghost" data-build-id={prediction.id}
+                aria-pressed={selectedId===prediction.id} onClick={()=>onSelect(prediction.id)}>
+                {selectedId===prediction.id && '✓ '}{prediction.buildTitleKo} · 시뮬레이션 {prediction.recommendation?.simulation} / 50
+              </button>
+              <span>{prediction.recommendation?.sim.items.join(' · ')}</span>
+            </div>
+          </section>}
           {custom.length>0 && <section className="rank-detail" aria-label="시너지 커스텀 빌드">
             <strong>시너지 커스텀 빌드 · {custom.length}개</strong>　상위 3개에 포함된 빌드도 모두 표시합니다.
             <div className="other-builds">

@@ -36,7 +36,7 @@ export function RecommendationDetails({build}:{build:ClassBuild}) {
     <summary>
       <strong>추천 근거와 출처</strong>　{sim.skill} · 고유 장비 효과 {diff(sim.gain)}점
       {r.difference && <span>　{r.rank===1&&!r.variant?'차순위':'1위'} 대비 {['메타','가이드','시뮬레이션'].map((label,i)=>label+' '+diff(r.difference![i])).join(' / ')}</span>}
-      {(r.stale || r.playerStale) && <em>　일부 수집 실패</em>}
+      {(r.stale || r.playerStale) && <em>　일부 이전 자료 사용 또는 수집 실패</em>}
     </summary>
     <div className="rank-columns">
       <section>
@@ -45,9 +45,11 @@ export function RecommendationDetails({build}:{build:ClassBuild}) {
           전직 점유율을 1위 전직 점유율로 나눈 비율을 사용합니다.</> : '전직 통계 없음 · 해당 배점의 절반 적용'}</p>
         <Source href={r.sources.meta}>poe.ninja</Source> · {date(r.metaAt)}
         <p>{r.samples ? <>이 직업의 공개 PoB {r.samples}건 중 전직과 주력기가 일치하는 기록 {r.matching}건.
-          전직 비율과 표본 내 일치율의 제곱근에 각각 15점을 곱합니다. 영상에 공개된 표본으로 전체 유저 분포와 다를 수 있습니다.<br/>
+          전직 비율과 표본 내 일치율의 제곱근에 각각 15점을 곱합니다. 가이드에 연결된 공개 PoB 표본으로 전체 유저 분포와 다를 수 있습니다.<br/>
           <Source href={'https://www.poebuilds.cc/poe2/'+build.classId.toLowerCase()}>PoE Builds</Source> · {date(r.playersAt)}</> :
           '확인된 공개 PoB 표본 없음 · 전직 비율의 제곱근에 30점을 곱합니다.'}</p>
+        {!!r.excluded && <p>이 직업의 PoB 중 전직·주력기·패시브 확인이 부족한 {r.excluded}건은 제외했습니다.</p>}
+        {!!r.pending && <p>전체 직업에서 아직 읽지 않은 링크 {r.pending}건은 다음 수집 때 이어서 확인합니다.</p>}
       </section>
       <section>
         <strong>영상과 전문 가이드　{r.media} / 20</strong>
@@ -73,6 +75,7 @@ export function RecommendationDetails({build}:{build:ClassBuild}) {
       </section>
     </div>
     <strong>고유 장비 조합 · 고유 장비 제외 시와 비교 {diff(sim.gain)}점</strong>
+    {build.prediction && <p>자체 예측은 직접 사용하는 주력기 후보에서 보조젬의 효과 유형·스킬 태그·등급·게임 추천 여부에 가중치를 주고 비용 배율로 나눕니다. 이 적합도({build.prediction.score})의 10%를 시뮬레이션 점수에 더해 직업별 한 조합을 고릅니다. 피해 자료가 있는 조합을 우선합니다. 전체 순위에는 기존 30·20·50점 기준만 적용합니다. 표본 일치는 전직과 주력기에 한정됩니다.</p>}
     {sim.contributions?.length ? <>
       <p>같은 전직·주력기 표본의 장착 건수와 해당 장비 하나만 뺐을 때의 점수 차이입니다. 0점은 계산된 변화가 없다는 뜻입니다.</p>
       <div className="rank-columns">{sim.contributions.map((c,i)=><section key={i}>

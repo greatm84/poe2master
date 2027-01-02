@@ -132,7 +132,7 @@ interface SkillGemLinksPanelProps {
 
 const PlayerProgression: React.FC<SkillGemLinksPanelProps> = (props) => {
   const {build,showEnglishSub,characterLevel}=props;
-  if (!build.player) return null;
+  if (!(build.player || build.prediction)) return null;
   const guide=build.progression;
   const lineage=new Set(props.gems.filter(g=>g.isLineage).map(g=>g.id));
   const renderGem=(gem:{nameKo:string;nameEn:string;color:string;level?:number})=>
@@ -171,7 +171,7 @@ const PlayerProgression: React.FC<SkillGemLinksPanelProps> = (props) => {
           {g.name} {g.condition}
         </div>)}
       </details>
-      <details><summary>원본 PoB의 장착 젬 보기 · Lv.{build.player.level}</summary>
+      <details><summary>{build.prediction?'예측한 종결 젬 조합':'원본 PoB의 장착 젬 보기 · Lv.'+build.player?.level}</summary>
         {[...guide.snapshot.skillLinks.map(l=>({gem:l.active,supports:l.supports,inner:l.socketed})),
           ...guide.snapshot.spiritSetup.map(g=>({gem:g,supports:g.supports,inner:undefined}))].map((l,i)=>
           <div className="player-links" key={i}><strong>{renderGem(l.gem)}</strong>
@@ -207,6 +207,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
     ? {...currentStage, skillLinks:[...currentStage.skillLinks,currentStage.optionalBasic]}
     : currentStage, [currentStage,ownedSkills]);
   const effectiveAscTier = ascTier ?? autoAscTier;
+  const companionBuild = ['huntress-spiritwalker-frost','huntress-spiritwalker-rake'].includes(build.id);
   const totalSpiritCost = stage.spiritSetup.reduce((acc, s) => acc + s.cost, 0);
   const baseSpirit = stage.bracket?.baseSpirit ?? 30;
   const extraNeeded = Math.max(0, totalSpiritCost - baseSpirit);
@@ -296,8 +297,8 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
 
   const isCustomOwned = ownedSkills !== undefined;
   const effectiveOwnedList = useMemo(() => ownedSkills === undefined ? autoOwnedSkillNames :
-    build.player ? ownedSkills.filter(n => stageSkillNames.includes(n)) : ownedSkills,
-    [ownedSkills,autoOwnedSkillNames,build.player,stageSkillNames]);
+    (build.player || build.prediction) ? ownedSkills.filter(n => stageSkillNames.includes(n)) : ownedSkills,
+    [ownedSkills,autoOwnedSkillNames,(build.player || build.prediction),stageSkillNames]);
   const effectiveOwnedSet = useMemo(() => new Set(effectiveOwnedList), [effectiveOwnedList]);
 
   const disabledAscSet = useMemo(() => new Set(disabledAscSkills || []), [disabledAscSkills]);
@@ -371,20 +372,35 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
   );
 
   const gemDb = useMemo(() => new Map(gems.map((g) => [g.id, g])), [gems]);
+  const companionSupports = useMemo(() => {
+    if (!companionBuild || characterLevel < 22) return [];
+    return [
+      ['원소의 군단', '1홈 우선', '원소 저항을 보완합니다.'],
+      ['마지막 헐떡임', '2홈 선택', '치명상을 입어도 잠시 더 싸웁니다. 생명력을 회복시키지는 않습니다.'],
+      ['육중한 소환수', '2홈 교체', '정신력이 충분하면 마지막 헐떡임 대신 연결해 최대 생명력과 피해를 높입니다.'],
+    ].flatMap(([name,slot,reason]) => {
+      const gem = gems.find(g => g.gemType === 'support' && g.nameKo === name);
+      return gem && (gem.reqCharLevel ?? 1) <= characterLevel && gem.craftingLevel <= (stage.bracket?.maxSupportTier ?? 5)
+        ? [{gem,slot,reason}] : [];
+    });
+  }, [companionBuild, characterLevel, gems, stage.bracket?.maxSupportTier]);
 
   const investmentQueue = useMemo(() => {
     const maxSupportTier = stage.bracket?.maxSupportTier ?? 5;
     const isAvailSupport = (s: { reqCharLevel?: number; craftingLevel?: number }) =>
       (s.reqCharLevel || 1) <= characterLevel && (s.craftingLevel || 1) <= maxSupportTier;
     const items: { nameKo: string; firstSupport: string; priority: number }[] = [];
-    engravableLinks.forEach((sl, idx) => {
+    // PoB main skills can come from gear or ascendancy instead of a cut gem.
+    const investmentLinks = build.progression ? stage.skillLinks : engravableLinks;
+    investmentLinks.forEach((sl, idx) => {
+      if (sl.replacedBySkill && effectiveOwnedSet.has(sl.replacedBySkill)) return;
       const owned = effectiveOwnedSet.has(sl.active.nameKo) && (sl.active.reqCharLevel || 1) <= characterLevel;
       if (!owned) return;
       const firstSup = sl.supports.find(isAvailSupport);
       if (!firstSup) return;
       const g = gemDb.get(sl.active.id || '');
       const types = new Set(g?.activeSkillTypes?.flatMap((a) => a.types));
-      const main = build.player ? idx === 0 : sl.levelUpPolicy === 'priority_upgrade' || /주력|메인/.test(sl.role);
+      const main = build.progression ? idx === 0 : sl.levelUpPolicy === 'priority_upgrade' || /주력|메인/.test(sl.role);
       const utility = !main && !types.has('CreatesMinion') && (['Mark', 'Travel', 'AppliesCurse', 'Warcry', 'Buff', 'EmpowersOtherSkill'].some((t) => types.has(t)) || sl.levelUpPolicy === 'keep_low');
       const basic = sl === stage.optionalBasic;
       items.push({ nameKo: sl.active.nameKo, firstSupport: firstSup.nameKo, priority: main ? 0 : basic ? 2 : utility ? 3 : 1 });
@@ -395,7 +411,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
       if (firstSup) items.push({ nameKo: sk.nameKo, firstSupport: firstSup.nameKo, priority: 1 });
     }
     return items.sort((a, b) => a.priority - b.priority);
-  }, [engravableLinks, unlockedActiveAscSkills, disabledAscSkills, effectiveOwnedSet, characterLevel, stage, gemDb, build.player]);
+  }, [engravableLinks, unlockedActiveAscSkills, disabledAscSkills, effectiveOwnedSet, characterLevel, stage, gemDb, build.progression]);
 
   // Live in-game engraving window preview for the build's weapon tab at current characterLevel
   const availableInGameTabByTier = useMemo(() => {
@@ -498,6 +514,17 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
             구간별 스킬 해금 & 육성 순서 ({stage.bracket?.label})
           </div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: '#e2e8f0' }}>{stage.questFocus}</p>
+          {companionBuild && <div style={{marginTop:10,fontSize:13,lineHeight:1.7,color:'#cbd5e1'}}>
+            <strong style={{color:'#6ee7b7'}}>반려수 생존 · 패시브 순서</strong>{' '}
+            {build.treePath.milestoneNotables.filter(n=>['Nourishing Ally','Unspoken Bond'].includes(n.nameEn || ''))
+              .map(n=>n.order+'P '+n.name).join(' → ')}
+            {characterLevel>=22 && <>
+              <div>은빛날개 등 길들인 반려수 → {companionSupports.slice(0,2).map(({gem})=>gem.nameKo).join(' → ')} · 아래 스킬 젬 목록 첫 카드에서 홈별 안내를 확인하세요.</div>
+              <div>{effectiveAscTier>=2
+                ? '야생 보호자 활성화 가능 · 길들인 야수와 곰 혼백을 함께 켜세요. 곰은 반려수 제한에서 제외됩니다.'
+                : '곰 혼백은 2차 전직에서 야생 보호자를 찍은 뒤 합류합니다. 은빛날개와 함께 쓰는 데 신뢰의 연대감은 필요 없습니다.'}</div>
+            </>}
+          </div>}
         </div>
 
         <div className="poe-card" style={{ padding: 12 }}>
@@ -737,7 +764,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
               })}
             </div>
 
-            {!build.player && prevStageExtraSkills.length > 0 && (
+            {!(build.player || build.prediction) && prevStageExtraSkills.length > 0 && (
               <div
                 style={{
                   marginTop: 7,
@@ -757,6 +784,8 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
                   return (
                     <button
                       key={ex.nameKo}
+                      data-skill={ex.nameKo}
+                      aria-pressed={checked}
                       type="button"
                       onClick={() => toggleOwnedSkill(ex.nameKo)}
                       style={{
@@ -953,7 +982,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
         </div>
       </div>
 
-      {build.player ? <PlayerProgression {...props}/> : <>
+      {(build.player || build.prediction) ? <PlayerProgression {...props}/> : <>
       {/* Support Gem Investment Priority Bar */}
       <div
         className="poe-card"
@@ -1530,7 +1559,7 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
           <div>
             <h3 style={{ margin: 0, fontSize: 16, color: '#ebd08b', display: 'flex', alignItems: 'center', gap: 7 }}>
               <Gem size={16} color="#38bdf8" />
-              직접 각인할 미세공 스킬 젬 ({stage.bracket?.supportSockets ?? 2}보조 소켓 기준 · 현재 Lv.{characterLevel})
+              {companionBuild ? '스킬 젬 및 길들인 반려수' : '직접 각인할 미세공 스킬 젬'} ({stage.bracket?.supportSockets ?? 2}보조 소켓 기준 · 현재 Lv.{characterLevel})
             </h3>
             <p style={{ margin: '3px 0 0', fontSize: 12, color: '#94a3b8' }}>
               상단 레벨 슬라이더(현재 <strong>Lv.{characterLevel}</strong>)에 맞춰 각인 가능한 스킬, 연결 우선순위, 예상 마나를 함께 안내합니다. 같은 보조 젬이 부족하면 앞 순위 주력기부터 연결하세요.
@@ -1598,6 +1627,24 @@ export const SkillGemLinksPanel: React.FC<SkillGemLinksPanelProps> = (props) => 
         })()}
 
         <div style={{ display: 'grid', gap: 10 }}>
+          {companionSupports.length > 0 && (
+            <section className="poe-card" aria-label="길들인 반려수 보조젬" style={{padding:12,display:'grid',gap:8,fontSize:13}}>
+              <strong style={{color:'#6ee7b7'}}>길들인 반려수 · 은빛날개 등 (포획 후)</strong>
+              <div>스킬 창(G)에서 포획한 야수 이름이 표시된 젬의 보조 홈에 연결하세요. 포획 전 짐승 길들이기는 비워 두세요.</div>
+              {companionSupports.map(({gem,slot,reason})=>(
+                <div key={gem.id} style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
+                  <strong style={{color:'#ebd08b'}}>{slot}</strong>
+                  <span className="gem-chip">
+                    <span className={'gem-dot gem-'+gem.color}/>
+                    {gem.nameKo}{showEnglishSub && ' ('+gem.nameEn+')'}
+                    <small style={{color:'#7dd3fc'}}>{gem.craftingLevel}T</small>
+                  </span>
+                  <span style={{color:'#cbd5e1'}}>{reason}</span>
+                </div>
+              ))}
+              <small style={{color:'#fcd34d'}}>충성심은 반려수 최대 생명력을 낮추고 본체 피해를 나눠 받게 하므로 생존이 불안하면 빼세요.</small>
+            </section>
+          )}
           {engravableLinks.map((sl, idx) => {
             const gemTier = Math.max(1, sl.active.craftingLevel || 1);
             const reqLv = sl.active.reqCharLevel ?? 1;

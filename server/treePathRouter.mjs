@@ -448,6 +448,58 @@ export function extractAscendancyGrantedSkills(rawNodes, ascNotables) {
   return skills;
 }
 
+function mainMilestones(rawNodes, orderedMainNodes) {
+  const milestoneNotables = [];
+  orderedMainNodes.forEach((id, idx) => {
+    const n = rawNodes[id];
+    if (n && (n.isNotable || n.isKeystone || n.isJewelSocket)) {
+      const cleanedStats = (n.stats || []).map(cleanStatLine);
+      const koSummaries = cleanedStats.map(summarizeStatKo).filter(Boolean);
+      milestoneNotables.push({
+        id,
+        order: idx + 1,
+        recommendedLevel: Math.min(95, Math.max(2, Math.round(1 + (idx + 1) / 1.22))),
+        name: n.name || n.nameEn || id,
+        nameEn: n.nameEn || n.name || id,
+        type: n.isKeystone ? 'keystone' : n.isJewelSocket ? 'jewel' : 'notable',
+        stats: cleanedStats,
+        koSummaries,
+      });
+    }
+  });
+
+  return milestoneNotables;
+}
+
+// Keep the starter path, then connect each priority notable before resuming the
+// original connected order. Resolve by name so a patch can renumber the nodes.
+function prioritizeNotables(nodes, adj, start, order, priorities) {
+  if (!priorities?.length || order.length < 10) return order;
+  const allocated = new Set([start, ...order.slice(0,10)]);
+  const safe = new Map([...adj].filter(([id]) => !nodes[id].isKeystone));
+  for (const name of priorities) {
+    const target = [...safe.keys()].find(id => nodes[id].nameEn === name && nodes[id].isNotable);
+    if (!target || allocated.has(target)) continue;
+    const {parent} = multiSourceBfs(safe, allocated, 16);
+    if (!parent.has(target)) continue;
+    for (const id of reconstructPath(parent, allocated, target)) allocated.add(id);
+  }
+  for (const id of order) {
+    if (nodes[id].nameEn !== 'Trusted Kinship') allocated.add(id);
+  }
+  const result = [...allocated].slice(1, order.length + 1);
+  return result.length === order.length && verifyConnected(adj,start,result) ? result : order;
+}
+
+export function prioritizeCachedNotables(tree, path, def) {
+  const effective = applyClassOverridesToRawNodes(tree,def.classId,def.ascendancyId);
+  const nodes = Object.fromEntries(Object.entries(effective).map(([id,n])=>[id,{...n,out:[]}]));
+  for (const [a,b] of tree.edges) if (nodes[a] && nodes[b]) nodes[a].out.push(b);
+  const adj = buildMainAdjacency(nodes,path.startNodeId);
+  const orderedMainNodes = prioritizeNotables(nodes,adj,path.startNodeId,path.orderedMainNodes,def.priorityNotables);
+  return {...path,orderedMainNodes,milestoneNotables:mainMilestones(nodes,orderedMainNodes)};
+}
+
 export function routeBuildTree(rawNodes, buildDef) {
   const startNodeId = String(buildDef.startNodeId);
   const startNode = rawNodes[startNodeId];
@@ -460,7 +512,7 @@ export function routeBuildTree(rawNodes, buildDef) {
 
   const mainBudget = 115;
   const allocated = new Set([startNodeId]);
-  const orderedMainNodes = [];
+  let orderedMainNodes = [];
 
   // Precompute global scores for all main nodes
   const nodeScores = new Map();
@@ -524,6 +576,7 @@ export function routeBuildTree(rawNodes, buildDef) {
     }
   }
 
+  orderedMainNodes = prioritizeNotables(rawNodes,mainAdj,startNodeId,orderedMainNodes,buildDef.priorityNotables);
   // Route Ascendancy (up to 8 points)
   const ascId = buildDef.ascendancyId;
   const ascStartId = String(buildDef.ascStartId);
@@ -579,25 +632,7 @@ export function routeBuildTree(rawNodes, buildDef) {
   }
 
   // Extract notable milestones for UI breakdown (using official Korean names & stats)
-  const milestoneNotables = [];
-  orderedMainNodes.forEach((id, idx) => {
-    const n = rawNodes[id];
-    if (n && (n.isNotable || n.isKeystone || n.isJewelSocket)) {
-      const cleanedStats = (n.stats || []).map(cleanStatLine);
-      const koSummaries = cleanedStats.map(summarizeStatKo).filter(Boolean);
-      milestoneNotables.push({
-        id,
-        order: idx + 1,
-        recommendedLevel: Math.min(95, Math.max(2, Math.round(1 + (idx + 1) / 1.22))),
-        name: n.name || n.nameEn || id,
-        nameEn: n.nameEn || n.name || id,
-        type: n.isKeystone ? 'keystone' : n.isJewelSocket ? 'jewel' : 'notable',
-        stats: cleanedStats,
-        koSummaries,
-      });
-    }
-  });
-
+  const milestoneNotables = mainMilestones(rawNodes,orderedMainNodes);
   const ascNotables = [];
   const ascNodeChoices = {};
   orderedAscNodes.forEach((id, idx) => {

@@ -96,7 +96,7 @@ export async function createDashboardServer(options = {}) {
   let players=await loadPlayers(CACHE_DIR,state.meta.gameVersion);
   let ranked = rankBuilds(state,evidence,players);
   let collection;
-  async function updatePlayers() {
+  async function updatePlayers(force) {
     if (options.checkForUpdates===false || collection?.version===state.meta.gameVersion) return;
     collection?.controller.abort();
     const controller=new AbortController();
@@ -104,7 +104,7 @@ export async function createDashboardServer(options = {}) {
     collection={controller,version};
     try {
       let next;
-      try { next=await refreshPlayers(state,CACHE_DIR,controller.signal); }
+      try { next=await refreshPlayers(state,CACHE_DIR,controller.signal,force); }
       catch (err) {
         if (controller.signal.aborted) return;
         console.warn('[player builds]',err.message);
@@ -121,7 +121,7 @@ export async function createDashboardServer(options = {}) {
   }
   let refreshQueue = Promise.resolve();
   function updateRecommendations(force=false) {
-    void updatePlayers();
+    void updatePlayers(force);
     const snapshot=state;
     refreshQueue=refreshQueue.then(async()=>{
       if (state!==snapshot) return;

@@ -36,7 +36,7 @@ try {
   await refreshEvidence(state,dir,{request});
   assert.equal(calls,before);
   const ranked=rankBuilds(state,e);
-  assert.equal(ranked.length,state.builds.length);
+  assert.equal(ranked.filter(b=>!b.prediction).length,state.builds.length);
   for (const id of new Set(ranked.map(b=>b.classId))) {
     const recs=ranked.filter(b=>b.classId===id).map(b=>b.recommendation);
     assert.equal(recs[0].rank,1);
@@ -77,7 +77,7 @@ assert.equal(testHit(['spell','channelling'],globe),100);
 const server=await createDashboardServer({port:0,checkForUpdates:false});
 try {
   const boot=await (await fetch(server.url+'/api/bootstrap')).json();
-  assert.ok(boot.ok && boot.builds.filter(b=>!b.player).length===state.builds.length && boot.builds.every(b=>b.recommendation?.version===version));
+  assert.ok(boot.ok && boot.builds.filter(b=>!b.player && !b.prediction).length===state.builds.length && boot.builds.every(b=>b.recommendation?.version===version));
   for (const id of new Set(state.builds.map(x=>x.classId))) {
     const group=boot.builds.filter(x=>x.classId===id);
     assert.deepEqual(group.slice(0,3).map(b=>b.recommendation.rank),[1,2,3]);

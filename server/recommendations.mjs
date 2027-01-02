@@ -1,4 +1,5 @@
 import { chooseGear } from './uniqueSimulation.mjs';
+import { predictBuilds } from './predictions.mjs';
 import { archetype, discover } from './discovery.mjs';
 import { checkSupportCompatibility } from './gemCompatibility.mjs';
 
@@ -104,12 +105,21 @@ const round = n=>Math.round(n*10)/10;
 const slug = s=>s.toLowerCase().replaceAll("'",'').replace(/[^a-z0-9]+/g,'-');
 export function rankBuilds(state, evidence={}, players) {
   const {meta,guides,skills} = evidence.version===state.meta.gameVersion ? evidence : {};
-  const observed=discover(state,players);
+  const excluded=[];
+  const observed=discover(state,players,excluded);
   const groups=new Map();
-  for (const b of [...state.builds,...observed]) {
+  const predictions=predictBuilds(state,skills?.value,simulate);
+  for (const b of [...state.builds,...observed,...predictions]) {
     const peers=observed.filter(x=>x.classId===b.classId);
     const same=peers.filter(x=>archetype(x)===archetype(b));
     const sim=simulate(b,state,skills?.value);
+    if(b.prediction){
+      sim.contributions=b.equipmentSlots.flatMap((slot,index)=>slot.uniqueDetails.map(item=>{
+        const equipmentSlots=b.equipmentSlots.map((s,i)=>index===i?{...s,uniqueDetails:[],uniqueOptions:[]}:s);
+        const without=simulate({...b,equipmentSlots},state,skills?.value);
+        return {name:item.name,nameKo:item.nameKo,delta:round(sim.points-without.points)};
+      }));
+    }
     for (const item of sim.contributions || []) {
       item.count=same.filter(record=>record.equipmentSlots.some(slot=>slot.uniqueOptions.includes(item.name))).length;
     }
@@ -117,13 +127,14 @@ export function rankBuilds(state, evidence={}, players) {
     const shares=Object.values(meta?.value.shares || {});
     const key=slug(b.stages.at(-1).skillLinks[0].active.nameEn+' '+b.ascendancyNameEn);
     const known=guides?.value[key];
-    const videos=new Set(same.map(x=>x.player.video));
-    const guide=known || (videos.size ? {videos:videos.size,links:[],video:same[0].player.video,url:same[0].player.index} : undefined);
+    const videos=new Set(same.filter(x=>!x.player.inferred).map(x=>x.player.video).filter(Boolean));
+    const guide=known || (videos.size ? {videos:videos.size,links:[],video:[...videos][0],url:same[0].player.index} : undefined);
     const ascUsage=meta ? 30*Math.sqrt((share ?? 0)/Math.max(...shares)) : 15;
     const usage=peers.length ? ascUsage/2 + 15*Math.sqrt(same.length/peers.length) : ascUsage;
     const media=guides || guide ? Math.min(12,(guide?.videos || 0)*3)+Math.min(8,(guide?.links.length || 0)*4) : 10;
     const score=round(round(usage)+media+round(sim.points));
     const recommendation={score,usage:round(usage),media,simulation:round(sim.points),sim,share,guide,
+      excluded:excluded.filter(x=>x.classId===b.classId).length,pending:players?.data?.pending || 0,
       samples:peers.length,matching:same.length,playersAt:peers.length?players.at:undefined,
       fallbackVideo:!known && !!guide,playerStale:!!players?.stale || !!players?.data?.failures,
       league:meta?.value.league,total:meta?.value.total,top:shares.length,guideCount:Object.keys(guides?.value || {}).length,

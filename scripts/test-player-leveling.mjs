@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { CACHE_DIR,readCachedData } from '../server/syncService.mjs';
 import { LEVEL_BRACKETS as brackets } from '../server/buildDefinitions.mjs';
 import { discover } from '../server/discovery.mjs';
+import { rankBuilds } from '../server/recommendations.mjs';
 import { isAscendancyPathConnected, rerouteAscendancyFromCache, routeBuildTree } from '../server/treePathRouter.mjs';
 import { checkSupportCompatibility,checkSkillLinkSemantics } from '../server/gemCompatibility.mjs';
 import { createLevelGuide,stageAt,pointsAt,grantedSockets } from '../src/utils/playerLeveling.mjs';
@@ -16,6 +17,18 @@ const {tree,gems,uniques}=state;
 {
   for(const id of ['huntress-spiritwalker-frost','huntress-spiritwalker-rake']){
     const walker=state.builds.find(b=>b.id===id);
+    const ordered=walker.treePath.orderedMainNodes;
+    const taken=new Set([walker.startNodeId]);
+    assert.equal(ordered.length,115);
+    for(const node of ordered){
+      assert(!taken.has(node));
+      assert(tree.edges.some(([a,b])=>(a===node && taken.has(b)) || (b===node && taken.has(a))),id+' disconnected '+node);
+      taken.add(node);
+    }
+    const early=ordered.slice(0,pointsAt(115,31)).map(n=>tree.nodes[n].name);
+    assert(early.includes('자양분을 주는 동료') && early.indexOf('말 없는 유대')>early.indexOf('자양분을 주는 동료'));
+    assert(!ordered.some(n=>tree.nodes[n].name==='신뢰의 연대감'));
+    assert.deepEqual(walker.stages[1].skillLinks.find(l=>l.active.nameKo==='짐승 길들이기').supports,[]);
     const expected=['45228','39887','37769','62743','21519','765','5733','56489'];
     assert.deepEqual(walker.treePath.orderedAscNodes,expected);
     assert.equal(isAscendancyPathConnected(tree,walker.treePath),true);
@@ -32,6 +45,7 @@ const {tree,gems,uniques}=state;
       const bear=stage.ascendancySkills.find(s=>s.nodeId==='62743');
       assert.equal(bear.trialTier,2);
       assert.equal(bear.order,4);
+      assert.equal(bear.supports[0].nameKo,'원소의 군단');
     }
   }
 }
@@ -41,6 +55,17 @@ if (!records.length) {
   // Exercise the generator even on a fresh checkout without live exports.
   for (const b of state.builds) records.push({...b,player:{level:90},stages:[b.stages.at(-1)]});
 }
+const evidence=await fs.readFile(CACHE_DIR+'/recommendation-sources.json','utf8').then(JSON.parse).catch(()=>({}));
+const predictions=rankBuilds(state,evidence).filter(b=>b.prediction);
+assert.equal(new Set(predictions.map(b=>b.classId)).size,10);
+for(const b of predictions) {
+  assert(!b.player && !b.recommendation.samples && !b.recommendation.matching);
+  assert(b.prediction.skills>=2 && b.prediction.tested>0);
+  assert(b.recommendation.sim.items.length>0);
+  assert(!state.builds.some(x=>x.ascendancyId===b.ascendancyId &&
+    x.stages.at(-1).skillLinks[0].active.id===b.stages[0].skillLinks[0].active.id));
+}
+records.push(...predictions);
 const adjacency=new Map();
 for (const [a,b] of tree.edges) for (const [u,v] of [[a,b],[b,a]]) {
   if (!adjacency.has(u)) adjacency.set(u,new Set());
@@ -62,6 +87,23 @@ try {
   const panels=await Promise.all(['SkillGemLinksPanel','EquipmentGuidePanel','PassiveTreeCanvas'].map(async name=>
     (await vite.ssrLoadModule('/src/components/'+name+'.tsx'))[name]));
   const shadow=state.builds.find(b=>b.id==='shadow-infiltrator-trap').stages[0];
+  for(const build of state.builds.filter(b=>b.id.startsWith('huntress-spiritwalker-'))){
+    for(const ascTier of [1,2]){
+      const html=renderToStaticMarkup(createElement(panels[0],{build,stage:build.stages[1],gems:gems.list,characterLevel:31,ascTier}));
+      assert(html.includes('은빛날개') && html.includes('원소의 군단') && html.includes('말 없는 유대'));
+      assert.equal(html.includes('야생 보호자 활성화 가능'),ascTier===2);
+      const card=html.split('aria-label="길들인 반려수 보조젬"')[1]?.split('</section>')[0];
+      assert(card?.includes('은빛날개') && card.includes('원소의 군단') && card.includes('마지막 헐떡임'));
+      assert.equal(card.match(/gem-dot gem-b/g)?.length,2);
+      assert(!card.includes('육중한 소환수'));
+    }
+    for(const level of [21,22,33,51,95]){
+      const html=renderToStaticMarkup(createElement(panels[0],{build,stage:build.stages.find(s=>level<=s.bracket.maxLevel),gems:gems.list,characterLevel:level,ascTier:1}));
+      const card=html.split('aria-label="길들인 반려수 보조젬"')[1]?.split('</section>')[0];
+      assert.equal(Boolean(card),level>=22);
+      assert.equal(Boolean(card?.includes('육중한 소환수')),level>=51);
+    }
+  }
   assert.equal(shadow.skillLinks.find(l=>l.active.nameKo==='파편 덫').sourceType,'item_inherent');
   assert.equal(shadow.skillLinks.find(l=>l.active.nameKo==='화염 덫').active.reqCharLevel,14);
   assert.ok(shadow.unusedBasicSkills.some(s=>s.skillNameKo==='단검 찌르기' && s.optionalSupports.length));
@@ -137,7 +179,10 @@ try {
         assert.equal(checkSkillLinkSemantics(gems.byId[active.id],linked).length,0);
       }
       for (const eq of stage.equipment) for (const item of eq.uniqueDetails) {
-        if (level===95) uniqueCount++;
+        if (level===95) {
+          uniqueCount++;
+          if(build.prediction) assert(eq.available,build.id+' '+item.name);
+        }
         if (!item.requiredLevel || level<item.requiredLevel) {
           assert.ok(!eq.available && !eq.uniqueOptions.length && eq.alternative);
           assert.equal(eq.baseType,eq.alternative);
@@ -154,10 +199,14 @@ try {
       }
       const props={build,tree,brackets,level,characterLevel:level,activeBracket:br,stage,gems:gems.list,
         mainPointsAllocated:pointsAt(path.orderedMainNodes.length,level),ascPointsAllocated:level===1?0:path.orderedAscNodes.length};
-      if (records.indexOf(original)<5) for (const panel of panels) assert.ok(renderToStaticMarkup(createElement(panel,props)).length);
+      if (records.indexOf(original)<5 || build.prediction) for (const panel of panels) assert.ok(renderToStaticMarkup(createElement(panel,props)).length);
       const html=renderToStaticMarkup(createElement(panels[0],{...props,ownedSkills:[name]}));
       assert.match(html,/일반 사냥 \(매핑\)/);
       assert.match(html,/정예 · 보스전/);
+      if (build.prediction) {
+        assert.match(html,/예측한 종결 젬 조합/);
+        assert.doesNotMatch(html,/원본 PoB/);
+      }
       assert.match(html,/직접 각인할 미세공 스킬 젬/);
       if (stage.optionalBasic) assert.ok(html.includes(stage.optionalBasic.active.nameKo));
       const result=generatePoe2BuildFile({...props,mode:level===1?'current':'staged',customAttrChoices:{},

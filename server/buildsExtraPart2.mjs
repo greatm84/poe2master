@@ -532,7 +532,8 @@ export const EXTRA_BUILDS_PART2 = [
     altAscendancyNote: '순수 번개 창 치명타는 [아마존], 출혈 청산·반지 3슬롯은 [리추얼리스트]를 추천합니다.',
     archetypeBadgeKo: '냉기 창 · 야수 동반자',
     tier: 'A+',
-    playstyleTags: ['빙하 창 관통 폭발', '길들인 야수 동반자', '서리의 송곳니 격분', '신뢰의 연대감 시너지'],
+    playstyleTags: ['빙하 창 관통 폭발', '길들인 야수 동반자', '서리의 송곳니 격분', '곰 혼백'],
+    priorityNotables: ['Nourishing Ally', 'Unspoken Bond'],
     ratings: { clear: 9, boss: 8, survival: 9, starterFriendly: 8 },
     buildTitleKo: '빙하 창 & 서리의 송곳니·야수 동반자 스피릿 워커',
     buildTitleEn: 'Glacial Lance & Tame Beast Spirit Walker',
@@ -544,16 +545,16 @@ export const EXTRA_BUILDS_PART2 = [
       '스피릿 워커 전직의 자연 신성 시너지와 [짐승 길들이기]로 야수 동반자를 대동하고, [서리의 송곳니]와 [빙하 창]으로 전장을 얼음 창으로 꿰뚫는 냉기 하이브리드 헌트리스 빌드입니다.',
     synergyPillars: [
       {
-        title: '1. 짐승 길들이기 + 신뢰의 연대감(야수 동반자 2마리)',
-        detail: '강력한 오라를 가진 희귀 야수를 길들여 동반자로 데리고 다니며 본체와 동반자 피해 증폭을 동시에 얻습니다.',
+        title: '1. 길들인 야수와 야생 보호자',
+        detail: '2차 전직의 곰 혼백은 반려수 제한에서 제외됩니다. 은빛날개와 곰을 함께 쓰는 데 신뢰의 연대감은 필요하지 않습니다.',
       },
       {
         title: '2. 서리의 송곳니 × 빙하 창 관통·분열 콤보',
         detail: '[서리의 송곳니]로 근접 동결과 격분/냉각을 쌓고, 투척 창 [빙하 창]으로 화면 끝까지 관통하는 얼음 파동을 날립니다.',
       },
       {
-        title: '3. 스피릿 워커 모리건·마하·캐사의 축복',
-        detail: '전직 노드로 야수/동반자와 본체 간의 방어력·생명력 공유 및 원소 피해 증폭을 얻어 안정성이 매우 높습니다.',
+        title: '3. 반려수 생명력과 저항',
+        detail: '자양분을 주는 동료로 최대 생명력을 높이고 말 없는 유대로 원소·카오스 저항을 보완합니다.',
       },
       {
         title: '4. 얼음의 전령 + 전투 격분 자동 순환',
@@ -572,7 +573,7 @@ export const EXTRA_BUILDS_PART2 = [
         { term: 'elemental damage', weight: 10 },
       ],
       avoidKeywords: ['bow', 'crossbow', 'mace', 'slam', 'spell damage', 'totem', 'chaos damage'],
-      keystoneTargets: ['Trusted Kinship'],
+      keystoneTargets: [],
     },
     // 자연의 질서 → 야생 보호자 → 모리건의 균형 → 우상 숭배
     ascendancyPreferredNodes: ['45228', '39887', '37769', '62743', '21519', '765', '5733', '56489'],
@@ -605,11 +606,13 @@ export const EXTRA_BUILDS_PART2 = [
       },
       {
         bracketId: 'act2',
-        questFocus: '1차 전직은 [반려수 생명력 및 범위] → [자연의 질서] 순으로 찍으세요. Lv.22에 7등급 [빙하 창]과 [짐승 길들이기]를 각인하고 2막 바스티리 외곽으로 돌아가 고유 야수 [토성파괴자]를 길들이세요. [야생 보호자]는 2차 전직에서 선택합니다. 정신력이 30이면 [짐승 길들이기]와 [얼음의 전령] 중 하나만 활성화하세요.',
+        questFocus: '1차 전직은 [반려수 생명력 및 범위] → [자연의 질서] 순서입니다. Lv.22에 7등급 [빙하 창]과 [짐승 길들이기]를 각인하세요. 은빛날개가 있으면 유지하세요. 고유 야수 대안은 2막 바스티리 외곽의 토성파괴자입니다. 정신력이 부족하면 얼음의 전령을 끄세요.',
         skillLinks: [
           { role: '주력 빙하 창 (7등급)', sourceType: 'skill_gem', activeGem: '빙하 창', supports: ['냉기 조율', '동결', '원소 병기 II'] },
           { role: '근접 동결 창', sourceType: 'skill_gem', activeGem: '서리의 송곳니', supports: ['빠른 공격 I', '얼음 쐐기 I', '원소 병기 II'] },
-          { role: '야수 동반자 (7등급)', sourceType: 'skill_gem', activeGem: '짐승 길들이기', supports: ['충성심', '지속시간 연장 I'] },
+          { role: '포획용 · 전투 전 준비', sourceType: 'skill_gem', activeGem: '짐승 길들이기', supports: [],
+            levelUpPolicy: 'optional_upgrade', levelUpBadgeKo: '포획 후 반려수 젬 관리',
+            levelUpNote: '포획 후 바뀐 반려수 젬의 레벨과 요구 능력치를 확인하세요. 원소의 군단은 포획한 반려수에 연결합니다.' },
         ],
         spiritSetup: [
           { gem: '얼음의 전령', cost: 30, note: '맵핑 동결 폭발 (정신력 30뿐일 때는 짐승 길들이기와 동시 유지 불가 — 장비 정신력 확보 전에는 택1)' },
@@ -619,7 +622,7 @@ export const EXTRA_BUILDS_PART2 = [
       },
       {
         bracketId: 'act3_4',
-        questFocus: '3막 정신력 60 확보로 [얼음의 전령] + [전투 격분](또는 야수 정신력 여유분) 운용! Lv.41(11등급) [원소 작렬]과 3등급 보조 [살을 에는 서리 I] 연결.',
+        questFocus: '2차 전직에서 야생 보호자를 선택하고 길들인 야수와 곰을 먼저 활성화하세요. 남는 정신력으로 얼음의 전령과 전투 격분을 켜세요. Lv.41(11등급)에 원소 작렬과 3등급 보조 살을 에는 서리 I을 연결하세요.',
         skillLinks: [
           { role: '주력 빙하 창', sourceType: 'skill_gem', activeGem: '빙하 창', supports: ['냉기 조율', '동결', '원소 병기 II'] },
           { role: '근접 냉기 창', sourceType: 'skill_gem', activeGem: '서리의 송곳니', supports: ['빠른 공격 I', '근접 전투 I', '얼음 쐐기 II'] },
@@ -646,7 +649,7 @@ export const EXTRA_BUILDS_PART2 = [
           { gem: '바람의 무희', cost: 30, note: '회피 버프' },
         ],
         rotation: '야수 동반자 탱킹 → 빙하 창 + 바람 독사의 광분으로 광역 제압',
-        gearAdvice: '원소 저항 75% 캡 + [신뢰의 연대감] 핵심노드 연계 시 동반자 2마리 운용 가능.',
+        gearAdvice: '본체 원소 저항을 맞춘 뒤 길들인 야수와 곰 혼백을 먼저 활성화하고 남는 정신력으로 전령을 켜세요.',
       },
       {
         bracketId: 'endgame',

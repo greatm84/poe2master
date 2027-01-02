@@ -7,14 +7,15 @@ import path from 'node:path';
 export async function loadPlayers(dir,version) {
   try {
     const saved=JSON.parse(await fs.readFile(path.join(dir,'player-exports.json'),'utf8'));
-    if (saved.version===version && saved.data?.schema===2 && Array.isArray(saved.data.records) && saved.at>Date.now()-86400000) return saved;
+    if (saved.version===version && saved.data?.schema===2 && Array.isArray(saved.data.records) && saved.at>Date.now()-7*86400000)
+      return {...saved,stale:saved.at<=Date.now()-86400000};
   } catch { /* First launch or incomplete cache. */ }
 }
 
-export async function refreshPlayers(state,dir,signal) {
+export async function refreshPlayers(state,dir,signal,force=false) {
   const version=state.meta.gameVersion;
   const old=await loadPlayers(dir,version);
-  if (old && old.at>Date.now()-6*3600000) return old;
+  if (!force && old?.data.collector===3 && old.at>Date.now()-6*3600000) return old;
   const data=await collectPlayers(state,old?.data,signal);
   signal.throwIfAborted();
   const result={version,at:Date.now(),data};
@@ -38,10 +39,10 @@ export function indexExports(html,season) {
     const skill=group.split('"')[0];
     for (const part of group.split('<div class="build-card-body">').slice(1)) {
       const card=part.split('build-card-page-slot')[0];
-      if (!card.includes('build-card-tag--version-current">'+season+' ')) continue;
+      if (card.match(/build-card-tag--version-current[^"]*">\s*(\d+\.\d+)(?=[\s<])/)?.[1]!==season) continue;
       const video=card.match(/href="https:\/\/www.youtube.com\/watch\?v=([\w-]{11})"/)?.[1];
-      if (!video) continue;
-      for (const [,id] of card.matchAll(/href="https:\/\/poe.ninja\/poe2\/pob\/([a-zA-Z0-9_-]{2,32})"/g)) {
+      for (const [,host,token] of card.matchAll(/href="https:\/\/(poe\.ninja\/poe2\/pob|pobb\.in)\/([a-zA-Z0-9_-]{2,32})"/g)) {
+        const id=host==='pobb.in'?'pobbin-'+token:token;
         if (!results.has(id)) results.set(id,{id,video,skill});
       }
     }
@@ -118,14 +119,19 @@ export async function collectPlayers(state,previous,signal,request=fetch) {
   const season=state.meta.gameVersion.split('.').slice(0,2).join('.');
   const classes=[...new Set(state.builds.map(b=>b.classId))];
   const old=previous?.records || [];
-  const seen=new Map(old.map(r=>[r.id,r]));
+  const preferred=new Map(old.map(r=>[r.fingerprint,r.id]));
+  const seen=new Map(old.flatMap(r=>[r.id,...(r.aliases || [])].map(id=>[id,r])));
   const records=new Map(), pages=[], rejected=new Set(previous?.rejected || []);
+  const blocked=new Set(),visited=new Set();
   let failures=0;
   const read=async url=>{
+    const host=new URL(url).host;
+    if (blocked.has(host)) return '';
     await pause(400,undefined,{signal});
     try { return await download(url,request,signal); }
     catch(e) {
-      if (signal.aborted || [403,429].includes(e.status)) throw e;
+      if (signal.aborted) throw e;
+      if ([403,429].includes(e.status)) blocked.add(host);
       failures++;
       return '';
     }
@@ -134,26 +140,47 @@ export async function collectPlayers(state,previous,signal,request=fetch) {
     const html=await read(directory+slug(id));
     const entries=indexExports(html,season);
     if (!entries.length) { failures++; continue; }
-    pages.push(entries);
+    // Interleave skill groups, including entries beyond the old first 25.
+    const groups=new Map();
+    for (const e of entries) {
+      if (!groups.has(e.skill)) groups.set(e.skill,[]);
+      groups.get(e.skill).push(e);
+    }
+    const queue=[];
+    while(groups.size) for(const [skill,list] of groups){
+      queue.push(list.shift());
+      if(!list.length) groups.delete(skill);
+    }
+    pages.push(queue);
   }
   if (!pages.length) throw Error('No current player exports');
   // Round-robin across classes so a busy class cannot consume the refresh budget.
-  let fetched=0;
-  for (let i=0;i<25;i++) for (const page of pages) {
+  let fetched=0,pending=0;
+  for (let i=0;i<Math.max(...pages.map(p=>p.length));i++) for (const page of pages) {
     const entry=page[i];
-    if (!entry || rejected.has(entry.id)) continue;
+    if (!entry || rejected.has(entry.id) || visited.has(entry.id)) continue;
+    visited.add(entry.id);
     let row=seen.get(entry.id);
     if ((!row || !row.hasGearLevels) && fetched<60) {
       fetched++;
-      const code=await read('https://poe.ninja/poe2/pob/raw/'+entry.id);
+      const code=await read(entry.id.startsWith('pobbin-')?'https://pobb.in/'+entry.id.slice(7)+'/raw':'https://poe.ninja/poe2/pob/raw/'+entry.id);
       if (code) {
         try { row=parseExport(code,entry,season) || row; } catch { /* Malformed or obsolete export. */ }
       } else if (!row) continue;
       if (!row) rejected.add(entry.id);
     }
-    if (row) records.set(row.fingerprint,row);
+    if (!row && !rejected.has(entry.id)) pending++;
+    if (row) {
+      const other=records.get(row.fingerprint);
+      const current={...row,...entry,aliases:[]};
+      if (!other) records.set(row.fingerprint,current);
+      else if (preferred.get(row.fingerprint)===entry.id) {
+        current.aliases.push(other.id,...other.aliases);
+        records.set(row.fingerprint,current);
+      } else other.aliases.push(entry.id);
+    }
   }
   if (!records.size) throw Error('No valid player loadouts');
-  if (failures) for (const r of old) if (!records.has(r.fingerprint)) records.set(r.fingerprint,r);
-  return {schema:2,records:[...records.values()],rejected:[...rejected].slice(-400),failures,pages:pages.length};
+  if (failures) for (const r of old) if (!records.has(r.fingerprint) && !visited.has(r.id)) records.set(r.fingerprint,r);
+  return {schema:2,collector:3,records:[...records.values()],rejected:[...rejected].slice(-400),failures,pending,pages:pages.length};
 }

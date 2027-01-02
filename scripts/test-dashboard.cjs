@@ -115,7 +115,7 @@ async function test(){
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'95');
       input.dispatchEvent(new Event('input',{bubbles:true}));
       await pause();
-      const report={classic:0,player:0,checks:0,missing:[],failures:[]};
+      const report={classic:0,player:0,prediction:0,checks:0,missing:[],failures:[]};
       const getSkill=name=>[...document.querySelectorAll('[data-skill]')].find(e=>e.dataset.skill===name);
       const first=()=>document.querySelector('.investment-order span')?.textContent?.split(' → ')[0].replace(/^\\d+\\. /,'');
       for(const tile of [...document.querySelectorAll('.class-tile')]){
@@ -130,7 +130,7 @@ async function test(){
           await pause();
           if(!document.querySelector('.engravable-gems-panel') || !document.body.textContent.includes('정예 · 보스전') ||
              JSON.parse(localStorage.getItem('poe2master_view_state_v1')).selectedBuildId!==id) throw Error(id+' render');
-          report[id.startsWith('player-')?'player':'classic']++;
+          report[id.startsWith('player-')?'player':id.startsWith('predict-')?'prediction':'classic']++;
           const name=first();
           if(!name || !getSkill(name)){report.missing.push([id,name]);continue;}
           getSkill(name).click();
@@ -146,6 +146,8 @@ async function test(){
     })()`);
     console.log('Desktop census',JSON.stringify(report));
     assert(report.classic>=30 && report.player>0 && report.checks>0);
+    assert.equal(report.prediction,10);
+    assert.deepEqual(report.missing,[]);
     assert.deepEqual(report.failures,[]);
     assert.deepEqual(errors,[]);
     return;

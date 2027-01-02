@@ -1847,8 +1847,8 @@ function rakeSpiritWalker() {
   const tame=walker.stages[1].skillLinks.find(l=>l.activeGem==='짐승 길들이기');
   const focus=[
     '창 찌르기로 시작해 Lv.6 갈퀴질을 각인하세요. 안개 속의 왕 보상 후 피의 전령을 켜고 Lv.14에 신속한 공격을 추가합니다.',
-    'Lv.22에 피의 사냥과 짐승 길들이기를 각인하세요. 1차 전직에서 자연의 질서를 찍은 뒤 바스티리 외곽의 토성파괴자를 포획하세요. 포획 전에는 갈퀴질과 피의 사냥만으로 진행합니다.',
-    '2차 전직에서 야생 보호자를 선택하세요. 곰과 포획한 야수의 동시 소환 조건을 확인하고 한 마리만 가능하면 상황에 맞춰 교체하세요.',
+    'Lv.22에 피의 사냥과 짐승 길들이기를 각인하세요. 은빛날개가 있으면 유지하세요. 1차 전직에서 자연의 질서를 찍은 뒤 바스티리 외곽의 토성파괴자도 포획할 수 있습니다.',
+    '2차 전직에서 야생 보호자를 선택하세요. 곰 혼백은 반려수 제한과 별개이므로 은빛날개와 함께 활성화하고 남는 정신력으로 피의 전령을 켜세요.',
     '3차 전직 모리건의 균형으로 주 무기 피해가 반려수 공격에 더해집니다. 창을 교체할 때 물리 피해와 반려수 피해를 함께 확인하세요.',
     '4차 우상 숭배를 찍으면 우상이 아닌 증강물마다 원소 저항이 감소합니다. 우상 교체 후 저항과 반려수 점유량을 다시 확인하세요.',
   ];
@@ -1861,6 +1861,7 @@ function rakeSpiritWalker() {
   ];
   return {
     ...bleed,id:'huntress-spiritwalker-rake',mainPathTemplateId:bleed.id,
+    priorityNotables:walker.priorityNotables,
     ascendancyId:walker.ascendancyId,ascStartId:walker.ascStartId,
     ascendancyNameKo:walker.ascendancyNameKo,ascendancyNameEn:walker.ascendancyNameEn,
     ascendancyPreferredNodes:walker.ascendancyPreferredNodes,ascendancyKeywords:walker.ascendancyKeywords,

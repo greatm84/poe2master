@@ -324,14 +324,14 @@ export function buildDynamicCombatCombo({
     if (nameKo==='피의 사냥') return {nameKo,phase:4,color,phaseLabel:'출혈 소모',actionNote:'혈액상실을 확인한 뒤 명중시켜 폭발'};
     if (nameKo==='짐승 길들이기') return {nameKo,phase:1,color,phaseLabel:'전투 전 준비',actionNote:'야수 포획 후 소환 · 전투 중 반복 사용 불필요'};
 
-    if (build.player && link?.triggeredBy && (ownedSet.has(link.triggeredBy) ||
+    if ((build.player || build.prediction) && link?.triggeredBy && (ownedSet.has(link.triggeredBy) ||
         stage.spiritSetup.some(g=>g.nameKo===link.triggeredBy))) {
       return {nameKo,phase:4,color,phaseLabel:'연결 발동',actionNote:link.triggeredBy+' 연결 시 자동 발동 · 조건 확인'};
     }
-    if (build.player && types.has('HasReservation') && !types.has('CreatesMinion')) {
+    if ((build.player || build.prediction) && types.has('HasReservation') && !types.has('CreatesMinion')) {
       return {nameKo,phase:1,color,phaseLabel:'상시 유지',actionNote:'정신력 여유 확인 후 한 번 활성화'};
     }
-    if (build.player && types.has('Travel') && link!==stage.skillLinks[0]) {
+    if ((build.player || build.prediction) && types.has('Travel') && link!==stage.skillLinks[0]) {
       return {nameKo,phase:3,color,phaseLabel:'위치 조정',actionNote:'위험 지역 이탈용으로 남겨 두세요'};
     }
 
@@ -470,7 +470,7 @@ export function buildDynamicCombatCombo({
       };
     }
 
-    if (build.player) {
+    if ((build.player || build.prediction)) {
       const primary=link===stage.skillLinks[0];
       const actionNote=types.has('Channel')?'안전할 때 집중 유지 · 위험 시 중단':
         types.has('Cooldown')?'사용 가능할 때 시전 후 재사용 대기':
@@ -695,7 +695,7 @@ export function buildDynamicCombatCombo({
     const mapP2 = phase2.filter((c) => shouldIncludeInMapping(c) && c.nameKo !== '피뢰침').slice(0, 2);
     const mapP3 = phase3.filter(shouldIncludeInMapping);
     const mapP4 = phase4.filter((c) => shouldIncludeInMapping(c) && (
-      (build.player && c.nameKo===stage.skillLinks[0]?.active.nameKo) ||
+      ((build.player || build.prediction) && c.nameKo===stage.skillLinks[0]?.active.nameKo) ||
       AOE_DETONATOR_NAMES.has(c.nameKo) || ascByName.get(c.nameKo)?.useInMapping));
 
     const mapPool = [...mapP1, ...mapP2, ...mapP3, ...mapP4];
@@ -712,7 +712,7 @@ export function buildDynamicCombatCombo({
     const bossOrder=[...phase1,...phase2,...phase3,...phase4];
     bossSteps = [...bossOrder.filter(opener), ...bossOrder.filter(c=>!opener(c))].map((c) => ({
       skillNameKo: c.nameKo,
-      actionNote: build.player && ['주력 딜링','보조 공격'].includes(c.phaseLabel)
+      actionNote: (build.player || build.prediction) && ['주력 딜링','보조 공격'].includes(c.phaseLabel)
         ? (getEngineTypes(c.nameKo).has('Cooldown')?'재사용 대기 종료 후 빈틈에 사용':
           getEngineTypes(c.nameKo).has('Channel')?'보스 공격 직후 집중 · 다음 예고에 중단':'보스 공격을 피한 뒤 집중 공격 · 다음 예고에 이동')
         : c.actionNote,
@@ -735,7 +735,7 @@ export function buildDynamicCombatCombo({
     bossSteps = [...mappingSteps];
   }
 
-  if (build.player) {
+  if ((build.player || build.prediction)) {
     const toggles=classified.filter(c=>c.phaseLabel==='상시 유지');
     if (toggles.length) {
       synergyTips.push('전투 전 한 번 활성화 · '+toggles.map(c=>c.nameKo).join(', ')+' (정신력이 부족하면 보유 체크에서 제외)');

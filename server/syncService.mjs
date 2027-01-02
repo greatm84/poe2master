@@ -17,6 +17,7 @@ import {
   extractNodeChoiceOptions,
   isAscendancyPathConnected,
   isWarbandPlaceholderNode,
+  prioritizeCachedNotables,
   rerouteAscendancyFromCache,
   routeBuildTree,
 } from './treePathRouter.mjs';
@@ -1227,6 +1228,11 @@ function buildWeaponThrowGuide(elementKo, followUpNodeKo) {
 }
 
 const ASCENDANCY_SKILL_GUIDES_KO = {
+  '야생 보호자': {
+    candidateSupports: ['원소의 군단', '빠른 공격 I', '마지막 헐떡임', '소환수 숙련', '기습 공격'],
+    supportNoteKo: '원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요.',
+    keybindGuideKo: '스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.',
+  },
   '폭풍이 치는 바다의 도관': {
     candidateSupports: [
       '번개 조율',
@@ -1981,6 +1987,10 @@ export async function rebuildBuildsFromCache() {
       tp={...template,ascStartId:def.ascStartId,ascendancyId:def.ascendancyId,ascNodeChoices:{},orderedAscNodes:[]};
     }
     if (!tp) continue;
+    if (def.priorityNotables) {
+      tp = prioritizeCachedNotables(treeData,tp,def);
+      existingTreePathsByBuildId[def.id] = tp;
+    }
     if (!existingTreePathsByBuildId[def.id] || !isAscendancyPathConnected(treeData, tp)) {
       const rerouted = rerouteAscendancyFromCache(treeData, def, gemsData);
       existingTreePathsByBuildId[def.id] = {

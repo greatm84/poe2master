@@ -74,7 +74,7 @@ export const EquipmentGuidePanel: React.FC<EquipmentGuidePanelProps> = ({
 
             <div className="poe-card" style={{ padding: '8px 10px' }}>
               <div style={{ fontSize: 11.5, fontWeight: 700, color: '#94a3b8', marginBottom: 4 }}>
-                {build.player ? eq.available ? '미보유 시 대체 · '+eq.alternative : '현재 장비 우선 옵션' : '희귀(레어) 장비 최우선 옵션'}
+                {(build.player || build.prediction) ? eq.available ? '미보유 시 대체 · '+eq.alternative : '현재 장비 우선 옵션' : '희귀(레어) 장비 최우선 옵션'}
               </div>
               <ol style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: '#e2e8f0', lineHeight: 1.55 }}>
                 {eq.priorityMods.map((m, mIdx) => (
@@ -91,7 +91,7 @@ export const EquipmentGuidePanel: React.FC<EquipmentGuidePanelProps> = ({
               <div style={{ display: 'grid', gap: 6 }}>
                 {eq.uniqueDetails.map((u, uIdx) => (
                   <div key={uIdx} className="unique-box" style={{opacity:u.requiredLevel && u.requiredLevel>level ? 0.65:1}}>
-                    {build.player && <small>{eq.available?'레벨 충족 · 능력치와 장착 조건 확인':!u.requiredLevel?'요구 레벨 미확인 · 대체 장비 유지':level>=u.requiredLevel?'현재 무기 조합과 맞지 않아 대체 장비 유지':'교체까지 '+(u.requiredLevel-level)+'레벨 · '+eq.alternative+' 사용'}</small>}
+                    {(build.player || build.prediction) && <small>{eq.available?'레벨 충족 · 능력치와 장착 조건 확인':!u.requiredLevel?'요구 레벨 미확인 · 대체 장비 유지':level>=u.requiredLevel?'현재 무기 조합과 맞지 않아 대체 장비 유지':'교체까지 '+(u.requiredLevel-level)+'레벨 · '+eq.alternative+' 사용'}</small>}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                       <strong style={{ color: '#f97316', fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                         <Sparkles size={12} />

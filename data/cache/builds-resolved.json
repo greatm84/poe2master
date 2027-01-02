@@ -82269,7 +82269,11 @@
       "빙하 창 관통 폭발",
       "길들인 야수 동반자",
       "서리의 송곳니 격분",
-      "신뢰의 연대감 시너지"
+      "곰 혼백"
+    ],
+    "priorityNotables": [
+      "Nourishing Ally",
+      "Unspoken Bond"
     ],
     "ratings": {
       "clear": 9,
@@ -82290,16 +82294,16 @@
     "summaryKo": "스피릿 워커 전직의 자연 신성 시너지와 [짐승 길들이기]로 야수 동반자를 대동하고, [서리의 송곳니]와 [빙하 창]으로 전장을 얼음 창으로 꿰뚫는 냉기 하이브리드 헌트리스 빌드입니다.",
     "synergyPillars": [
       {
-        "title": "1. 짐승 길들이기 + 신뢰의 연대감(야수 동반자 2마리)",
-        "detail": "강력한 오라를 가진 희귀 야수를 길들여 동반자로 데리고 다니며 본체와 동반자 피해 증폭을 동시에 얻습니다."
+        "title": "1. 길들인 야수와 야생 보호자",
+        "detail": "2차 전직의 곰 혼백은 반려수 제한에서 제외됩니다. 은빛날개와 곰을 함께 쓰는 데 신뢰의 연대감은 필요하지 않습니다."
       },
       {
         "title": "2. 서리의 송곳니 × 빙하 창 관통·분열 콤보",
         "detail": "[서리의 송곳니]로 근접 동결과 격분/냉각을 쌓고, 투척 창 [빙하 창]으로 화면 끝까지 관통하는 얼음 파동을 날립니다."
       },
       {
-        "title": "3. 스피릿 워커 모리건·마하·캐사의 축복",
-        "detail": "전직 노드로 야수/동반자와 본체 간의 방어력·생명력 공유 및 원소 피해 증폭을 얻어 안정성이 매우 높습니다."
+        "title": "3. 반려수 생명력과 저항",
+        "detail": "자양분을 주는 동료로 최대 생명력을 높이고 말 없는 유대로 원소·카오스 저항을 보완합니다."
       },
       {
         "title": "4. 얼음의 전령 + 전투 격분 자동 순환",
@@ -82350,9 +82354,7 @@
         "totem",
         "chaos damage"
       ],
-      "keystoneTargets": [
-        "Trusted Kinship"
-      ]
+      "keystoneTargets": []
     },
     "ascendancyPreferredNodes": [
       "45228",
@@ -82736,12 +82738,25 @@
             "cooldown": null,
             "cost": null,
             "descriptionKo": "곰 혼백 반려수를 불러냅니다. 곰 혼백은 적들에게 달려들어 힘줄을 절단하고 강타로 생명력을 흡수하며, 주기적으로 포효하여 적을 위협합니다. 곰 혼백을 불러내도 반려수 제한까지 남은 수는 줄어들지 않습니다.",
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -82754,29 +82769,16 @@
                 "supportText": "Supports Attacks, causing them to Attack faster.",
                 "addsSpiritCost": false,
                 "matched": true
-              },
-              {
-                "query": "포악함 I",
-                "id": "Metadata/Items/Gems/SupportGemBrutality",
-                "nameEn": "Brutality I",
-                "nameKo": "포악함 I",
-                "color": "r",
-                "craftingLevel": 1,
-                "reqCharLevel": 1,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
-                "addsSpiritCost": false,
-                "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
-            "STR": 12,
-            "DEX": 35,
-            "INT": 22
+            "STR": 17,
+            "DEX": 40,
+            "INT": 27
           },
           "required": {
             "STR": 5,
@@ -82789,7 +82791,7 @@
       },
       {
         "bracketId": "act2",
-        "questFocus": "1차 전직은 [반려수 생명력 및 범위] → [자연의 질서] 순으로 찍으세요. Lv.22에 7등급 [빙하 창]과 [짐승 길들이기]를 각인하고 2막 바스티리 외곽으로 돌아가 고유 야수 [토성파괴자]를 길들이세요. [야생 보호자]는 2차 전직에서 선택합니다. 정신력이 30이면 [짐승 길들이기]와 [얼음의 전령] 중 하나만 활성화하세요.",
+        "questFocus": "1차 전직은 [반려수 생명력 및 범위] → [자연의 질서] 순서입니다. Lv.22에 7등급 [빙하 창]과 [짐승 길들이기]를 각인하세요. 은빛날개가 있으면 유지하세요. 고유 야수 대안은 2막 바스티리 외곽의 토성파괴자입니다. 정신력이 부족하면 얼음의 전령을 끄세요.",
         "skillLinks": [
           {
             "role": "주력 빙하 창 (7등급)",
@@ -82950,12 +82952,12 @@
             ]
           },
           {
-            "role": "야수 동반자 (7등급)",
+            "role": "포획용 · 전투 전 준비",
             "sourceType": "skill_gem",
             "grantSourceKo": null,
             "levelUpPolicy": "optional_upgrade",
-            "levelUpBadgeKo": "여유 시 레벨업",
-            "levelUpNote": "보조 딜·초반 과도기 스킬입니다. 주력 스킬을 먼저 최신 등급으로 올린 뒤, 남는 상위 미가공 스킬 젬이 있을 때만 올려주세요. (다음 구간에서 교체됨)",
+            "levelUpBadgeKo": "포획 후 반려수 젬 관리",
+            "levelUpNote": "포획 후 바뀐 반려수 젬의 레벨과 요구 능력치를 확인하세요. 원소의 군단은 포획한 반려수에 연결합니다.",
             "active": {
               "query": "짐승 길들이기",
               "id": "Metadata/Items/Gem/SkillGemTameBeast",
@@ -82982,34 +82984,7 @@
               ],
               "matched": true
             },
-            "supports": [
-              {
-                "query": "충성심",
-                "id": "Metadata/Items/Gem/SupportGemLoyalty",
-                "nameEn": "Loyalty",
-                "nameKo": "충성심",
-                "color": "b",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "Supports Skills that create damageable Companions. Minions created by Supported Skills take a portion of Hit damage you would otherwise have taken, but have lowered maximum Life.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "지속시간 연장 I",
-                "id": "Metadata/Items/Gems/SupportGemPersistence",
-                "nameEn": "Prolonged Duration I",
-                "nameKo": "지속시간 연장 I",
-                "color": "r",
-                "craftingLevel": 1,
-                "reqCharLevel": 1,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, with a duration, making that duration longer.",
-                "addsSpiritCost": false,
-                "matched": true
-              }
-            ]
+            "supports": []
           }
         ],
         "spiritSetup": [
@@ -83125,12 +83100,25 @@
             "cooldown": null,
             "cost": null,
             "descriptionKo": "곰 혼백 반려수를 불러냅니다. 곰 혼백은 적들에게 달려들어 힘줄을 절단하고 강타로 생명력을 흡수하며, 주기적으로 포효하여 적을 위협합니다. 곰 혼백을 불러내도 반려수 제한까지 남은 수는 줄어들지 않습니다.",
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -83143,34 +83131,21 @@
                 "supportText": "Supports Attacks, causing them to Attack faster.",
                 "addsSpiritCost": false,
                 "matched": true
-              },
-              {
-                "query": "기습 공격",
-                "id": "Metadata/Items/Gems/SupportGemBlind",
-                "nameEn": "Surprise Attack",
-                "nameKo": "기습 공격",
-                "color": "g",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
-                "addsSpiritCost": false,
-                "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
-            "STR": 27,
-            "DEX": 70,
+            "STR": 17,
+            "DEX": 95,
             "INT": 27
           },
           "required": {
-            "STR": 15,
+            "STR": 10,
             "DEX": 5,
-            "INT": 20
+            "INT": 15
           },
           "ok": true,
           "passivePoints": 35
@@ -83178,7 +83153,7 @@
       },
       {
         "bracketId": "act3_4",
-        "questFocus": "3막 정신력 60 확보로 [얼음의 전령] + [전투 격분](또는 야수 정신력 여유분) 운용! Lv.41(11등급) [원소 작렬]과 3등급 보조 [살을 에는 서리 I] 연결.",
+        "questFocus": "2차 전직에서 야생 보호자를 선택하고 길들인 야수와 곰을 먼저 활성화하세요. 남는 정신력으로 얼음의 전령과 전투 격분을 켜세요. Lv.41(11등급)에 원소 작렬과 3등급 보조 살을 에는 서리 I을 연결하세요.",
         "skillLinks": [
           {
             "role": "주력 빙하 창",
@@ -83582,12 +83557,25 @@
             "cooldown": null,
             "cost": null,
             "descriptionKo": "곰 혼백 반려수를 불러냅니다. 곰 혼백은 적들에게 달려들어 힘줄을 절단하고 강타로 생명력을 흡수하며, 주기적으로 포효하여 적을 위협합니다. 곰 혼백을 불러내도 반려수 제한까지 남은 수는 줄어들지 않습니다.",
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -83602,40 +83590,27 @@
                 "matched": true
               },
               {
-                "query": "기습 공격",
-                "id": "Metadata/Items/Gems/SupportGemBlind",
-                "nameEn": "Surprise Attack",
-                "nameKo": "기습 공격",
-                "color": "g",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
+                "query": "마지막 헐떡임",
+                "id": "Metadata/Items/Gem/SupportGemLastGasp",
+                "nameEn": "Last Gasp",
+                "nameKo": "마지막 헐떡임",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
                 "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "포악함 II",
-                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                "nameEn": "Brutality II",
-                "nameKo": "포악함 II",
-                "color": "r",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "supportText": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, dying after a short delay.",
                 "addsSpiritCost": false,
                 "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
             "STR": 27,
-            "DEX": 110,
-            "INT": 32
+            "DEX": 140,
+            "INT": 37
           },
           "required": {
             "STR": 10,
@@ -84084,7 +84059,7 @@
           }
         ],
         "rotation": "야수 동반자 탱킹 → 빙하 창 + 바람 독사의 광분으로 광역 제압",
-        "gearAdvice": "원소 저항 75% 캡 + [신뢰의 연대감] 핵심노드 연계 시 동반자 2마리 운용 가능.",
+        "gearAdvice": "본체 원소 저항을 맞춘 뒤 길들인 야수와 곰 혼백을 먼저 활성화하고 남는 정신력으로 전령을 켜세요.",
         "bracket": {
           "id": "act5_6",
           "label": "Lv. 51–68",
@@ -84147,12 +84122,25 @@
             "cooldown": null,
             "cost": null,
             "descriptionKo": "곰 혼백 반려수를 불러냅니다. 곰 혼백은 적들에게 달려들어 힘줄을 절단하고 강타로 생명력을 흡수하며, 주기적으로 포효하여 적을 위협합니다. 곰 혼백을 불러내도 반려수 제한까지 남은 수는 줄어들지 않습니다.",
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -84163,6 +84151,19 @@
                 "reqCharLevel": 1,
                 "isCraftable": true,
                 "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "마지막 헐떡임",
+                "id": "Metadata/Items/Gem/SupportGemLastGasp",
+                "nameEn": "Last Gasp",
+                "nameKo": "마지막 헐떡임",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, dying after a short delay.",
                 "addsSpiritCost": false,
                 "matched": true
               },
@@ -84178,42 +84179,16 @@
                 "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
                 "addsSpiritCost": false,
                 "matched": true
-              },
-              {
-                "query": "육중한 소환수",
-                "id": "Metadata/Items/Gem/SupportGemEnormity",
-                "nameEn": "Hulking Minions",
-                "nameKo": "육중한 소환수",
-                "color": "b",
-                "craftingLevel": 4,
-                "reqCharLevel": 51,
-                "isCraftable": true,
-                "supportText": "Supports Skills which summon Reviving Minions. Supported Minions are larger, have more Life, and deal more damage, but cost significantly more Spirit.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "포악함 II",
-                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                "nameEn": "Brutality II",
-                "nameKo": "포악함 II",
-                "color": "r",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
-                "addsSpiritCost": false,
-                "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
             "STR": 27,
-            "DEX": 150,
-            "INT": 37
+            "DEX": 170,
+            "INT": 42
           },
           "required": {
             "STR": 10,
@@ -84751,12 +84726,25 @@
             "cooldown": null,
             "cost": null,
             "descriptionKo": "곰 혼백 반려수를 불러냅니다. 곰 혼백은 적들에게 달려들어 힘줄을 절단하고 강타로 생명력을 흡수하며, 주기적으로 포효하여 적을 위협합니다. 곰 혼백을 불러내도 반려수 제한까지 남은 수는 줄어들지 않습니다.",
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -84771,28 +84759,15 @@
                 "matched": true
               },
               {
-                "query": "기습 공격",
-                "id": "Metadata/Items/Gems/SupportGemBlind",
-                "nameEn": "Surprise Attack",
-                "nameKo": "기습 공격",
-                "color": "g",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "육중한 소환수",
-                "id": "Metadata/Items/Gem/SupportGemEnormity",
-                "nameEn": "Hulking Minions",
-                "nameKo": "육중한 소환수",
+                "query": "마지막 헐떡임",
+                "id": "Metadata/Items/Gem/SupportGemLastGasp",
+                "nameEn": "Last Gasp",
+                "nameKo": "마지막 헐떡임",
                 "color": "b",
-                "craftingLevel": 4,
-                "reqCharLevel": 51,
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
                 "isCraftable": true,
-                "supportText": "Supports Skills which summon Reviving Minions. Supported Minions are larger, have more Life, and deal more damage, but cost significantly more Spirit.",
+                "supportText": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, dying after a short delay.",
                 "addsSpiritCost": false,
                 "matched": true
               },
@@ -84810,27 +84785,27 @@
                 "matched": true
               },
               {
-                "query": "포악함 II",
-                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                "nameEn": "Brutality II",
-                "nameKo": "포악함 II",
-                "color": "r",
+                "query": "기습 공격",
+                "id": "Metadata/Items/Gems/SupportGemBlind",
+                "nameEn": "Surprise Attack",
+                "nameKo": "기습 공격",
+                "color": "g",
                 "craftingLevel": 2,
                 "reqCharLevel": 16,
                 "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
                 "addsSpiritCost": false,
                 "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
             "STR": 27,
-            "DEX": 155,
-            "INT": 65
+            "DEX": 205,
+            "INT": 62
           },
           "required": {
             "STR": 15,
@@ -85276,6 +85251,27 @@
         "11826",
         "35987",
         "29582",
+        "16489",
+        "48568",
+        "26786",
+        "42250",
+        "16484",
+        "18923",
+        "8789",
+        "63182",
+        "29930",
+        "37266",
+        "61312",
+        "21280",
+        "28050",
+        "63888",
+        "35901",
+        "27500",
+        "11825",
+        "54984",
+        "34702",
+        "63246",
+        "33585",
         "19104",
         "43923",
         "28992",
@@ -85286,7 +85282,6 @@
         "4844",
         "58013",
         "50795",
-        "16489",
         "28556",
         "59881",
         "44605",
@@ -85331,7 +85326,6 @@
         "48773",
         "27705",
         "2582",
-        "41861",
         "56847",
         "28835",
         "28044",
@@ -85361,26 +85355,7 @@
         "52415",
         "32655",
         "33366",
-        "10944",
-        "55193",
-        "37695",
-        "11813",
-        "30456",
-        "57945",
-        "7412",
-        "52803",
-        "45709",
-        "38296",
-        "64990",
-        "18897",
-        "53185",
-        "6792",
-        "33245",
-        "9151",
-        "42302",
-        "45331",
-        "23221",
-        "6530"
+        "10944"
       ],
       "orderedAscNodes": [
         "45228",
@@ -85427,9 +85402,35 @@
           ]
         },
         {
+          "id": "37266",
+          "order": 20,
+          "recommendedLevel": 17,
+          "name": "자양분을 주는 동료",
+          "nameEn": "Nourishing Ally",
+          "type": "notable",
+          "stats": [
+            "반려수의 최대 생명력 20% 증가",
+            "반려수가 접근해 있는 동안 생명력 회복 속도 20% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "33585",
+          "order": 31,
+          "recommendedLevel": 26,
+          "name": "말 없는 유대",
+          "nameEn": "Unspoken Bond",
+          "type": "notable",
+          "stats": [
+            "반려수의 카오스 저항 +30%",
+            "반려수의 모든 원소 저항 +30%"
+          ],
+          "koSummaries": []
+        },
+        {
           "id": "19104",
-          "order": 11,
-          "recommendedLevel": 10,
+          "order": 32,
+          "recommendedLevel": 27,
           "name": "반사 작용",
           "nameEn": "Reflex Action",
           "type": "notable",
@@ -85443,8 +85444,8 @@
         },
         {
           "id": "28992",
-          "order": 13,
-          "recommendedLevel": 12,
+          "order": 34,
+          "recommendedLevel": 29,
           "name": "원초적 본능",
           "nameEn": "Primal Instinct",
           "type": "notable",
@@ -85459,8 +85460,8 @@
         },
         {
           "id": "42781",
-          "order": 15,
-          "recommendedLevel": 13,
+          "order": 36,
+          "recommendedLevel": 31,
           "name": "추적과 도약",
           "nameEn": "Stalk and Leap",
           "type": "notable",
@@ -85475,8 +85476,8 @@
         },
         {
           "id": "20831",
-          "order": 17,
-          "recommendedLevel": 15,
+          "order": 38,
+          "recommendedLevel": 32,
           "name": "고양이 같은 날렵함",
           "nameEn": "Catlike Agility",
           "type": "notable",
@@ -85492,8 +85493,8 @@
         },
         {
           "id": "50795",
-          "order": 20,
-          "recommendedLevel": 17,
+          "order": 41,
+          "recommendedLevel": 35,
           "name": "신중한 조준",
           "nameEn": "Careful Aim",
           "type": "notable",
@@ -85507,8 +85508,8 @@
         },
         {
           "id": "44605",
-          "order": 24,
-          "recommendedLevel": 21,
+          "order": 44,
+          "recommendedLevel": 37,
           "name": "무정",
           "nameEn": "Remorseless",
           "type": "notable",
@@ -85523,8 +85524,8 @@
         },
         {
           "id": "44836",
-          "order": 26,
-          "recommendedLevel": 22,
+          "order": 46,
+          "recommendedLevel": 39,
           "name": "고통 무감",
           "nameEn": "Feel no Pain",
           "type": "notable",
@@ -85538,8 +85539,8 @@
         },
         {
           "id": "56910",
-          "order": 28,
-          "recommendedLevel": 24,
+          "order": 48,
+          "recommendedLevel": 40,
           "name": "전투 단련",
           "nameEn": "Battle-hardened",
           "type": "notable",
@@ -85554,8 +85555,8 @@
         },
         {
           "id": "41210",
-          "order": 31,
-          "recommendedLevel": 26,
+          "order": 51,
+          "recommendedLevel": 43,
           "name": "튕겨 쏘기",
           "nameEn": "Ricochet",
           "type": "notable",
@@ -85569,8 +85570,8 @@
         },
         {
           "id": "48198",
-          "order": 37,
-          "recommendedLevel": 31,
+          "order": 57,
+          "recommendedLevel": 48,
           "name": "안개 같은 걸음",
           "nameEn": "Step Like Mist",
           "type": "notable",
@@ -85585,8 +85586,8 @@
         },
         {
           "id": "32683",
-          "order": 39,
-          "recommendedLevel": 33,
+          "order": 59,
+          "recommendedLevel": 49,
           "name": "산의 정수",
           "nameEn": "Essence of the Mountain",
           "type": "notable",
@@ -85598,8 +85599,8 @@
         },
         {
           "id": "62984",
-          "order": 41,
-          "recommendedLevel": 35,
+          "order": 61,
+          "recommendedLevel": 51,
           "name": "열린 사고의 마음가짐",
           "nameEn": "Mindful Awareness",
           "type": "notable",
@@ -85614,8 +85615,8 @@
         },
         {
           "id": "56493",
-          "order": 46,
-          "recommendedLevel": 39,
+          "order": 66,
+          "recommendedLevel": 55,
           "name": "날렵한 후속타",
           "nameEn": "Agile Succession",
           "type": "notable",
@@ -85630,8 +85631,8 @@
         },
         {
           "id": "38329",
-          "order": 53,
-          "recommendedLevel": 44,
+          "order": 73,
+          "recommendedLevel": 61,
           "name": "살을 에는 서리",
           "nameEn": "Biting Frost",
           "type": "notable",
@@ -85645,8 +85646,8 @@
         },
         {
           "id": "44974",
-          "order": 56,
-          "recommendedLevel": 47,
+          "order": 76,
+          "recommendedLevel": 63,
           "name": "우박",
           "nameEn": "Hail",
           "type": "notable",
@@ -85657,8 +85658,8 @@
         },
         {
           "id": "4709",
-          "order": 59,
-          "recommendedLevel": 49,
+          "order": 79,
+          "recommendedLevel": 66,
           "name": "근시",
           "nameEn": "Near Sighted",
           "type": "notable",
@@ -85669,21 +85670,9 @@
           "koSummaries": []
         },
         {
-          "id": "41861",
-          "order": 66,
-          "recommendedLevel": 55,
-          "name": "신뢰의 연대감",
-          "nameEn": "Trusted Kinship",
-          "type": "keystone",
-          "stats": [
-            "서로 다른 유형의 반려수 둘 보유 가능 반려수 스킬의 점유 효율 30% 증폭 비-반려수 스킬의 점유 효율 20% 감폭"
-          ],
-          "koSummaries": []
-        },
-        {
           "id": "28044",
-          "order": 69,
-          "recommendedLevel": 58,
+          "order": 88,
+          "recommendedLevel": 73,
           "name": "다가오는 대재난",
           "nameEn": "Coming Calamity",
           "type": "notable",
@@ -85700,8 +85689,8 @@
         },
         {
           "id": "16142",
-          "order": 72,
-          "recommendedLevel": 60,
+          "order": 91,
+          "recommendedLevel": 76,
           "name": "결빙",
           "nameEn": "Deep Freeze",
           "type": "notable",
@@ -85713,8 +85702,8 @@
         },
         {
           "id": "53265",
-          "order": 75,
-          "recommendedLevel": 62,
+          "order": 94,
+          "recommendedLevel": 78,
           "name": "자연의 이빨",
           "nameEn": "Nature's Bite",
           "type": "notable",
@@ -85726,8 +85715,8 @@
         },
         {
           "id": "1448",
-          "order": 79,
-          "recommendedLevel": 66,
+          "order": 98,
+          "recommendedLevel": 81,
           "name": "고양이의 유대",
           "nameEn": "Bond of the Cat",
           "type": "notable",
@@ -85741,8 +85730,8 @@
         },
         {
           "id": "52568",
-          "order": 85,
-          "recommendedLevel": 71,
+          "order": 104,
+          "recommendedLevel": 86,
           "name": "올빼미의 유대",
           "nameEn": "Bond of the Owl",
           "type": "notable",
@@ -85755,8 +85744,8 @@
         },
         {
           "id": "17854",
-          "order": 87,
-          "recommendedLevel": 72,
+          "order": 106,
+          "recommendedLevel": 88,
           "name": "탈출 속도",
           "nameEn": "Escape Velocity",
           "type": "notable",
@@ -85771,8 +85760,8 @@
         },
         {
           "id": "65265",
-          "order": 90,
-          "recommendedLevel": 75,
+          "order": 109,
+          "recommendedLevel": 90,
           "name": "재빠른 훼방",
           "nameEn": "Swift Interruption",
           "type": "notable",
@@ -85787,107 +85776,14 @@
         },
         {
           "id": "32655",
-          "order": 94,
-          "recommendedLevel": 78,
+          "order": 113,
+          "recommendedLevel": 94,
           "name": "사냥하는 반려수",
           "nameEn": "Hunting Companion",
           "type": "notable",
           "stats": [
             "마무리 타격 한계치 20% 증가",
             "반려수가 접근해 있는 동안 야수에 대해 마무리 타격"
-          ],
-          "koSummaries": []
-        },
-        {
-          "id": "55193",
-          "order": 97,
-          "recommendedLevel": 81,
-          "name": "기만의 가면",
-          "nameEn": "Subterfuge Mask",
-          "type": "notable",
-          "stats": [
-            "장착한 투구의 아이템 에너지 보호막 1당 회피 +1"
-          ],
-          "koSummaries": []
-        },
-        {
-          "id": "30456",
-          "order": 100,
-          "recommendedLevel": 83,
-          "name": "경계 태세",
-          "nameEn": "High Alert",
-          "type": "notable",
-          "stats": [
-            "생명력이 최대일 때 기절 한계치 25% 증가",
-            "생명력이 최대일 때 일반 회피 50% 증가"
-          ],
-          "koSummaries": [
-            "회피 +50%"
-          ]
-        },
-        {
-          "id": "52803",
-          "order": 103,
-          "recommendedLevel": 85,
-          "name": "정정한 여행자",
-          "nameEn": "Hale Traveller",
-          "type": "notable",
-          "stats": [
-            "지난 8초 이내 생명력 플라스크를 사용한 경우 회피 20% 증가",
-            "생명력 플라스크가 1초마다 충전 0.25 획득",
-            "생명력 플라스크 충전량 25% 증가"
-          ],
-          "koSummaries": [
-            "회피 +20%"
-          ]
-        },
-        {
-          "id": "38296",
-          "order": 105,
-          "recommendedLevel": 87,
-          "name": "[Jewel|주얼] 홈",
-          "nameEn": "[Jewel] Socket",
-          "type": "jewel",
-          "stats": [],
-          "koSummaries": []
-        },
-        {
-          "id": "53185",
-          "order": 108,
-          "recommendedLevel": 90,
-          "name": "겨울 올빼미",
-          "nameEn": "The Winter Owl",
-          "type": "notable",
-          "stats": [
-            "지능 10당 회피 3% 증가",
-            "지능과 동일한 정확도 획득",
-            "지능 +10"
-          ],
-          "koSummaries": [
-            "회피 +3%"
-          ]
-        },
-        {
-          "id": "42302",
-          "order": 112,
-          "recommendedLevel": 93,
-          "name": "분할 사격",
-          "nameEn": "Split Shot",
-          "type": "notable",
-          "stats": [
-            "투사체가 갈라질 때 75%의 확률로 투사체 1개 추가 생성"
-          ],
-          "koSummaries": []
-        },
-        {
-          "id": "23221",
-          "order": 114,
-          "recommendedLevel": 94,
-          "name": "기교 사격",
-          "nameEn": "Trick Shot",
-          "type": "notable",
-          "stats": [
-            "투사체가 15%의 확률로 지형으로 인해 1회 추가 연쇄"
           ],
           "koSummaries": []
         }
@@ -85966,30 +85862,43 @@
         "2408": "INT",
         "2582": "DEX",
         "10909": "STR",
+        "11825": "DEX",
         "12253": "DEX",
         "12890": "DEX",
-        "13411": "DEX",
+        "13411": "INT",
         "14262": "DEX",
-        "14658": "DEX",
+        "14658": "INT",
         "15507": "INT",
-        "15671": "DEX",
+        "15671": "INT",
         "16460": "DEX",
-        "16489": "STR",
+        "16484": "DEX",
+        "16489": "INT",
+        "18923": "DEX",
+        "21280": "DEX",
         "24825": "DEX",
         "26432": "DEX",
         "26598": "DEX",
+        "26786": "DEX",
+        "27500": "DEX",
         "27705": "DEX",
-        "28556": "INT",
+        "28050": "DEX",
+        "28556": "DEX",
         "29479": "DEX",
         "32701": "DEX",
         "34136": "DEX",
         "35696": "DEX",
+        "35901": "DEX",
         "41017": "DEX",
         "42118": "DEX",
+        "42250": "DEX",
         "48401": "INT",
+        "48568": "STR",
         "48773": "DEX",
         "50469": "DEX",
-        "59881": "DEX"
+        "54984": "DEX",
+        "59881": "DEX",
+        "61312": "DEX",
+        "63888": "DEX"
       },
       "attributeNodes": [
         {
@@ -86018,146 +85927,224 @@
         },
         {
           "id": "16489",
-          "order": 21,
-          "recommendedLevel": 18,
-          "attr": "STR"
-        },
-        {
-          "id": "28556",
-          "order": 22,
-          "recommendedLevel": 19,
+          "order": 11,
+          "recommendedLevel": 10,
           "attr": "INT"
         },
         {
-          "id": "59881",
+          "id": "48568",
+          "order": 12,
+          "recommendedLevel": 11,
+          "attr": "STR"
+        },
+        {
+          "id": "26786",
+          "order": 13,
+          "recommendedLevel": 12,
+          "attr": "DEX"
+        },
+        {
+          "id": "42250",
+          "order": 14,
+          "recommendedLevel": 12,
+          "attr": "DEX"
+        },
+        {
+          "id": "16484",
+          "order": 15,
+          "recommendedLevel": 13,
+          "attr": "DEX"
+        },
+        {
+          "id": "18923",
+          "order": 16,
+          "recommendedLevel": 14,
+          "attr": "DEX"
+        },
+        {
+          "id": "61312",
+          "order": 21,
+          "recommendedLevel": 18,
+          "attr": "DEX"
+        },
+        {
+          "id": "21280",
+          "order": 22,
+          "recommendedLevel": 19,
+          "attr": "DEX"
+        },
+        {
+          "id": "28050",
           "order": 23,
           "recommendedLevel": 20,
           "attr": "DEX"
         },
         {
-          "id": "16460",
-          "order": 32,
-          "recommendedLevel": 27,
+          "id": "63888",
+          "order": 24,
+          "recommendedLevel": 21,
           "attr": "DEX"
         },
         {
-          "id": "24825",
-          "order": 33,
-          "recommendedLevel": 28,
+          "id": "35901",
+          "order": 25,
+          "recommendedLevel": 21,
           "attr": "DEX"
         },
         {
-          "id": "29479",
-          "order": 34,
-          "recommendedLevel": 29,
+          "id": "27500",
+          "order": 26,
+          "recommendedLevel": 22,
           "attr": "DEX"
         },
         {
-          "id": "34136",
-          "order": 35,
-          "recommendedLevel": 30,
+          "id": "11825",
+          "order": 27,
+          "recommendedLevel": 23,
           "attr": "DEX"
         },
         {
-          "id": "13411",
-          "order": 36,
-          "recommendedLevel": 31,
+          "id": "54984",
+          "order": 28,
+          "recommendedLevel": 24,
           "attr": "DEX"
         },
         {
-          "id": "50469",
+          "id": "28556",
           "order": 42,
           "recommendedLevel": 35,
           "attr": "DEX"
         },
         {
-          "id": "32701",
+          "id": "59881",
           "order": 43,
           "recommendedLevel": 36,
           "attr": "DEX"
         },
         {
-          "id": "26598",
-          "order": 47,
-          "recommendedLevel": 40,
+          "id": "16460",
+          "order": 52,
+          "recommendedLevel": 44,
           "attr": "DEX"
         },
         {
-          "id": "14658",
-          "order": 48,
-          "recommendedLevel": 40,
+          "id": "24825",
+          "order": 53,
+          "recommendedLevel": 44,
           "attr": "DEX"
         },
         {
-          "id": "12253",
-          "order": 49,
-          "recommendedLevel": 41,
+          "id": "29479",
+          "order": 54,
+          "recommendedLevel": 45,
           "attr": "DEX"
         },
         {
-          "id": "35696",
-          "order": 50,
-          "recommendedLevel": 42,
+          "id": "34136",
+          "order": 55,
+          "recommendedLevel": 46,
           "attr": "DEX"
         },
         {
-          "id": "41017",
-          "order": 60,
-          "recommendedLevel": 50,
-          "attr": "DEX"
+          "id": "13411",
+          "order": 56,
+          "recommendedLevel": 47,
+          "attr": "INT"
         },
         {
-          "id": "14262",
-          "order": 61,
-          "recommendedLevel": 51,
-          "attr": "DEX"
-        },
-        {
-          "id": "15671",
+          "id": "50469",
           "order": 62,
           "recommendedLevel": 52,
           "attr": "DEX"
         },
         {
-          "id": "48773",
+          "id": "32701",
           "order": 63,
           "recommendedLevel": 53,
           "attr": "DEX"
         },
         {
-          "id": "27705",
-          "order": 64,
-          "recommendedLevel": 53,
+          "id": "26598",
+          "order": 67,
+          "recommendedLevel": 56,
           "attr": "DEX"
         },
         {
-          "id": "2582",
-          "order": 65,
-          "recommendedLevel": 54,
-          "attr": "DEX"
-        },
-        {
-          "id": "2408",
-          "order": 76,
-          "recommendedLevel": 63,
+          "id": "14658",
+          "order": 68,
+          "recommendedLevel": 57,
           "attr": "INT"
         },
         {
-          "id": "42118",
-          "order": 77,
-          "recommendedLevel": 64,
+          "id": "12253",
+          "order": 69,
+          "recommendedLevel": 58,
           "attr": "DEX"
         },
         {
-          "id": "12890",
+          "id": "35696",
+          "order": 70,
+          "recommendedLevel": 58,
+          "attr": "DEX"
+        },
+        {
+          "id": "41017",
           "order": 80,
           "recommendedLevel": 67,
           "attr": "DEX"
         },
         {
-          "id": "26432",
+          "id": "14262",
           "order": 81,
           "recommendedLevel": 67,
+          "attr": "DEX"
+        },
+        {
+          "id": "15671",
+          "order": 82,
+          "recommendedLevel": 68,
+          "attr": "INT"
+        },
+        {
+          "id": "48773",
+          "order": 83,
+          "recommendedLevel": 69,
+          "attr": "DEX"
+        },
+        {
+          "id": "27705",
+          "order": 84,
+          "recommendedLevel": 70,
+          "attr": "DEX"
+        },
+        {
+          "id": "2582",
+          "order": 85,
+          "recommendedLevel": 71,
+          "attr": "DEX"
+        },
+        {
+          "id": "2408",
+          "order": 95,
+          "recommendedLevel": 79,
+          "attr": "INT"
+        },
+        {
+          "id": "42118",
+          "order": 96,
+          "recommendedLevel": 80,
+          "attr": "DEX"
+        },
+        {
+          "id": "12890",
+          "order": 99,
+          "recommendedLevel": 82,
+          "attr": "DEX"
+        },
+        {
+          "id": "26432",
+          "order": 100,
+          "recommendedLevel": 83,
           "attr": "DEX"
         }
       ],
@@ -86619,12 +86606,25 @@
             ],
             "cooldown": null,
             "cost": null,
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -86637,29 +86637,16 @@
                 "supportText": "Supports Attacks, causing them to Attack faster.",
                 "addsSpiritCost": false,
                 "matched": true
-              },
-              {
-                "query": "포악함 I",
-                "id": "Metadata/Items/Gems/SupportGemBrutality",
-                "nameEn": "Brutality I",
-                "nameKo": "포악함 I",
-                "color": "r",
-                "craftingLevel": 1,
-                "reqCharLevel": 1,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
-                "addsSpiritCost": false,
-                "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
-            "STR": 12,
-            "DEX": 35,
-            "INT": 7
+            "STR": 27,
+            "DEX": 25,
+            "INT": 12
           },
           "required": {
             "STR": 10,
@@ -86672,7 +86659,7 @@
       },
       {
         "bracketId": "act2",
-        "questFocus": "Lv.22에 피의 사냥과 짐승 길들이기를 각인하세요. 1차 전직에서 자연의 질서를 찍은 뒤 바스티리 외곽의 토성파괴자를 포획하세요. 포획 전에는 갈퀴질과 피의 사냥만으로 진행합니다.",
+        "questFocus": "Lv.22에 피의 사냥과 짐승 길들이기를 각인하세요. 은빛날개가 있으면 유지하세요. 1차 전직에서 자연의 질서를 찍은 뒤 바스티리 외곽의 토성파괴자도 포획할 수 있습니다.",
         "skillLinks": [
           {
             "role": "주력 출혈 도약",
@@ -86952,8 +86939,8 @@
             "sourceType": "skill_gem",
             "grantSourceKo": null,
             "levelUpPolicy": "optional_upgrade",
-            "levelUpBadgeKo": "여유 시 레벨업",
-            "levelUpNote": "보조 딜·초반 과도기 스킬입니다. 주력 스킬을 먼저 최신 등급으로 올린 뒤, 남는 상위 미가공 스킬 젬이 있을 때만 올려주세요. (다음 구간에서 교체됨)",
+            "levelUpBadgeKo": "포획 후 반려수 젬 관리",
+            "levelUpNote": "포획 후 바뀐 반려수 젬의 레벨과 요구 능력치를 확인하세요. 원소의 군단은 포획한 반려수에 연결합니다.",
             "active": {
               "query": "짐승 길들이기",
               "id": "Metadata/Items/Gem/SkillGemTameBeast",
@@ -87095,12 +87082,25 @@
             ],
             "cooldown": null,
             "cost": null,
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -87113,28 +87113,15 @@
                 "supportText": "Supports Attacks, causing them to Attack faster.",
                 "addsSpiritCost": false,
                 "matched": true
-              },
-              {
-                "query": "기습 공격",
-                "id": "Metadata/Items/Gems/SupportGemBlind",
-                "nameEn": "Surprise Attack",
-                "nameKo": "기습 공격",
-                "color": "g",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
-                "addsSpiritCost": false,
-                "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
             "STR": 27,
-            "DEX": 40,
+            "DEX": 70,
             "INT": 17
           },
           "required": {
@@ -87148,7 +87135,7 @@
       },
       {
         "bracketId": "act3_4",
-        "questFocus": "2차 전직에서 야생 보호자를 선택하세요. 곰과 포획한 야수의 동시 소환 조건을 확인하고 한 마리만 가능하면 상황에 맞춰 교체하세요.",
+        "questFocus": "2차 전직에서 야생 보호자를 선택하세요. 곰 혼백은 반려수 제한과 별개이므로 은빛날개와 함께 활성화하고 남는 정신력으로 피의 전령을 켜세요.",
         "skillLinks": [
           {
             "role": "주력 갈퀴질",
@@ -87511,12 +87498,25 @@
             ],
             "cooldown": null,
             "cost": null,
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -87531,39 +87531,26 @@
                 "matched": true
               },
               {
-                "query": "기습 공격",
-                "id": "Metadata/Items/Gems/SupportGemBlind",
-                "nameEn": "Surprise Attack",
-                "nameKo": "기습 공격",
-                "color": "g",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
+                "query": "마지막 헐떡임",
+                "id": "Metadata/Items/Gem/SupportGemLastGasp",
+                "nameEn": "Last Gasp",
+                "nameKo": "마지막 헐떡임",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
                 "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "포악함 II",
-                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                "nameEn": "Brutality II",
-                "nameKo": "포악함 II",
-                "color": "r",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "supportText": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, dying after a short delay.",
                 "addsSpiritCost": false,
                 "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
-            "STR": 27,
-            "DEX": 55,
+            "STR": 32,
+            "DEX": 85,
             "INT": 17
           },
           "required": {
@@ -87887,12 +87874,25 @@
             ],
             "cooldown": null,
             "cost": null,
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -87903,6 +87903,19 @@
                 "reqCharLevel": 1,
                 "isCraftable": true,
                 "supportText": "Supports Attacks, causing them to Attack faster.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
+              {
+                "query": "마지막 헐떡임",
+                "id": "Metadata/Items/Gem/SupportGemLastGasp",
+                "nameEn": "Last Gasp",
+                "nameKo": "마지막 헐떡임",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, dying after a short delay.",
                 "addsSpiritCost": false,
                 "matched": true
               },
@@ -87918,40 +87931,14 @@
                 "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
                 "addsSpiritCost": false,
                 "matched": true
-              },
-              {
-                "query": "육중한 소환수",
-                "id": "Metadata/Items/Gem/SupportGemEnormity",
-                "nameEn": "Hulking Minions",
-                "nameKo": "육중한 소환수",
-                "color": "b",
-                "craftingLevel": 4,
-                "reqCharLevel": 51,
-                "isCraftable": true,
-                "supportText": "Supports Skills which summon Reviving Minions. Supported Minions are larger, have more Life, and deal more damage, but cost significantly more Spirit.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "포악함 II",
-                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                "nameEn": "Brutality II",
-                "nameKo": "포악함 II",
-                "color": "r",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
-                "addsSpiritCost": false,
-                "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
-            "STR": 27,
+            "STR": 32,
             "DEX": 85,
             "INT": 17
           },
@@ -88302,12 +88289,25 @@
             ],
             "cooldown": null,
             "cost": null,
-            "keybindGuideKo": "단축키 불필요 · 스킬 창(G)에서 상시 활성화 토글만 켜두면 효과가 자동 유지됩니다.",
+            "keybindGuideKo": "스킬 창에서 곰 혼백을 활성화하세요. 반려수 제한에 포함되지 않아 길들인 야수와 함께 쓸 수 있습니다.",
             "comboPhase": "persistent",
             "useInMapping": false,
             "levelUpBadgeKo": "미가공 젬 불가 · 전직 노드 자동 부여",
             "levelUpNote": "전직 노드에서 자동 부여되는 스킬입니다. 미가공 스킬 젬이나 쥬얼러 오브는 사용할 수 없으며, 캐릭터 레벨(Lv.36 3홈 · Lv.64 4홈 · Lv.90 5홈)에 따라 스킬 레벨과 보조 홈이 자동 확장됩니다.",
             "supports": [
+              {
+                "query": "원소의 군단",
+                "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+                "nameEn": "Elemental Army",
+                "nameKo": "원소의 군단",
+                "color": "b",
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
+                "isCraftable": true,
+                "supportText": "Supports Skills which create damageable Minions, bolstering the Elemental Resistances of those Minions.",
+                "addsSpiritCost": false,
+                "matched": true
+              },
               {
                 "query": "빠른 공격 I",
                 "id": "Metadata/Items/Gems/SupportGemMartialTempo",
@@ -88322,28 +88322,15 @@
                 "matched": true
               },
               {
-                "query": "기습 공격",
-                "id": "Metadata/Items/Gems/SupportGemBlind",
-                "nameEn": "Surprise Attack",
-                "nameKo": "기습 공격",
-                "color": "g",
-                "craftingLevel": 2,
-                "reqCharLevel": 16,
-                "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
-                "addsSpiritCost": false,
-                "matched": true
-              },
-              {
-                "query": "육중한 소환수",
-                "id": "Metadata/Items/Gem/SupportGemEnormity",
-                "nameEn": "Hulking Minions",
-                "nameKo": "육중한 소환수",
+                "query": "마지막 헐떡임",
+                "id": "Metadata/Items/Gem/SupportGemLastGasp",
+                "nameEn": "Last Gasp",
+                "nameKo": "마지막 헐떡임",
                 "color": "b",
-                "craftingLevel": 4,
-                "reqCharLevel": 51,
+                "craftingLevel": 1,
+                "reqCharLevel": 1,
                 "isCraftable": true,
-                "supportText": "Supports Skills which summon Reviving Minions. Supported Minions are larger, have more Life, and deal more damage, but cost significantly more Spirit.",
+                "supportText": "Supports Skills that create Reviving Minions, causing those Minions to fight on when they are fatally wounded, dying after a short delay.",
                 "addsSpiritCost": false,
                 "matched": true
               },
@@ -88361,26 +88348,26 @@
                 "matched": true
               },
               {
-                "query": "포악함 II",
-                "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
-                "nameEn": "Brutality II",
-                "nameKo": "포악함 II",
-                "color": "r",
+                "query": "기습 공격",
+                "id": "Metadata/Items/Gems/SupportGemBlind",
+                "nameEn": "Surprise Attack",
+                "nameKo": "기습 공격",
+                "color": "g",
                 "craftingLevel": 2,
                 "reqCharLevel": 16,
                 "isCraftable": true,
-                "supportText": "모든 스킬을 보조하며, that deals damage, boosting its 물리 피해 at the expense of all other Damage Types.",
+                "supportText": "모든 스킬을 보조하며, that Hits, causing it to Blind on Hit against targets on full life.",
                 "addsSpiritCost": false,
                 "matched": true
               }
             ],
-            "supportNoteKo": "유지형 전직 스킬의 공식 추천 보조 젬입니다. 주력 스킬 링크를 먼저 맞춘 뒤 보조 젬 능력치(+5) 여유가 있을 때 연결하세요."
+            "supportNoteKo": "원소 저항을 먼저 보완하고 빠른 공격으로 강타 흡수를 돕습니다. 마지막 헐떡임은 치명상 후 잠시 더 싸우는 보조입니다. 정신력 소모가 커지는 육중한 소환수는 점유 여유가 있을 때만 고려하세요."
           }
         ],
         "supportAttributeSummary": {
           "available": {
-            "STR": 32,
-            "DEX": 95,
+            "STR": 37,
+            "DEX": 100,
             "INT": 17
           },
           "required": {
@@ -88793,6 +88780,10 @@
       }
     ],
     "mainPathTemplateId": "huntress-ritualist-bleed",
+    "priorityNotables": [
+      "Nourishing Ally",
+      "Unspoken Bond"
+    ],
     "ascendancyPreferredNodes": [
       "45228",
       "39887",
@@ -88818,17 +88809,34 @@
         "55397",
         "44527",
         "29582",
-        "19104",
-        "43923",
-        "28992",
-        "40630",
-        "21280",
-        "30047",
-        "18882",
+        "48401",
+        "10909",
+        "16489",
+        "48568",
         "26786",
         "42250",
         "16484",
         "18923",
+        "8789",
+        "63182",
+        "29930",
+        "37266",
+        "40630",
+        "21280",
+        "28050",
+        "63888",
+        "35901",
+        "27500",
+        "11825",
+        "54984",
+        "34702",
+        "63246",
+        "33585",
+        "19104",
+        "43923",
+        "28992",
+        "30047",
+        "18882",
         "9085",
         "29941",
         "60829",
@@ -88854,9 +88862,6 @@
         "17955",
         "50342",
         "5227",
-        "28050",
-        "63888",
-        "35901",
         "12120",
         "51606",
         "62464",
@@ -88869,11 +88874,8 @@
         "33342",
         "544",
         "19183",
-        "27500",
-        "11825",
         "42794",
         "31433",
-        "54984",
         "37951",
         "3994",
         "9089",
@@ -88911,18 +88913,7 @@
         "24269",
         "42118",
         "57518",
-        "31366",
-        "65265",
-        "15625",
-        "23253",
-        "22811",
-        "5305",
-        "3431",
-        "43082",
-        "8789",
-        "63182",
-        "29930",
-        "37266"
+        "31366"
       ],
       "orderedAscNodes": [
         "45228",
@@ -88983,9 +88974,35 @@
           "koSummaries": []
         },
         {
+          "id": "37266",
+          "order": 22,
+          "recommendedLevel": 19,
+          "name": "자양분을 주는 동료",
+          "nameEn": "Nourishing Ally",
+          "type": "notable",
+          "stats": [
+            "반려수의 최대 생명력 20% 증가",
+            "반려수가 접근해 있는 동안 생명력 회복 속도 20% 증가"
+          ],
+          "koSummaries": []
+        },
+        {
+          "id": "33585",
+          "order": 33,
+          "recommendedLevel": 28,
+          "name": "말 없는 유대",
+          "nameEn": "Unspoken Bond",
+          "type": "notable",
+          "stats": [
+            "반려수의 카오스 저항 +30%",
+            "반려수의 모든 원소 저항 +30%"
+          ],
+          "koSummaries": []
+        },
+        {
           "id": "19104",
-          "order": 11,
-          "recommendedLevel": 10,
+          "order": 34,
+          "recommendedLevel": 29,
           "name": "반사 작용",
           "nameEn": "Reflex Action",
           "type": "notable",
@@ -88999,8 +89016,8 @@
         },
         {
           "id": "28992",
-          "order": 13,
-          "recommendedLevel": 12,
+          "order": 36,
+          "recommendedLevel": 31,
           "name": "원초적 본능",
           "nameEn": "Primal Instinct",
           "type": "notable",
@@ -89015,8 +89032,8 @@
         },
         {
           "id": "9085",
-          "order": 22,
-          "recommendedLevel": 19,
+          "order": 39,
+          "recommendedLevel": 33,
           "name": "진홍색 공격",
           "nameEn": "Crimson Assault",
           "type": "keystone",
@@ -89027,8 +89044,8 @@
         },
         {
           "id": "36630",
-          "order": 25,
-          "recommendedLevel": 21,
+          "order": 42,
+          "recommendedLevel": 35,
           "name": "비치명상",
           "nameEn": "Non Lethal",
           "type": "notable",
@@ -89040,8 +89057,8 @@
         },
         {
           "id": "61104",
-          "order": 27,
-          "recommendedLevel": 23,
+          "order": 44,
+          "recommendedLevel": 37,
           "name": "비틀거리는 상처",
           "nameEn": "Staggering Wounds",
           "type": "notable",
@@ -89053,8 +89070,8 @@
         },
         {
           "id": "60735",
-          "order": 28,
-          "recommendedLevel": 24,
+          "order": 45,
+          "recommendedLevel": 38,
           "name": "[Jewel|주얼] 슬롯",
           "nameEn": "[Jewel] Socket",
           "type": "jewel",
@@ -89063,8 +89080,8 @@
         },
         {
           "id": "15644",
-          "order": 30,
-          "recommendedLevel": 26,
+          "order": 47,
+          "recommendedLevel": 40,
           "name": "탈피",
           "nameEn": "Shedding Skin",
           "type": "notable",
@@ -89076,8 +89093,8 @@
         },
         {
           "id": "46182",
-          "order": 32,
-          "recommendedLevel": 27,
+          "order": 49,
+          "recommendedLevel": 41,
           "name": "격렬한 투약",
           "nameEn": "Intense Dose",
           "type": "notable",
@@ -89089,8 +89106,8 @@
         },
         {
           "id": "51213",
-          "order": 34,
-          "recommendedLevel": 29,
+          "order": 51,
+          "recommendedLevel": 43,
           "name": "소모성",
           "nameEn": "Wasting",
           "type": "notable",
@@ -89102,8 +89119,8 @@
         },
         {
           "id": "49661",
-          "order": 38,
-          "recommendedLevel": 32,
+          "order": 55,
+          "recommendedLevel": 46,
           "name": "완벽한 칼침",
           "nameEn": "Perfectly Placed Knife",
           "type": "notable",
@@ -89115,8 +89132,8 @@
         },
         {
           "id": "10423",
-          "order": 41,
-          "recommendedLevel": 35,
+          "order": 58,
+          "recommendedLevel": 49,
           "name": "지옥불 노출",
           "nameEn": "Exposed to the Inferno",
           "type": "notable",
@@ -89128,8 +89145,8 @@
         },
         {
           "id": "17955",
-          "order": 44,
-          "recommendedLevel": 37,
+          "order": 61,
+          "recommendedLevel": 51,
           "name": "조심스러운 고려",
           "nameEn": "Careful Consideration",
           "type": "notable",
@@ -89143,8 +89160,8 @@
         },
         {
           "id": "5227",
-          "order": 46,
-          "recommendedLevel": 39,
+          "order": 63,
+          "recommendedLevel": 53,
           "name": "탈출 전략",
           "nameEn": "Escape Strategy",
           "type": "notable",
@@ -89158,8 +89175,8 @@
         },
         {
           "id": "51606",
-          "order": 51,
-          "recommendedLevel": 43,
+          "order": 65,
+          "recommendedLevel": 54,
           "name": "이동의 자유",
           "nameEn": "Freedom of Movement",
           "type": "notable",
@@ -89174,8 +89191,8 @@
         },
         {
           "id": "17854",
-          "order": 53,
-          "recommendedLevel": 44,
+          "order": 67,
+          "recommendedLevel": 56,
           "name": "탈출 속도",
           "nameEn": "Escape Velocity",
           "type": "notable",
@@ -89190,8 +89207,8 @@
         },
         {
           "id": "63086",
-          "order": 58,
-          "recommendedLevel": 49,
+          "order": 72,
+          "recommendedLevel": 60,
           "name": "빠른 타격",
           "nameEn": "Strike Fast",
           "type": "notable",
@@ -89205,8 +89222,8 @@
         },
         {
           "id": "19183",
-          "order": 61,
-          "recommendedLevel": 51,
+          "order": 75,
+          "recommendedLevel": 62,
           "name": "정곡 노리기",
           "nameEn": "Strike True",
           "type": "notable",
@@ -89218,8 +89235,8 @@
         },
         {
           "id": "31433",
-          "order": 65,
-          "recommendedLevel": 54,
+          "order": 77,
+          "recommendedLevel": 64,
           "name": "촉매 작용",
           "nameEn": "Catalysis",
           "type": "notable",
@@ -89231,8 +89248,8 @@
         },
         {
           "id": "34908",
-          "order": 70,
-          "recommendedLevel": 58,
+          "order": 81,
+          "recommendedLevel": 67,
           "name": "든든한 튕겨내기",
           "nameEn": "Staunch Deflection",
           "type": "notable",
@@ -89245,8 +89262,8 @@
         },
         {
           "id": "1448",
-          "order": 72,
-          "recommendedLevel": 60,
+          "order": 83,
+          "recommendedLevel": 69,
           "name": "고양이의 유대",
           "nameEn": "Bond of the Cat",
           "type": "notable",
@@ -89260,8 +89277,8 @@
         },
         {
           "id": "28272",
-          "order": 76,
-          "recommendedLevel": 63,
+          "order": 87,
+          "recommendedLevel": 72,
           "name": "가을 숲",
           "nameEn": "Autumn Forest",
           "type": "notable",
@@ -89276,8 +89293,8 @@
         },
         {
           "id": "60034",
-          "order": 83,
-          "recommendedLevel": 69,
+          "order": 94,
+          "recommendedLevel": 78,
           "name": "사냥의 전율",
           "nameEn": "Thrill of the Hunt",
           "type": "notable",
@@ -89289,8 +89306,8 @@
         },
         {
           "id": "22817",
-          "order": 86,
-          "recommendedLevel": 71,
+          "order": 97,
+          "recommendedLevel": 81,
           "name": "가시 돋친 머리",
           "nameEn": "Barbed Head",
           "type": "notable",
@@ -89301,8 +89318,8 @@
         },
         {
           "id": "42714",
-          "order": 88,
-          "recommendedLevel": 73,
+          "order": 99,
+          "recommendedLevel": 82,
           "name": "능숙한 사냥꾼",
           "nameEn": "Practised Hunter",
           "type": "notable",
@@ -89313,8 +89330,8 @@
         },
         {
           "id": "9227",
-          "order": 92,
-          "recommendedLevel": 76,
+          "order": 103,
+          "recommendedLevel": 85,
           "name": "집중된 내지르기",
           "nameEn": "Focused Thrust",
           "type": "notable",
@@ -89329,8 +89346,8 @@
         },
         {
           "id": "61112",
-          "order": 95,
-          "recommendedLevel": 79,
+          "order": 106,
+          "recommendedLevel": 88,
           "name": "구르기 타격",
           "nameEn": "Roll and Strike",
           "type": "notable",
@@ -89344,8 +89361,8 @@
         },
         {
           "id": "46882",
-          "order": 96,
-          "recommendedLevel": 80,
+          "order": 107,
+          "recommendedLevel": 89,
           "name": "[Jewel|주얼] 슬롯",
           "nameEn": "[Jewel] Socket",
           "type": "jewel",
@@ -89354,8 +89371,8 @@
         },
         {
           "id": "13895",
-          "order": 97,
-          "recommendedLevel": 81,
+          "order": 108,
+          "recommendedLevel": 90,
           "name": "정확한 지점",
           "nameEn": "Precise Point",
           "type": "notable",
@@ -89367,74 +89384,13 @@
         },
         {
           "id": "10265",
-          "order": 100,
-          "recommendedLevel": 83,
+          "order": 111,
+          "recommendedLevel": 92,
           "name": "투창",
           "nameEn": "Javelin",
           "type": "notable",
           "stats": [
             "창 사용 시 치명타 피해 보너스 40% 증가"
-          ],
-          "koSummaries": []
-        },
-        {
-          "id": "65265",
-          "order": 105,
-          "recommendedLevel": 87,
-          "name": "재빠른 훼방",
-          "nameEn": "Swift Interruption",
-          "type": "notable",
-          "stats": [
-            "최근 4초 이내 흘려보내기에 성공한 경우 공격 속도 12% 증가",
-            "최근 4초 이내 흘려보내기에 성공한 경우 이동 속도 6% 증가"
-          ],
-          "koSummaries": [
-            "공격 속도 +12%",
-            "이동 속도 +6%"
-          ]
-        },
-        {
-          "id": "22811",
-          "order": 108,
-          "recommendedLevel": 90,
-          "name": "야생 고양이",
-          "nameEn": "The Wild Cat",
-          "type": "notable",
-          "stats": [
-            "회피의 12%와 동일한 튕겨내기 평점 획득",
-            "이동 중 회피 40% 증가",
-            "민첩 +10"
-          ],
-          "koSummaries": [
-            "회피 +40%"
-          ]
-        },
-        {
-          "id": "43082",
-          "order": 111,
-          "recommendedLevel": 92,
-          "name": "가속",
-          "nameEn": "Acceleration",
-          "type": "notable",
-          "stats": [
-            "이동 속도 3% 증가",
-            "스킬 속도 6% 증가"
-          ],
-          "koSummaries": [
-            "이동 속도 +3%",
-            "스킬 속도 +6%"
-          ]
-        },
-        {
-          "id": "37266",
-          "order": 115,
-          "recommendedLevel": 95,
-          "name": "자양분을 주는 동료",
-          "nameEn": "Nourishing Ally",
-          "type": "notable",
-          "stats": [
-            "반려수의 최대 생명력 20% 증가",
-            "반려수가 접근해 있는 동안 생명력 회복 속도 20% 증가"
           ],
           "koSummaries": []
         }
@@ -89508,125 +89464,153 @@
         }
       ],
       "attributeChoices": {
+        "10909": "STR",
         "11825": "DEX",
-        "16484": "INT",
+        "16484": "DEX",
+        "16489": "STR",
         "18882": "STR",
         "18923": "DEX",
-        "21280": "STR",
+        "21280": "DEX",
         "24287": "DEX",
         "24786": "DEX",
-        "26786": "STR",
+        "26786": "INT",
         "27500": "DEX",
         "28050": "DEX",
-        "30047": "STR",
+        "30047": "DEX",
         "34015": "DEX",
         "35901": "DEX",
         "42118": "STR",
         "42250": "INT",
+        "48401": "STR",
+        "48568": "STR",
         "54984": "DEX",
         "63888": "DEX"
       },
       "attributeNodes": [
         {
-          "id": "21280",
-          "order": 15,
-          "recommendedLevel": 13,
+          "id": "48401",
+          "order": 11,
+          "recommendedLevel": 10,
           "attr": "STR"
         },
         {
-          "id": "30047",
-          "order": 16,
-          "recommendedLevel": 14,
+          "id": "10909",
+          "order": 12,
+          "recommendedLevel": 11,
           "attr": "STR"
         },
         {
-          "id": "18882",
-          "order": 17,
-          "recommendedLevel": 15,
+          "id": "16489",
+          "order": 13,
+          "recommendedLevel": 12,
+          "attr": "STR"
+        },
+        {
+          "id": "48568",
+          "order": 14,
+          "recommendedLevel": 12,
           "attr": "STR"
         },
         {
           "id": "26786",
-          "order": 18,
-          "recommendedLevel": 16,
-          "attr": "STR"
+          "order": 15,
+          "recommendedLevel": 13,
+          "attr": "INT"
         },
         {
           "id": "42250",
-          "order": 19,
-          "recommendedLevel": 17,
+          "order": 16,
+          "recommendedLevel": 14,
           "attr": "INT"
         },
         {
           "id": "16484",
-          "order": 20,
-          "recommendedLevel": 17,
-          "attr": "INT"
+          "order": 17,
+          "recommendedLevel": 15,
+          "attr": "DEX"
         },
         {
           "id": "18923",
-          "order": 21,
-          "recommendedLevel": 18,
+          "order": 18,
+          "recommendedLevel": 16,
+          "attr": "DEX"
+        },
+        {
+          "id": "21280",
+          "order": 24,
+          "recommendedLevel": 21,
           "attr": "DEX"
         },
         {
           "id": "28050",
-          "order": 47,
-          "recommendedLevel": 40,
+          "order": 25,
+          "recommendedLevel": 21,
           "attr": "DEX"
         },
         {
           "id": "63888",
-          "order": 48,
-          "recommendedLevel": 40,
+          "order": 26,
+          "recommendedLevel": 22,
           "attr": "DEX"
         },
         {
           "id": "35901",
-          "order": 49,
-          "recommendedLevel": 41,
+          "order": 27,
+          "recommendedLevel": 23,
           "attr": "DEX"
         },
         {
           "id": "27500",
-          "order": 62,
-          "recommendedLevel": 52,
+          "order": 28,
+          "recommendedLevel": 24,
           "attr": "DEX"
         },
         {
           "id": "11825",
-          "order": 63,
-          "recommendedLevel": 53,
+          "order": 29,
+          "recommendedLevel": 25,
           "attr": "DEX"
         },
         {
           "id": "54984",
-          "order": 66,
-          "recommendedLevel": 55,
+          "order": 30,
+          "recommendedLevel": 26,
           "attr": "DEX"
         },
         {
+          "id": "30047",
+          "order": 37,
+          "recommendedLevel": 31,
+          "attr": "DEX"
+        },
+        {
+          "id": "18882",
+          "order": 38,
+          "recommendedLevel": 32,
+          "attr": "STR"
+        },
+        {
           "id": "34015",
-          "order": 77,
-          "recommendedLevel": 64,
+          "order": 88,
+          "recommendedLevel": 73,
           "attr": "DEX"
         },
         {
           "id": "24287",
-          "order": 78,
-          "recommendedLevel": 65,
+          "order": 89,
+          "recommendedLevel": 74,
           "attr": "DEX"
         },
         {
           "id": "24786",
-          "order": 79,
-          "recommendedLevel": 66,
+          "order": 90,
+          "recommendedLevel": 75,
           "attr": "DEX"
         },
         {
           "id": "42118",
-          "order": 102,
-          "recommendedLevel": 85,
+          "order": 113,
+          "recommendedLevel": 94,
           "attr": "STR"
         }
       ],

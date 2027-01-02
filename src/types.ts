@@ -322,9 +322,11 @@ export interface ClassBuild {
     schedule:{name:string;level?:number;condition?:string}[];
     supportSchedule:{name:string;color:string;level?:number;condition?:string}[];
   };
-  player?:{ level:number; url:string; index:string; video:string; at:number };
+  player?:{ level:number; url:string; index:string; video?:string; inferred?:boolean; at:number };
+  prediction?:{template:string; weapon:string; mana:number|null; cost:number; skills:number; tested:number; score:number; reasons:string[]};
   recommendation?: {
     samples:number; matching:number; playersAt?:number; playerStale:boolean; fallbackVideo:boolean; variant:boolean;
+    excluded?:number; pending?:number;
     rank:number; score:number; usage:number; media:number; simulation:number; difference?:number[];
     league?:string; top:number; total?:number; share?:number; version:string; guideCount:number;
     partial:boolean; stale:boolean; metaAt?:number; guidesAt?:number; skillsAt?:number;

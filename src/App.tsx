@@ -426,7 +426,7 @@ export function App() {
 
   const rawBuild=builds.find(b=>b.id===selectedBuildId) || builds[0] || null;
   const customAscTier=rawBuild ? completedAscTierByBuild[rawBuild.id] : undefined;
-  const manualLevel=rawBuild?.player && typeof customAscTier==='number'?guideLevel:undefined;
+  const manualLevel=(rawBuild?.player || rawBuild?.prediction) && typeof customAscTier==='number'?guideLevel:undefined;
   const selectedBuild = useMemo(
     () => createLevelGuide(rawBuild,tree,gemIndex,brackets,uniques,
       manualLevel!=null && customAscTier!=null?{level:manualLevel,tier:customAscTier}:undefined),
@@ -446,7 +446,7 @@ export function App() {
 
   const mainPointsAllocated = useMemo(() => {
     if (!selectedBuild) return 0;
-    if (selectedBuild.player) return pointsAt(selectedBuild.treePath.orderedMainNodes.length,characterLevel);
+    if (selectedBuild.player || selectedBuild.prediction) return pointsAt(selectedBuild.treePath.orderedMainNodes.length,characterLevel);
     return Math.min(
       selectedBuild.treePath.orderedMainNodes.length,
       Math.max(1, Math.round((characterLevel - 1) * 1.22))
@@ -466,7 +466,7 @@ export function App() {
   }), []);
 
   useEffect(() => {
-    if (!selectedBuild || !activeStage || (selectedBuild.player && !selectedBuild.progression)) return;
+    if (!selectedBuild || !activeStage || ((selectedBuild.player || selectedBuild.prediction) && !selectedBuild.progression)) return;
     getDesktopBridge()?.guideState({
       id:selectedBuild.id, build:selectedBuild.ascendancyNameKo, level:characterLevel,
       loot:loot.items, prices:loot.prices, threshold:loot.threshold, market:loot.market,
@@ -521,7 +521,7 @@ export function App() {
   }, [characterLevel]);
 
   const effectiveAscTier = typeof customAscTier === 'number' ? customAscTier : autoAscTier;
-  const ascPointsAllocated = selectedBuild?.player ? Math.min(selectedBuild.treePath.orderedAscNodes.length,effectiveAscTier*2) : effectiveAscTier * 2;
+  const ascPointsAllocated = (selectedBuild?.player || selectedBuild?.prediction) ? Math.min(selectedBuild.treePath.orderedAscNodes.length,effectiveAscTier*2) : effectiveAscTier * 2;
   const currentBuildDisabledAscSkills = useMemo(() => {
     if (!selectedBuild) return [];
     return disabledAscSkillsByBuild[selectedBuild.id] || [];
@@ -570,7 +570,7 @@ export function App() {
     );
   }
 
-  if (!selectedBuild || !activeStage || (selectedBuild.player && !selectedBuild.progression)) {
+  if (!selectedBuild || !activeStage || ((selectedBuild.player || selectedBuild.prediction) && !selectedBuild.progression)) {
     return (
       <div className="app-shell">
         <div className="poe-panel" style={{ padding: 40, textAlign: 'center', color: '#ebd08b' }}>
@@ -659,8 +659,18 @@ export function App() {
             <p>{activeStage.questFocus}</p>
             <p>공개 PoB의 최종 세팅에서 추정한 순서입니다. 퀘스트와 전직 진행에 따라 실제 포인트가 달라질 수 있습니다.</p>
             <a href={selectedBuild.player.url} target="_blank" rel="noopener noreferrer">PoB 원본 ↗</a>
-            <VideoLink href={selectedBuild.player.video}>관련 영상</VideoLink>
+            {selectedBuild.player.inferred && <p>목록 제목과 달라 PoB에서 선택된 주력 스킬과 보조 연결을 기준으로 분류했습니다.</p>}
+            {selectedBuild.player.video && <VideoLink href={selectedBuild.player.video}>관련 영상</VideoLink>}
             <a href={selectedBuild.player.index} target="_blank" rel="noopener noreferrer">수집 목록 ↗</a>
+          </div> : selectedBuild.prediction ? <div className="rank-detail">
+            <strong style={{color:'#6ee7b7'}}>자체 예측 · {selectedBuild.prediction.weapon} · 패치 {selectedBuild.recommendation?.version}</strong>
+            <p>{selectedBuild.summaryKo}</p>
+            <p>{selectedBuild.prediction.template}의 패시브 경로를 사용합니다. 주력기 {selectedBuild.prediction.skills}종에서 패시브 경로별 보조 조합 {selectedBuild.prediction.tested.toLocaleString()}건을 비교했습니다.</p>
+            <details open><summary>종결 보조젬을 선택한 이유</summary>
+              {selectedBuild.prediction.reasons.map(s=><div key={s}>{s}</div>)}
+            </details>
+            <p>보조젬 비용 배율 {selectedBuild.prediction.cost}% · 젬 20레벨 예상 마나 {selectedBuild.prediction.mana ?? '미확인'}</p>
+            <p>같은 전직·주력기의 공개 PoB {selectedBuild.recommendation?.matching ?? 0}건 · 장비와 보조젬은 자체 예측입니다. 요구 능력치와 발동 조건은 게임에서 확인하세요.</p>
           </div> : selectedBuild.ratings ? <>
           <small style={{color:'#94a3b8'}}>기존 가이드 평가 · 자동 순위 계산에서 제외</small>
           <div className="rating-row">

@@ -42,9 +42,20 @@ export function resolveEffectiveTreeNodes(
 
   const effective: Record<string, TreeNode> = { ...tree.nodes };
   let changed = false;
+  // A variant such as Witch3b uses the base graph (Witch3) with its own stats.
+  const variant=cls.ascendancies?.find(a=>a.id===ascendancyId);
+  const graphIds=new Set(collectOverridePairs(variant?.overridePairs)
+    .map(([id])=>tree.nodes[id]?.ascendancyId).filter(Boolean));
+  if (ascendancyId && graphIds.size===1 && !graphIds.has(ascendancyId) &&
+      !Object.values(tree.nodes).some(n=>n.ascendancyId===ascendancyId)) {
+    for (const [id,n] of Object.entries(tree.nodes)) {
+      if (graphIds.has(n.ascendancyId)) effective[id]={...n,ascendancyId};
+    }
+    changed=true;
+  }
 
   for (const [baseId, ovId] of pairEntries) {
-    const baseNode = tree.nodes[String(baseId)];
+    const baseNode = effective[String(baseId)];
     const ov = skillOverrides[String(ovId)];
     if (!baseNode || !ov) continue;
 
